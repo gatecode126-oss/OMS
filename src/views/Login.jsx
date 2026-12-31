@@ -3,10 +3,45 @@ import './Login.css';
 import { useNavigate } from '@/lib/router';
 import { useApp } from '../context/AppContext';
 import Button from '../components/common/Button';
-import { Clock, CalendarDays, ClipboardCheck, Fingerprint, Key, Mail, Eye, EyeOff, ShieldCheck, Smartphone, CheckCircle, ArrowLeft, AlertCircle } from 'lucide-react';
+import { CalendarDays, ClipboardCheck, Fingerprint, Key, Mail, Eye, EyeOff, ShieldCheck, Smartphone, CheckCircle, ArrowLeft, AlertCircle } from 'lucide-react';
 
 // Default OTP for forgot password flow
 const VALID_OTP = '1234';
+
+// Its own component so the ticking clock doesn't re-render the form
+const LiveTiles = () => {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  const part = (opts) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', ...opts }).format(now);
+  const [h, m, sec] = part({ hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).split(':').map(Number);
+  const hand = (deg, len, width, color) => (
+    <line x1="50" y1="50" x2="50" y2={50 - len} stroke={color} strokeWidth={width} strokeLinecap="round" transform={`rotate(${deg} 50 50)`} />
+  );
+
+  return (
+    <>
+      <div className="tile tile-clock">
+        <svg viewBox="0 0 100 100" role="img" aria-label={`Time in India ${part({ hour: 'numeric', minute: '2-digit' })}`}>
+          {Array.from({ length: 12 }, (_, i) => (
+            <line key={i} x1="50" y1="5" x2="50" y2={i % 3 ? 9 : 13} stroke="#FFFFFF" strokeOpacity={i % 3 ? 0.35 : 0.9} strokeWidth="2" strokeLinecap="round" transform={`rotate(${i * 30} 50 50)`} />
+          ))}
+          {hand((h % 12) * 30 + m / 2, 24, 4, '#FFFFFF')}
+          {hand(m * 6, 34, 3, '#FFFFFF')}
+          {hand(sec * 6, 38, 1.5, '#F2D675')}
+          <circle cx="50" cy="50" r="3.5" fill="#F2D675" />
+        </svg>
+      </div>
+      <div className="tile tile-date">
+        <span>{part({ weekday: 'long' })}</span>
+        <strong>{part({ day: 'numeric' })}</strong>
+        <span>{part({ month: 'long', year: 'numeric' })}</span>
+      </div>
+    </>
+  );
+};
 
 const Login = () => {
   const { addToast, login, generalSettings } = useApp();
@@ -181,23 +216,16 @@ const Login = () => {
   return (
     <div className="login-wrapper flex-center">
       <div className="login-shell animate-slide-up">
-        <div className="login-brand">
-          <span className="login-logo">G</span>Gatecode OMS
-        </div>
-
-        <div className="login-hero">
-          <div>
+        <div className="login-wall">
+          <div className="tile tile-welcome">
+            <div className="login-brand"><span className="login-logo">G</span>Gatecode OMS</div>
             <h1>Welcome back</h1>
             <p>Log in to mark attendance and manage your work.</p>
           </div>
-          <div className="login-hero-mark" aria-hidden="true">
-            <Fingerprint size={52} />
-          </div>
-          <ul className="login-tiles">
-            <li><Clock size={22} />Attendance</li>
-            <li><CalendarDays size={22} />Leave</li>
-            <li><ClipboardCheck size={22} />Tasks</li>
-          </ul>
+          <LiveTiles />
+          <div className="tile tile-punch"><Fingerprint size={34} aria-hidden="true" />Attendance</div>
+          <div className="tile tile-leave"><CalendarDays size={28} aria-hidden="true" />Leave</div>
+          <div className="tile tile-tasks"><ClipboardCheck size={28} aria-hidden="true" />Tasks &amp; reports</div>
         </div>
 
         <div className="login-card">
@@ -205,6 +233,7 @@ const Login = () => {
         {/* ── SIGN IN FORM ── */}
         {authMode === 'signin' && (
           <form onSubmit={handleSubmit} className="login-form">
+            <h2 className="login-title">Log in</h2>
             {/* Force Logout Warning Banner */}
             {forceLogoutReason && (
               <div style={{

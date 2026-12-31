@@ -9,41 +9,34 @@
   color: var(--text-primary);
 }
 
-/* phone: the design's single column; desktop: hero beside the form */
-.login-shell {
-  width: 100%;
-  max-width: 420px;
-  margin: auto;
-  display: grid;
-  gap: 14px;
-}
+/* a wall of flat colour tiles beside the form; on phones it stacks around it */
+.login-shell { width: 100%; max-width: 440px; margin: auto; display: grid; gap: 12px; }
+.login-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tile { border-radius: 28px; padding: 18px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 700; color: #17181D; animation: tile-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.tile:nth-child(2) { animation-delay: 60ms; }
+.tile:nth-child(3) { animation-delay: 120ms; }
+.tile:nth-child(4) { animation-delay: 180ms; }
+.tile:nth-child(5) { animation-delay: 240ms; }
+.tile:nth-child(6) { animation-delay: 300ms; }
+@keyframes tile-rise { from { opacity: 0; transform: translateY(14px); } }
 
-.login-brand { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; padding: 0 4px; }
-.login-logo { width: 36px; height: 36px; border-radius: 13px; background: var(--text-primary); color: var(--bg-card); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.tile-welcome { grid-column: 1 / -1; background: #3D5BD9; color: #FFFFFF; padding: 22px; }
+.tile-welcome h1, .tile-welcome p { color: #FFFFFF; }
+.tile-welcome h1 { font-size: clamp(34px, 5vw, 54px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; margin-top: 14px; }
+.tile-welcome p { font-size: 14px; max-width: 280px; }
+.login-brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; }
+.login-logo { width: 34px; height: 34px; border-radius: 12px; background: #FFFFFF; color: #17181D; display: flex; align-items: center; justify-content: center; font-size: 14px; }
 
-.login-hero {
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  padding: 24px 18px 18px;
-  border-radius: 28px;
-  text-align: center;
-  background: radial-gradient(circle at 50% 20%, #2A2F4A, #14151B 75%);
-  box-shadow: 0 14px 28px rgba(20, 21, 27, 0.25);
-}
-.login-tiles { order: -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; list-style: none; }
-.login-tiles li { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px; border-radius: 22px; font-size: 12px; font-weight: 700; color: #17181D; }
-.login-tiles li:nth-child(1) { background: #F2D675; }
-.login-tiles li:nth-child(2) { background: #7BCBA4; }
-.login-tiles li:nth-child(3) { background: #C6DCF4; }
-.login-hero h1, .login-hero p { color: #FFFFFF; }
-.login-hero h1 { font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
-.login-hero p { font-size: 13px; max-width: 250px; margin: 10px auto 0; }
-.login-hero-mark { position: relative; flex: none; width: 112px; height: 112px; border-radius: 50%; background: #3D5BD9; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(10, 16, 70, 0.45); }
-.login-hero-mark::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #8C9FEA; animation: login-breathe 2.4s ease-in-out infinite; }
-@keyframes login-breathe { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.14); opacity: 0; } }
+.tile-clock { background: #14151B; align-items: center; justify-content: center; }
+.tile-clock svg { width: 100%; max-width: 128px; height: auto; }
+.tile-date { background: #F2D675; font-size: 13px; }
+.tile-date strong { font-size: 56px; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.tile-punch, .tile-leave, .tile-tasks { display: none; }
+.tile-punch { background: #7BCBA4; }
+.tile-leave { background: #F7DCDC; }
+.tile-tasks { background: #C6DCF4; }
+
+.login-title { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; }
 
 .login-card {
   display: flex;
@@ -118,7 +111,31 @@
 }
 
 @media (min-width: 900px) {
-  .login-shell { max-width: 880px; grid-template-columns: 1fr 1fr; }
-  .login-brand, .login-footer-notice { grid-column: 1 / -1; }
-  .login-hero { min-height: 340px; }
+  .login-shell { max-width: 1080px; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 14px; }
+  .login-wall { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+  .tile-welcome { grid-column: span 4; grid-row: span 2; justify-content: flex-start; }
+  .tile-welcome p { margin-top: auto; }
+  .tile-clock, .tile-date { grid-column: span 2; min-height: 150px; }
+  .tile-punch, .tile-leave, .tile-tasks { display: flex; grid-column: span 2; min-height: 120px; }
+  .login-footer-notice { grid-column: 1 / -1; }
+}
+
+@media (min-width: 900px) and (max-height: 640px) {
+  .login-wrapper { padding-block: 10px; }
+  .tile-clock, .tile-date { min-height: 130px; }
+  .tile-clock svg { max-width: 104px; }
+  .tile-date strong { font-size: 44px; }
+  .tile-punch, .tile-leave, .tile-tasks { min-height: 92px; padding-block: 14px; }
+  .login-card { padding-block: 16px; }
+}
+
+/* phones: the form comes right after the welcome tile, clock and date follow */
+@media (max-width: 899px) {
+  .login-shell { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .login-wall { display: contents; }
+  .tile-welcome { padding: 18px; }
+  .tile-welcome h1 { margin-top: 6px; }
+  .login-card { grid-column: 1 / -1; order: 1; }
+  .tile-clock, .tile-date { order: 2; }
+  .login-footer-notice { grid-column: 1 / -1; order: 3; }
 }
