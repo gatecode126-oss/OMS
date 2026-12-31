@@ -149,3 +149,35 @@
   .login-orb > svg:last-child { width: 24px; height: 24px; }
   .login-title { font-size: 20px; }
 }
+
+/* Floating labels: the label rests inside the field and lifts on focus or once filled */
+.login-form .form-group:has(#email, #password) { position: relative; gap: 0; }
+.login-form .form-group:has(#email, #password) > label {
+  position: absolute;
+  top: 19px;
+  left: 41px;
+  z-index: 1;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: top 0.18s ease, font-size 0.18s ease, color 0.18s ease;
+}
+.login-form .form-group:has(#email:focus, #password:focus, #email:not(:placeholder-shown), #password:not(:placeholder-shown), #email:-webkit-autofill, #password:-webkit-autofill) > label {
+  top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  color: var(--text-secondary);
+}
+.login-wrapper :is(#email, #password).login-control { height: 56px; padding: 18px 0 0 !important; }
+/* the example text only shows once the label has moved out of its way */
+.login-wrapper .login-control::placeholder { color: transparent; }
+.login-wrapper .login-control:focus::placeholder { color: var(--text-muted); }
+
+@media (max-height: 640px) {
+  .login-wrapper :is(#email, #password).login-control { height: 50px; padding-top: 16px !important; }
+  .login-form .form-group:has(#email, #password) > label { top: 16px; }
+}
