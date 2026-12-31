@@ -152,3 +152,22 @@ input, select, textarea { border-color: transparent; color: var(--text-primary);
   select option::checkmark { order: 1; }
   select option:disabled { opacity: 0.45; cursor: not-allowed; }
 }
+
+/* Shorter dashboard cards */
+.stats-row > .stat-card { padding: 16px 18px; min-height: 0; border-radius: 24px !important; }
+.stats-row > .stat-card .stat-header { margin-bottom: 0; }
+.stats-row > .stat-card .stat-icon-wrapper { width: 34px; height: 34px; border-radius: 12px; }
+.stats-row > .stat-card .stat-value { font-size: 32px; }
+.stats-row > .stat-card .stat-body { gap: 2px; }
+.stats-row > .stat-card .stat-footer { margin-top: 0; }
+.stats-row > .stat-card .stat-sparkline svg { height: 22px; }
+.stats-row > .stat-card :is(.stat-sub-metrics, .sub-metrics-employees, .sub-metrics-pills, .sub-metrics-three-blocks) { margin-top: 10px; padding-top: 10px; gap: 8px; }
+.stats-row > .stat-card :is(.sub-metric-block, .sub-metric-pill, .sub-metric-three-block) { padding: 5px 6px; border-radius: 14px; }
+/* the branch card stacked chip over gauge and made the whole row tall */
+.stats-row > .stat-card .gauge-layout { align-items: center; }
+.stats-row > .stat-card .gauge-right { flex-direction: row; align-items: center; gap: 8px; }
+.stats-row > .stat-card .gauge-right .stat-trend-chip { align-self: center !important; margin-bottom: 0 !important; }
+.stats-row > .stat-card .gauge-container { margin: 0; }
+.stats-row > .stat-card .gauge-layout { flex-direction: row; justify-content: space-between; margin: 0; }
+.stats-row > .stat-card .gauge-left { align-items: flex-start; text-align: left; min-width: 0; }
+.stats-row > .stat-card .gauge-svg { width: 84px; height: 44px; }
