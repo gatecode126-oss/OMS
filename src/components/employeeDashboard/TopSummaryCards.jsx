@@ -5,7 +5,6 @@ import {
   CheckCircle,
   Briefcase,
   FileText,
-  Calendar,
   ArrowUpRight
 } from 'lucide-react';
 
@@ -15,7 +14,6 @@ const TopSummaryCards = ({
   todayTasks = [],
   activeProjectsCount = 0,
   dwrStatus = 'Pending',
-  leaveBalance = 0,
   performance = {}
 }) => {
   const navigate = useNavigate();
@@ -56,15 +54,6 @@ const TopSummaryCards = ({
       icon: FileText,
       color: 'text-warning',
       path: '/work-reports'
-    },
-    {
-      id: 'leave',
-      label: 'Leave Balance',
-      value: `${leaveBalance} Days`,
-      detail: 'Available leaves',
-      icon: Calendar,
-      color: 'text-purple',
-      path: '/leaves'
     }
   ];
 

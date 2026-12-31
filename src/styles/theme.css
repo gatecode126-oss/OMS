@@ -171,3 +171,9 @@ input, select, textarea { border-color: transparent; color: var(--text-primary);
 .stats-row > .stat-card .gauge-layout { flex-direction: row; justify-content: space-between; margin: 0; }
 .stats-row > .stat-card .gauge-left { align-items: flex-start; text-align: left; min-width: 0; }
 .stats-row > .stat-card .gauge-svg { width: 84px; height: 44px; }
+
+/* Small metric boxes inside dashboard widgets */
+.mini-stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; }
+.app-shell-content .mini-stat-row > .mini-stat-card { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 6px; min-width: 0; padding: 12px 14px; text-align: left; border: 0; border-radius: 14px; }
+.app-shell-content .mini-stat-row > .mini-stat-card > span:last-child { margin: 0; font-size: 20px !important; line-height: 1.15; font-weight: 700; font-variant-numeric: tabular-nums; }
+.app-shell-content .mini-stat-row > .mini-stat-card > span:is(.text-warning, .text-success) { color: var(--text-primary) !important; }

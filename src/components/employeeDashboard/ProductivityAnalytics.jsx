@@ -124,7 +124,7 @@ const ProductivityAnalytics = ({
       </div>
       <div className="widget-content flex-column gap-5">
         {/* Stats Row */}
-        <div className="summary-cards-grid" style={{ gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px' }}>
+        <div className="mini-stat-row">
           <div className="mini-stat-card">
             <span className="text-xs text-text-muted block">Completed Tasks (Week)</span>
             <span className="bold-text text-sm block mt-1">{completedThisWeek}</span>

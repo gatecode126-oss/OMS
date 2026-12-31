@@ -198,23 +198,21 @@ const ApplyLeavePanel = ({ open, onClose, onSubmit, balances = [], holidays = []
   if (!open) return null;
 
   const inputStyle = {
-    width: '100%', padding: '9px 12px',
-    background: 'var(--bg-card)',
-    border: '1px solid var(--border-color)',
-    borderRadius: 'var(--radius-md)',
+    width: '100%', minHeight: '48px', padding: '12px 14px',
+    background: 'var(--bg-elevated)',
+    border: '1px solid transparent',
+    borderRadius: '14px',
     color: 'var(--text-primary)',
-    fontSize: '0.84rem',
+    fontSize: '0.9rem',
     boxSizing: 'border-box',
-    outline: 'none',
     fontFamily: 'inherit',
   };
 
   const labelStyle = {
     display: 'block',
-    fontSize: '0.72rem', fontWeight: 600,
+    fontSize: '0.82rem', fontWeight: 600,
     color: 'var(--text-secondary)',
-    marginBottom: '5px',
-    textTransform: 'uppercase', letterSpacing: '0.04em',
+    marginBottom: '8px',
   };
 
   const SelectedTypeIcon = LEAVE_TYPES.find(t => t.code === form.type)?.Icon || MdAssignment;
@@ -222,32 +220,32 @@ const ApplyLeavePanel = ({ open, onClose, onSubmit, balances = [], holidays = []
 
   return (
     <div style={{
-      background: 'var(--bg-elevated)',
-      border: '1px solid var(--border-color)',
-      borderRadius: 'var(--radius-lg)',
-      padding: '22px 24px',
+      background: 'var(--bg-card)',
+      borderRadius: '24px',
+      padding: '24px',
       marginBottom: '4px',
+      boxShadow: '0 8px 20px rgba(23, 24, 29, 0.07)',
       animation: 'slideDown 0.25s ease',
     }}>
       <style>{`@keyframes slideDown { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }`}</style>
 
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(127, 127, 140, 0.15)', border: '1px solid rgba(255, 255, 255, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <BsCalendar2Date size={16} style={{ color: '#ffffff' }} />
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '22px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div style={{ width: '44px', height: '44px', borderRadius: '14px', background: 'var(--color-primary)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <BsCalendar2Date size={20} />
           </div>
-          <h3 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+          <h3 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 700, color: 'var(--text-primary)' }}>
             {editingLeave ? 'Edit Leave Request' : 'Apply for Leave'}
           </h3>
         </div>
         <button
+          type="button"
           onClick={onClose}
-          style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', padding: '4px', display: 'flex', borderRadius: '6px' }}
-          onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-card)'}
-          onMouseLeave={e => e.currentTarget.style.background = 'none'}
+          aria-label="Close"
+          style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--bg-elevated)', border: 'none', cursor: 'pointer', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
         >
-          <MdClose size={20} />
+          <MdClose size={18} />
         </button>
       </div>
 
@@ -263,26 +261,29 @@ const ApplyLeavePanel = ({ open, onClose, onSubmit, balances = [], holidays = []
         <form onSubmit={handleSubmit}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(155px, 1fr))', gap: '14px', marginBottom: '14px' }}>
             {/* Leave Type */}
-            <div>
-              <label style={labelStyle}>Leave Type</label>
-              <select
-                value={form.type}
-                onChange={e => setForm(p => ({ ...p, type: e.target.value }))}
-                style={inputStyle}
-                required
-              >
-                <option value="">-- Select --</option>
-                {activePolicies.map(p => (
-                  <option key={p.leaveCode} value={p.leaveCode}>
-                    {p.leaveName} ({p.leaveCode})
-                  </option>
-                ))}
-                <option value="custom">Other / Custom</option>
-              </select>
+            <div style={{ gridColumn: '1 / -1' }} role="group" aria-label="Leave Type">
+              <span style={labelStyle}>Leave Type</span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                {[...activePolicies, { leaveCode: 'custom', leaveName: 'Other / Custom' }].map(p => {
+                  const active = form.type === p.leaveCode;
+                  return (
+                    <button
+                      key={p.leaveCode}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setForm(f => ({ ...f, type: p.leaveCode }))}
+                      style={{ minHeight: '40px', padding: '0 18px', borderRadius: '999px', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.86rem', fontWeight: 600, background: active ? 'var(--text-primary)' : 'var(--bg-elevated)', color: active ? 'var(--bg-card)' : 'var(--text-primary)' }}
+                    >
+                      {p.leaveCode === 'custom' || p.leaveCode === p.leaveName ? p.leaveName : `${p.leaveName} (${p.leaveCode})`}
+                    </button>
+                  );
+                })}
+              </div>
               {form.type === 'custom' && (
-                <div style={{ marginTop: '8px' }}>
+                <div style={{ marginTop: '10px' }}>
                   <input
                     type="text"
+                    aria-label="Custom leave type"
                     placeholder="Enter custom leave type..."
                     value={customType}
                     onChange={e => setCustomType(e.target.value)}
@@ -330,8 +331,8 @@ const ApplyLeavePanel = ({ open, onClose, onSubmit, balances = [], holidays = []
               <label style={labelStyle}>Working Days</label>
               <div style={{
                 ...inputStyle,
-                background: 'var(--bg-elevated)',
-                color: days > 0 ? 'var(--color-success)' : 'var(--text-muted)',
+                background: days > 0 ? 'var(--color-primary)' : 'var(--bg-elevated)',
+                color: days > 0 ? '#fff' : 'var(--text-muted)',
                 fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px'
               }}>
                 {days > 0 ? `${days} day${days !== 1 ? 's' : ''}` : '— auto calc'}
@@ -358,7 +359,7 @@ const ApplyLeavePanel = ({ open, onClose, onSubmit, balances = [], holidays = []
               fontSize: '0.78rem',
               color: remaining > 2 ? 'var(--color-success)' : remaining > 0 ? 'var(--color-warning)' : 'var(--color-danger)',
               marginBottom: '14px', padding: '9px 12px',
-              background: 'var(--bg-card)', borderRadius: '7px',
+              background: 'var(--bg-elevated)', borderRadius: '14px',
             }}>
               <BsInfoCircle size={14} style={{ flexShrink: 0 }} />
               Balance for <strong style={{ marginLeft: '3px' }}>{selectedTypeLabel}</strong>:&nbsp;
@@ -379,11 +380,11 @@ const ApplyLeavePanel = ({ open, onClose, onSubmit, balances = [], holidays = []
           )}
 
           {/* Footer buttons */}
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', flexWrap: 'wrap' }}>
             <button
               type="button"
               onClick={onClose}
-              style={{ padding: '8px 18px', background: 'transparent', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', color: 'var(--text-secondary)', cursor: 'pointer', fontSize: '0.82rem', fontWeight: 600 }}
+              style={{ height: '46px', padding: '0 24px', background: 'var(--bg-elevated)', border: 'none', borderRadius: '999px', color: 'var(--text-primary)', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 600 }}
             >
               Cancel
             </button>
@@ -391,16 +392,16 @@ const ApplyLeavePanel = ({ open, onClose, onSubmit, balances = [], holidays = []
               type="submit"
               disabled={submitting}
               style={{
-                padding: '8px 20px',
-                background: 'var(--color-success, #10b981)', color: '#fff',
-                border: 'none', borderRadius: 'var(--radius-md)',
+                height: '46px', padding: '0 28px',
+                background: 'var(--color-primary)', color: '#fff',
+                border: 'none', borderRadius: '999px',
                 cursor: submitting ? 'not-allowed' : 'pointer',
-                fontSize: '0.82rem', fontWeight: 700,
-                display: 'flex', alignItems: 'center', gap: '7px',
+                fontSize: '0.9rem', fontWeight: 700,
+                display: 'flex', alignItems: 'center', gap: '8px',
                 opacity: submitting ? 0.7 : 1, transition: 'opacity 0.2s',
               }}
             >
-              <IoSendSharp size={14} />
+              <IoSendSharp size={15} />
               {submitting ? 'Submitting…' : (editingLeave ? 'Update Request' : 'Submit Request')}
             </button>
           </div>

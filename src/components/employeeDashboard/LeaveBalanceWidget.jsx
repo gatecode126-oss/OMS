@@ -107,7 +107,7 @@ const LeaveBalanceWidget = ({
         </div>
 
         {/* Leave Status counts with tinted cards */}
-        <div className="summary-cards-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginTop: '4px' }}>
+        <div className="mini-stat-row" style={{ marginTop: '4px' }}>
           <div className="mini-stat-card" style={{ 
             background: 'rgba(245, 158, 11, 0.04)', 
             boxShadow: 'none',

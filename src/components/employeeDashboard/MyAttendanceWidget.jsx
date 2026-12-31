@@ -162,7 +162,7 @@ const MyAttendanceWidget = ({
         </div>
 
         {/* Numeric stats with tinted professional styling */}
-        <div className="summary-cards-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
+        <div className="mini-stat-row">
           <div className="mini-stat-card" style={{ 
             background: 'rgba(59, 130, 246, 0.04)', 
             boxShadow: 'none',

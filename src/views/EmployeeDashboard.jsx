@@ -441,7 +441,6 @@ const EmployeeDashboard = () => {
         todayTasks={todayTasks}
         activeProjectsCount={activeProjectsCount}
         dwrStatus={todayReport.status}
-        leaveBalance={leaveBalance}
         performance={currentUser.performanceScore}
       />
 
