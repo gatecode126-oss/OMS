@@ -3,7 +3,7 @@ import './Login.css';
 import { useNavigate } from '@/lib/router';
 import { useApp } from '../context/AppContext';
 import Button from '../components/common/Button';
-import { Key, Mail, Eye, EyeOff, ShieldCheck, Smartphone, CheckCircle, ArrowLeft, AlertCircle } from 'lucide-react';
+import { Key, Mail, Eye, EyeOff, ShieldCheck, Smartphone, CheckCircle, ArrowLeft, AlertCircle, Fingerprint, Lock } from 'lucide-react';
 
 // Default OTP for forgot password flow
 const VALID_OTP = '1234';
@@ -45,6 +45,18 @@ const Login = () => {
   const [otpError, setOtpError] = useState('');
   const [pwError, setPwError] = useState('');
   const [otpSent, setOtpSent] = useState(false);
+
+  // How far the form is filled drives the ring and the button
+  const emailOk = /^\S+@\S+\.\S+$/.test(email.trim());
+  const progress = (emailOk ? 50 : 0) + (password ? 50 : 0);
+  const state = loading ? 'is-loading' : signInError ? 'is-error' : progress === 100 ? 'is-ready' : '';
+  const OrbIcon = !password ? Fingerprint : showPassword ? Eye : Lock;
+
+  // Background shapes drift with the pointer; CSS variables, so no re-render
+  const drift = (e) => {
+    e.currentTarget.style.setProperty('--mx', (e.clientX / window.innerWidth - 0.5).toFixed(3));
+    e.currentTarget.style.setProperty('--my', (e.clientY / window.innerHeight - 0.5).toFixed(3));
+  };
 
   // ─── Sign In ───────────────────────────────────────────────────────
   const handleSubmit = (e) => {
@@ -179,10 +191,18 @@ const Login = () => {
   };
 
   return (
-    <div className="login-wrapper flex-center">
+    <div className="login-wrapper flex-center" onPointerMove={drift}>
+      <div className="login-shapes" aria-hidden="true"><i /><i /><i /><i /></div>
       <div className="login-shell animate-slide-up">
-        <div className="login-card">
+        <div className={`login-card ${state}`}>
           <div className="login-brand"><span className="login-logo">G</span>Gatecode OMS</div>
+          <div className="login-orb" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+              <circle className="orb-track" cx="50" cy="50" r="45" />
+              <circle className="orb-fill" cx="50" cy="50" r="45" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - progress} />
+            </svg>
+            <OrbIcon size={34} />
+          </div>
 
         {/* ── SIGN IN FORM ── */}
         {authMode === 'signin' && (

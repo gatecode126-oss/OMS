@@ -1,27 +1,37 @@
-/* Black, form only. Local tokens so it stays dark whatever theme the portal uses. */
+/* The page follows the portal theme; the card stays black with its own tokens. */
 .login-wrapper {
-  --bg-app: #0E0F13;
-  --bg-card: #17181D;
-  --bg-elevated: #23242C;
-  --text-primary: #F4F5F7;
-  --text-secondary: #B9BAC2;
-  --text-muted: #8E8F99;
-  --color-primary: #F4F5F7;
-  --shadow-focus: 0 0 0 3px rgba(244, 245, 247, 0.22);
-  color-scheme: dark;
   position: fixed;
   inset: 0;
   z-index: 9999; /* overlays the layout shell */
   display: flex;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 20px 18px;
   background: var(--bg-app);
-  color: var(--text-primary);
 }
 
-.login-shell { width: 100%; max-width: 420px; margin: auto; display: grid; gap: 14px; }
+.login-shapes { position: fixed; inset: 0; pointer-events: none; }
+.login-shapes i { position: absolute; border-radius: 50%; translate: calc(var(--mx, 0) * var(--d)) calc(var(--my, 0) * var(--d)); transition: translate 0.4s ease-out; animation: login-float 9s ease-in-out infinite alternate; }
+.login-shapes i:nth-child(1) { --d: 60px; width: 34vmin; height: 34vmin; top: -8vmin; left: 8vw; background: #F2D675; }
+.login-shapes i:nth-child(2) { --d: -90px; width: 26vmin; height: 26vmin; bottom: -6vmin; left: 18vw; background: #7BCBA4; animation-delay: -3s; }
+.login-shapes i:nth-child(3) { --d: 80px; width: 40vmin; height: 40vmin; top: 12vh; right: 6vw; background: #C6DCF4; animation-delay: -5s; }
+.login-shapes i:nth-child(4) { --d: -50px; width: 18vmin; height: 18vmin; bottom: 8vh; right: 20vw; background: #3D5BD9; animation-delay: -7s; }
+@keyframes login-float { from { transform: translateY(-14px) scale(0.96); } to { transform: translateY(18px) scale(1.04); } }
+
+.login-shell { position: relative; width: 100%; max-width: 420px; margin: auto; display: grid; gap: 14px; }
 
 .login-card {
+  --bg-card: #17181D;
+  --bg-elevated: #23242C;
+  --text-primary: #F4F5F7;
+  --text-secondary: #B9BAC2;
+  --text-muted: #8E8F99;
+  --color-primary: #8C9FEA;
+  --shadow-focus: 0 0 0 3px rgba(140, 159, 234, 0.35);
+  color-scheme: dark;
+  color: var(--text-primary);
+  box-shadow: 0 30px 60px rgba(20, 21, 27, 0.28);
+  animation: login-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -74,9 +84,13 @@
   color: #17181D;
   font-size: 16px;
   font-weight: 700;
+  transition: background 0.35s ease, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .login-card .login-submit-btn:hover:not(:disabled),
-.login-card .forgot-submit-btn:hover:not(:disabled) { background: #FFFFFF; }
+.login-card .forgot-submit-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.login-card .login-submit-btn:active:not(:disabled) { transform: scale(0.97); }
+.login-card.is-ready .login-submit-btn,
+.login-card.is-loading .login-submit-btn { background: #F2D675; }
 
 .login-footer-notice { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; text-align: center; color: var(--text-secondary); }
 
@@ -107,4 +121,31 @@
   .login-title { font-size: 26px; }
   .login-wrapper .login-control { height: 42px; }
   .login-card .login-submit-btn { height: 46px; }
+}
+
+@keyframes login-in { from { opacity: 0; transform: translateY(22px) scale(0.97); } }
+
+.login-brand { justify-content: center; }
+.login-title { text-align: center; }
+.login-orb { position: relative; align-self: center; width: 92px; height: 92px; display: flex; align-items: center; justify-content: center; color: #F4F5F7; transition: color 0.3s ease, transform 0.3s ease; }
+.login-orb svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; fill: none; stroke-width: 5; stroke-linecap: round; }
+.orb-track { stroke: #2C2E38; }
+.orb-fill { stroke: #8C9FEA; transition: stroke-dashoffset 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), stroke 0.3s ease; }
+.login-card.is-ready .login-orb { color: #7BCBA4; transform: scale(1.06); }
+.login-card.is-ready .orb-fill { stroke: #7BCBA4; }
+.login-card.is-error .login-orb { color: #EC8A8A; animation: shake 0.4s ease-in-out; }
+.login-card.is-error .orb-fill { stroke: #EC8A8A; }
+.login-card.is-loading .orb-fill { stroke: #F2D675; }
+.login-card.is-loading .login-orb svg:first-child { animation: login-spin 0.9s linear infinite; }
+.login-card.is-loading .orb-fill { stroke-dashoffset: 70; }
+@keyframes login-spin { to { rotate: 270deg; } }
+
+/* each field lights up in its own colour */
+.login-form .form-group:has(#email):focus-within .input-icon { color: #C6DCF4; }
+.login-form .form-group:has(#password):focus-within .input-icon { color: #F2D675; }
+
+@media (max-height: 640px) {
+  .login-orb { width: 60px; height: 60px; }
+  .login-orb > svg:last-child { width: 24px; height: 24px; }
+  .login-title { font-size: 20px; }
 }
