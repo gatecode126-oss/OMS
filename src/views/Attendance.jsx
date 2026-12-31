@@ -2349,13 +2349,16 @@ const Attendance = () => {
                 </select>
               </div>
             )}
+            <Button variant="primary" onClick={() => setSelfAttModalOpen(true)} icon={Clock} size="sm" disabled={!!personalTodayRecord?.punchOut}>
+              {personalTodayRecord?.punchOut ? 'Punched Out' : personalTodayRecord?.punchIn ? 'Punch Out' : 'Punch In'}
+            </Button>
             <Button variant="secondary" onClick={personalRefetch} icon={RefreshCw} size="sm">Refresh</Button>
             <Button variant="outline" onClick={handleDownloadReport} icon={Download} size="sm">Download Report</Button>
           </div>
         </div>
 
         {/* ── 5 Stat Cards ── */}
-        <div style={{
+        <div className="stat-tiles" style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(155px, 1fr))',
           gap: '12px'

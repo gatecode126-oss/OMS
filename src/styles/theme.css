@@ -28,3 +28,78 @@ input, select, textarea { border-color: transparent; color: var(--text-primary);
 .app-shell-layout .btn-md { min-height: 44px; }
 .app-shell-layout .btn-secondary { background: var(--bg-card); color: var(--text-primary); border-color: transparent; box-shadow: var(--shadow-sm); }
 .app-shell-layout .btn-secondary:hover:not(:disabled) { background: var(--bg-elevated); border-color: transparent; }
+
+/* ==========================================================================
+   STAT TILES: solid colour, flat, big number (blue, ink, yellow, sky, green, white)
+   ========================================================================== */
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > * {
+  background: var(--tone-bg) !important;
+  color: var(--tone-ink) !important;
+  border: 0 !important;
+  border-radius: 28px !important;
+  box-shadow: none !important;
+  min-width: 0;
+  --text-primary: var(--tone-ink);
+  --text-secondary: var(--tone-ink);
+  --text-muted: var(--tone-ink);
+  transition: transform 0.2s ease;
+}
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > *::before, :is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > *::after { display: none !important; }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > *:hover { transform: translateY(-2px); }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > :nth-child(6n+1) { --tone-bg: #1D42F5; --tone-ink: #FFFFFF; --tone-soft: rgba(255, 255, 255, 0.16); }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > :nth-child(6n+2) { --tone-bg: #14151B; --tone-ink: #FFFFFF; --tone-soft: rgba(255, 255, 255, 0.10); }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > :nth-child(6n+3) { --tone-bg: #FBD94F; --tone-ink: #17181D; --tone-soft: rgba(23, 24, 29, 0.08); }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > :nth-child(6n+4) { --tone-bg: #BBDBFC; --tone-ink: #17181D; --tone-soft: rgba(255, 255, 255, 0.55); }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > :nth-child(6n+5) { --tone-bg: #52D698; --tone-ink: #17181D; --tone-soft: rgba(255, 255, 255, 0.42); }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > :nth-child(6n) { --tone-bg: #FFFFFF; --tone-ink: #17181D; --tone-soft: #ECEDF0; }
+:root:not(.light-theme) :is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > :nth-child(6n) { --tone-bg: #17181D; --tone-ink: #F4F5F7; --tone-soft: #23242C; }
+:root:not(.light-theme) :is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > :nth-child(6n+2) { --tone-bg: #23242C; }
+
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > * :is(h1, h2, h3, h4, h5, span, p, div, strong, small, b, svg, text) { color: var(--tone-ink) !important; }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > * :is(h2, h3, [class*="value"], [class*="number"], [class*="count"]) { font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > * :is([class*="icon"], [class*="chip"], [class*="badge"], [class*="trend-chip"], [class*="sub-metric-block"], [class*="sub-metric-pill"], [class*="sub-metric-three"]):not(svg, [class*="icon-block"], [class*="sub-metric-block-icon"], [class*="sub-metric-block-text"], [class*="sub-metric-block-val"], [class*="sub-metric-block-lbl"]) {
+  background: var(--tone-soft) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > * :is([class*="sub-metric-pill-"], [class*="sub-metric-three-block-"], [class*="sub-metric-block-"], [class*="sub-pill-icon"], [class*="sub-three-block-icon"]) { background: transparent !important; }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > * :is(.sub-metric-block, .sub-metric-pill, .sub-metric-three-block) { border-radius: 16px; min-width: 0; flex: 1 1 64px; }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > * :is(.sub-metrics-pills, .sub-metrics-three-blocks, .sub-metrics-employees) { flex-wrap: wrap; }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > * .stat-sparkline path[stroke] { stroke: var(--tone-ink); }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > * .stat-sparkline circle { fill: var(--tone-ink); stroke: transparent; }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > * .stat-sparkline stop { stop-color: var(--tone-ink); }
+
+.stats-row > .stat-card { padding: 22px; }
+.stats-row > .stat-card .stat-value { font-size: 44px; line-height: 1.05; }
+.stats-row > .stat-card .stat-label { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 600; }
+.stats-row > .stat-card .trend-desc { opacity: 0.8; }
+
+/* ==========================================================================
+   RESPONSIVE: nothing may push a page wider than the screen
+   ========================================================================== */
+.app-shell-main, .app-shell-content, .page-entry-container, .page-entry-container > * { min-width: 0; max-width: 100%; }
+.app-shell-content :is([class*="grid"], [class*="row"], [class*="layout"], [class*="split"]) > *,
+.app-shell-content .card { min-width: 0; }
+.app-shell-content :is(img, canvas, video) { max-width: 100%; }
+/* wide tables scroll inside their own box */
+.app-shell-content :has(> table) { overflow-x: auto; }
+
+.stats-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) !important; }
+
+@media (max-width: 1280px) {
+  .app-shell-content :is(.charts-row, .dashboard-splits) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .app-shell-content h1 { font-size: 1.6rem; }
+  .app-shell-content .card { padding: 16px; }
+  .app-shell-content :is([class*="header"], [class*="toolbar"], [class*="actions"], [class*="filters"], [class*="tabs"]) { flex-wrap: wrap; }
+}
+
+.app-shell-content div:has(> .notif-filter-btn) { flex-wrap: wrap; }
+
+/* Period tabs and segmented controls: white pill track, ink active */
+.app-shell-content [class*="tabs"] :is(button.active, [class*="tab"].active) { background: var(--text-primary) !important; color: var(--bg-card) !important; border-radius: 999px; }
+.app-shell-content [class*="tabs"] button { border-radius: 999px; }
+
+.app-shell-content .teams-top-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); overflow: visible; }
+.app-shell-content .teams-top-cards > * { width: auto; }

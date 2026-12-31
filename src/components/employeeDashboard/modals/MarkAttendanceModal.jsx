@@ -34,6 +34,7 @@ const MarkAttendanceModal = ({
   const [action, setAction] = useState('in');
   const [location, setLocation] = useState('WFO');
   const [notes, setNotes] = useState('');
+  const [saving, setSaving] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
 
   // Keep clock running
@@ -64,7 +65,7 @@ const MarkAttendanceModal = ({
     return `${year}-${month}-${day}`;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const todayStr = getLocalDateString(currentTime);
@@ -92,8 +93,10 @@ const MarkAttendanceModal = ({
         notes: notes
       };
 
-      addAttendanceRecord(newRecord);
-      addToast('success', `Punched in successfully at ${formattedTimeStr}`);
+      setSaving(true);
+      const ok = await addAttendanceRecord(newRecord);
+      setSaving(false);
+      if (!ok) return; // the context already showed the server's message
     } else if (action === 'out') {
       if (!todayRecord.punchIn) {
         addToast('error', 'Must punch in first!');
@@ -120,7 +123,8 @@ const MarkAttendanceModal = ({
       const toastMins = diffMins % 60;
       const formattedDuration = `${toastHrs}h ${toastMins}m`;
 
-      updateAttendanceRecord(todayRecord.id, {
+      setSaving(true);
+      const ok = await updateAttendanceRecord(todayRecord.id, {
         ...todayRecord,
         punchOut: formattedTimeStr,
         totalHours: diffHrs,
@@ -129,6 +133,8 @@ const MarkAttendanceModal = ({
         workMode: location,
         notes: notes
       });
+      setSaving(false);
+      if (!ok) return;
       addToast('success', `Punched out successfully at ${formattedTimeStr}. Total working hours: ${formattedDuration}`);
     } else {
       addToast('info', `Logged ${action === 'break_start' ? 'Break Start' : 'Break End'} at ${formattedTimeStr}`);
@@ -222,7 +228,7 @@ const MarkAttendanceModal = ({
           </button>
           <button
             type="submit"
-            disabled={!!todayRecord.punchIn && !!todayRecord.punchOut}
+            disabled={saving || (!!todayRecord.punchIn && !!todayRecord.punchOut)}
             className={`attendance-btn-submit ${(todayRecord.punchIn && todayRecord.punchOut) ? 'disabled' : ''}`}
             style={(todayRecord.punchIn && todayRecord.punchOut) ? {
               opacity: 0.5,
@@ -231,7 +237,7 @@ const MarkAttendanceModal = ({
               boxShadow: 'none'
             } : {}}
           >
-            Submit
+            {saving ? 'Saving…' : 'Submit'}
           </button>
         </div>
       </form>

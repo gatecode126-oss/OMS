@@ -1367,7 +1367,7 @@ const LeaveManagement = () => {
         </div>
 
         {/* ── Quick Stats Row ── */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
+        <div className="stat-tiles" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
           {[
             {
               label: 'Available Balance',

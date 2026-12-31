@@ -4230,6 +4230,7 @@ export const AppProvider = ({ children }) => {
   };
 
   const addAttendanceRecord = async (newRecord) => {
+    let saved = false;
     try {
       const response = await fetch((window.API_URL || 'http://localhost:5000') + '/api/v1/attendance', {
         method: 'POST',
@@ -4241,6 +4242,7 @@ export const AppProvider = ({ children }) => {
       });
       const result = await response.json();
       if (result.status === 'success') {
+        saved = true;
         setAttendance(prev => [result.data, ...prev]);
         addActivityLog(`Logged attendance record for ${result.data.employeeName}`, 'Attendance', 'success');
         addToast('success', 'Attendance record logged successfully.');
@@ -4270,9 +4272,11 @@ export const AppProvider = ({ children }) => {
       console.error('Error logging attendance:', err);
       addToast('error', 'Network error while logging attendance');
     }
+    return saved;
   };
 
   const updateAttendanceRecord = async (id, updatedData) => {
+    let saved = false;
     try {
       const response = await fetch(`${window.API_URL || "http://localhost:5000"}/api/v1/attendance/${id}`, {
         method: 'PUT',
@@ -4284,6 +4288,7 @@ export const AppProvider = ({ children }) => {
       });
       const result = await response.json();
       if (result.status === 'success') {
+        saved = true;
         setAttendance(prev =>
           prev.map(a => (a.id === id ? result.data : a))
         );
@@ -4306,6 +4311,7 @@ export const AppProvider = ({ children }) => {
       console.error('Error updating attendance:', err);
       addToast('error', 'Network error while updating attendance');
     }
+    return saved;
   };
 
   // Tasks Handlers
