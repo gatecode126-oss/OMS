@@ -14,7 +14,7 @@ input, select, textarea { border-color: transparent; color: var(--text-primary);
 :root.light-theme input, :root.light-theme select, :root.light-theme textarea { color: var(--text-primary); }
 :root.light-theme input[type="date"]::-webkit-calendar-picker-indicator { filter: none; }
 
-:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+:focus-visible:not(input, select, textarea) { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -57,7 +57,7 @@ input, select, textarea { border-color: transparent; color: var(--text-primary);
 
 :is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > * :is(h1, h2, h3, h4, h5, span, p, div, strong, small, b, svg, text) { color: var(--tone-ink) !important; }
 :is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > * :is(h2, h3, [class*="value"], [class*="number"], [class*="count"]) { font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > * :is([class*="icon"], [class*="chip"], [class*="badge"], [class*="trend-chip"], [class*="sub-metric-block"], [class*="sub-metric-pill"], [class*="sub-metric-three"]):not(svg, [class*="icon-block"], [class*="sub-metric-block-icon"], [class*="sub-metric-block-text"], [class*="sub-metric-block-val"], [class*="sub-metric-block-lbl"]) {
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row) > * :is([class*="icon"], [class*="chip"], [class*="badge"], [class*="trend-chip"], [class*="sub-metric-block"], [class*="sub-metric-pill"], [class*="sub-metric-three"]):not(svg, [class*="icon-block"], [class*="sub-metric-block-icon"], [class*="sub-metric-block-text"], [class*="sub-metric-block-val"], [class*="sub-metric-block-lbl"], [class*="sub-metric-pill-"], [class*="sub-metric-three-block-"]) {
   background: var(--tone-soft) !important;
   border-color: transparent !important;
   box-shadow: none !important;

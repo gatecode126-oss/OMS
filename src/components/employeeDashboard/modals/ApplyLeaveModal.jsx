@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import Modal from '../../common/Modal';
 import { useApp } from '../../../context/AppContext';
-import { BsCalendar2Date, BsInfoCircle } from 'react-icons/bs';
-import { IoSendSharp } from 'react-icons/io5';
+import { Calendar as BsCalendar2Date, Info as BsInfoCircle } from 'lucide-react';
+import { Send as IoSendSharp } from 'lucide-react';
 import YearFixedDateInput from '../../common/YearFixedDateInput';
 
 const sanitizeYearInput = (dateStr) => {

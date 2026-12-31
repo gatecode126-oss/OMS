@@ -497,14 +497,14 @@ const WorkflowDetailPage = ({ workflow: wfInit, onBack, onEdit, employees }) => 
             <div style={secHdr}>Stage Updates</div>
             {stageNotifications.map(n => (
               <div key={n.id} style={{ ...rowItem, display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>🔔 {n.msg}</span>
+                <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>{n.msg}</span>
                 <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{n.ts}</span>
               </div>
             ))}
             <div style={secHdr}>Deadline Alerts</div>
             {deadlineAlerts.map(d => (
               <div key={d.id} style={{ ...rowItem, borderLeft: `3px solid ${d.severity === 'danger' ? '#ef4444' : '#f59e0b'}` }}>
-                <span style={{ fontSize: '0.82rem', color: d.severity === 'danger' ? '#ef4444' : '#f59e0b' }}>⚠️ {d.msg}</span>
+                <span style={{ fontSize: '0.82rem', color: d.severity === 'danger' ? '#ef4444' : '#f59e0b' }}>{d.msg}</span>
               </div>
             ))}
           </div>

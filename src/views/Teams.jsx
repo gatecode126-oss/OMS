@@ -1125,11 +1125,11 @@ const Teams = () => {
                 </h3>
                 <div className="teams-table-exports">
                   <button className="teams-export-btn" onClick={() => setShowSummary(!showSummary)}>
-                    {showSummary ? '🙈 Hide KPIs' : '👁️ Show KPIs'}
+                    {showSummary ? 'Hide KPIs' : 'Show KPIs'}
                   </button>
-                  <button className="teams-export-btn" onClick={() => handleExport('PDF')}>📄 PDF</button>
-                  <button className="teams-export-btn" onClick={() => handleExport('Excel')}>📊 Excel</button>
-                  <button className="teams-export-btn" onClick={() => handleExport('CSV')}>📁 CSV</button>
+                  <button className="teams-export-btn" onClick={() => handleExport('PDF')}>PDF</button>
+                  <button className="teams-export-btn" onClick={() => handleExport('Excel')}>Excel</button>
+                  <button className="teams-export-btn" onClick={() => handleExport('CSV')}>CSV</button>
                 </div>
               </div>
 
@@ -1568,12 +1568,12 @@ const Teams = () => {
                     <span>Super Admin Actions</span>
                   </h3>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <button className="teams-export-btn" style={{ justifyContent: 'center' }} onClick={() => { setAddMembersForm({ teamId: '', employeeId: '' }); setShowAddMembersModal(true); }}>➕ Add Team Members</button>
-                    <button className="teams-export-btn" style={{ justifyContent: 'center' }} onClick={() => { setRemoveMembersForm({ teamId: '', employeeId: '' }); setShowRemoveMembersModal(true); }}>➖ Remove Team Members</button>
-                    <button className="teams-export-btn" style={{ justifyContent: 'center' }} onClick={() => { setTransferForm({ employeeId: '', fromTeamId: '', toTeamId: '' }); setShowTransferEmployeesModal(true); }}>🔄 Transfer Employees</button>
-                    <button className="teams-export-btn" style={{ justifyContent: 'center' }} onClick={() => { setAssignLeaderForm({ teamId: '', employeeId: '' }); setShowAssignLeaderModal(true); }}>👤 Assign Team Leader</button>
-                    <button className="teams-export-btn" style={{ justifyContent: 'center' }} onClick={() => { setChangeManagerForm({ employeeId: '', managerName: '' }); setShowChangeManagerModal(true); }}>🔁 Change Reporting Manager</button>
-                    <button className="teams-export-btn" style={{ justifyContent: 'center' }} onClick={() => { setAllocateProjectForm({ teamId: '', projectName: '', description: '', priority: 'Medium', dueDate: '' }); setShowAllocateProjectModal(true); }}>📁 Allocate Projects</button>
+                    <button className="teams-export-btn" style={{ justifyContent: 'center' }} onClick={() => { setAddMembersForm({ teamId: '', employeeId: '' }); setShowAddMembersModal(true); }}>Add Team Members</button>
+                    <button className="teams-export-btn" style={{ justifyContent: 'center' }} onClick={() => { setRemoveMembersForm({ teamId: '', employeeId: '' }); setShowRemoveMembersModal(true); }}>Remove Team Members</button>
+                    <button className="teams-export-btn" style={{ justifyContent: 'center' }} onClick={() => { setTransferForm({ employeeId: '', fromTeamId: '', toTeamId: '' }); setShowTransferEmployeesModal(true); }}>Transfer Employees</button>
+                    <button className="teams-export-btn" style={{ justifyContent: 'center' }} onClick={() => { setAssignLeaderForm({ teamId: '', employeeId: '' }); setShowAssignLeaderModal(true); }}>Assign Team Leader</button>
+                    <button className="teams-export-btn" style={{ justifyContent: 'center' }} onClick={() => { setChangeManagerForm({ employeeId: '', managerName: '' }); setShowChangeManagerModal(true); }}>Change Reporting Manager</button>
+                    <button className="teams-export-btn" style={{ justifyContent: 'center' }} onClick={() => { setAllocateProjectForm({ teamId: '', projectName: '', description: '', priority: 'Medium', dueDate: '' }); setShowAllocateProjectModal(true); }}>Allocate Projects</button>
                   </div>
                 </div>
               )}
@@ -1615,11 +1615,11 @@ const Teams = () => {
                 </h3>
                 <div className="teams-comm-list" style={{ marginBottom: 16 }}>
                   <div className="teams-comm-card">
-                    <span className="teams-comm-title">📢 General Announcement</span>
+                    <span className="teams-comm-title">General Announcement</span>
                     <p className="teams-comm-desc">Summer sprint cycle planning schedule is uploaded under document stores.</p>
                   </div>
                   <div className="teams-comm-card">
-                    <span className="teams-comm-title">💬 Tech Internal Discussion</span>
+                    <span className="teams-comm-title">Tech Internal Discussion</span>
                     <p className="teams-comm-desc">Migration review scheduled for next Monday 10:00 AM.</p>
                   </div>
                 </div>
@@ -1717,9 +1717,9 @@ const Teams = () => {
                   </div>
                   {hasPermission('team_management', 'export') && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: 4 }}>
-                      <Button variant="secondary" size="sm" onClick={() => handleExport(exportFormat)}>📄 Team Performance Summary</Button>
-                      <Button variant="secondary" size="sm" onClick={() => handleExport(exportFormat)}>📄 Employee Workload Audit</Button>
-                      <Button variant="secondary" size="sm" onClick={() => handleExport(exportFormat)}>📄 Roster Attendance Analytics</Button>
+                      <Button variant="secondary" size="sm" onClick={() => handleExport(exportFormat)}>Team Performance Summary</Button>
+                      <Button variant="secondary" size="sm" onClick={() => handleExport(exportFormat)}>Employee Workload Audit</Button>
+                      <Button variant="secondary" size="sm" onClick={() => handleExport(exportFormat)}>Roster Attendance Analytics</Button>
                     </div>
                   )}
                 </div>

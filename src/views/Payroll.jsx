@@ -2924,7 +2924,7 @@ const Payroll = () => {
                     <div>Employee: <strong>{currentUser?.name} ({currentUser?.id})</strong></div>
                     <div>Department: <strong>{currentUser?.department || 'Staff'}</strong></div>
                   </div>
-                  <div className="font-xsmall text-danger">⚠️ Submitting this ticket will freeze the payroll recalculation lock until HR investigates and resolves the dispute.</div>
+                  <div className="font-xsmall text-danger">Submitting this ticket will freeze the payroll recalculation lock until HR investigates and resolves the dispute.</div>
                 </div>
 
                 <div className="flex-end gap-3 border-top pt-4">

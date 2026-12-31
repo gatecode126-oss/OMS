@@ -1,5 +1,5 @@
 import React from 'react';
-import { MdBeachAccess, MdLocalHospital, MdDateRange, MdChildCare, MdPeople, MdAssignment } from 'react-icons/md';
+import { Umbrella as MdBeachAccess, HeartPulse as MdLocalHospital, CalendarRange as MdDateRange, Baby as MdChildCare, Users as MdPeople, ClipboardList as MdAssignment } from 'lucide-react';
 
 const TYPE_CONFIG = {
   CL:        { label: 'Casual Leave',    Icon: MdBeachAccess,    accent: '#10b981' },

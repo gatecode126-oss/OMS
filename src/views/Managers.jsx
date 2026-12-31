@@ -1697,7 +1697,7 @@ const Managers = () => {
                                 )}
                               </div>
                             </div>
-                          )):<div style={{textAlign:'center',padding:'16px',color:'var(--text-muted)',fontSize:'0.82rem'}}>✓ No pending {type.toLowerCase()}</div>}
+                          )):<div style={{textAlign:'center',padding:'16px',color:'var(--text-muted)',fontSize:'0.82rem'}}>No pending {type.toLowerCase()}</div>}
                         </div>}
                       </div>
                     ))}
@@ -1709,7 +1709,7 @@ const Managers = () => {
                   <div className="pm-section-card">
                     <div className="pm-section-title"><Bell size={16}/>Active Notifications & Alerts</div>
                     <div style={{display:'flex',flexDirection:'column',gap:'var(--space-3)'}}>
-                      {notifications.length===0&&<div style={{textAlign:'center',padding:24,color:'var(--text-muted)',fontSize:'0.875rem'}}>✓ No active notifications</div>}
+                      {notifications.length===0&&<div style={{textAlign:'center',padding:24,color:'var(--text-muted)',fontSize:'0.875rem'}}>No active notifications</div>}
                       {notifications.map(n=>(
                         <div key={n.id} className={`pm-alert-item pm-alert-${n.color}`}>
                           <NotifIcon color={n.color}/>

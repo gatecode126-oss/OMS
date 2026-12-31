@@ -38,7 +38,7 @@ md.renderer.rules.fence = (tokens, idx, options, env, self) => {
       <div class="markdown-code-header">
         <span class="markdown-code-lang">${lang}</span>
         <button class="markdown-code-copy-btn" data-code="${encodeURIComponent(code)}">
-          📋 Copy
+          Copy
         </button>
       </div>
       <div class="markdown-code-body">
@@ -83,10 +83,10 @@ const MarkdownRenderer = ({ content, className = '' }) => {
       const code = decodeURIComponent(copyBtn.getAttribute('data-code'));
       navigator.clipboard.writeText(code)
         .then(() => {
-          copyBtn.innerText = '✅ Copied!';
+          copyBtn.innerText = 'Copied!';
           copyBtn.classList.add('copied');
           setTimeout(() => {
-            copyBtn.innerText = '📋 Copy';
+            copyBtn.innerText = 'Copy';
             copyBtn.classList.remove('copied');
           }, 2000);
         })

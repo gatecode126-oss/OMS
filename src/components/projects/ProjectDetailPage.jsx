@@ -817,7 +817,7 @@ const ProjectDetailPage = ({ project: initialProject, onBack, onEdit, allProject
               </div>
             ))}
             {risks.filter(r => !r.resolved).length === 0 && (
-              <div style={{ ...colCard, textAlign: 'center', color: '#10b981' }}>✅ No active risk alerts</div>
+              <div style={{ ...colCard, textAlign: 'center', color: '#10b981' }}>No active risk alerts</div>
             )}
           </div>
         </div>

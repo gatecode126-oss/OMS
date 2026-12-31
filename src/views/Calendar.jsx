@@ -1275,7 +1275,7 @@ export default function Calendar() {
 
             <div className="cal-modal__header">
               <h4 className="cal-modal__title">
-                {formState.id ? '✎ Edit Event Details' : '+ Create New Event'}
+                {formState.id ? 'Edit Event Details' : '+ Create New Event'}
               </h4>
               <button
                 className="cal-modal__close"

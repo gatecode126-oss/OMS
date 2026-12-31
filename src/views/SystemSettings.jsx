@@ -120,7 +120,7 @@ const getEndTimeHint = (start, end) => {
   const suggestion = pmGuess < 1440 && pmGuess > s
     ? ` Did you mean ${String(Math.floor(pmGuess / 60)).padStart(2, '0')}:${String(pmGuess % 60).padStart(2, '0')} (PM)?`
     : '';
-  return `⚠️ End time is before start time — this will be treated as an overnight shift.${suggestion}`;
+  return `End time is before start time — this will be treated as an overnight shift.${suggestion}`;
 };
 
 const SettingsSelect = ({ label, value, onChange, options }) => (
@@ -434,9 +434,9 @@ const SystemSettings = () => {
 
     const savedToDb = await saveSystemSettings(payload);
     if (savedToDb) {
-      addToast('success', '✅ Payroll settings saved to database successfully!');
+      addToast('success', 'Payroll settings saved to database successfully!');
     } else {
-      addToast('warning', '⚠️ Failed to save settings to database.');
+      addToast('warning', 'Failed to save settings to database.');
     }
   };
 
@@ -655,7 +655,7 @@ const SystemSettings = () => {
       }
 
       setSaved(true);
-      addToast('success', '✅ Branding settings updated successfully!');
+      addToast('success', 'Branding settings updated successfully!');
       setTimeout(() => setSaved(false), 2000);
     } catch (err) {
       console.error(err);
@@ -715,9 +715,9 @@ const SystemSettings = () => {
 
     setSaved(true);
     if (savedToDb) {
-      addToast('success', '✅ All system configurations saved to the database successfully!');
+      addToast('success', 'All system configurations saved to the database successfully!');
     } else {
-      addToast('warning', '⚠️ Saved locally — database sync failed. Check your connection.');
+      addToast('warning', 'Saved locally — database sync failed. Check your connection.');
     }
     setTimeout(() => setSaved(false), 2000);
   };
@@ -820,17 +820,17 @@ const SystemSettings = () => {
   const handleTestNotifications = () => {
     addToast('info', 'Sending diagnostic test notifications to all active channels...');
     setTimeout(() => {
-      addToast('success', '📧 Diagnostic Email sent successfully to admin@saas.com.');
+      addToast('success', 'Diagnostic Email sent successfully to admin@saas.com.');
     }, 600);
     setTimeout(() => {
-      addToast('success', '💬 Test SMS payload delivered through Twilio Gateway.');
+      addToast('success', 'Test SMS payload delivered through Twilio Gateway.');
     }, 1200);
   };
 
   const handleCreateBackup = () => {
     addToast('info', 'Executing full database cluster dump...');
     setTimeout(() => {
-      addToast('success', '📦 Backup archive ERP_DUMP_20260605.tar.gz created (458.2 MB).');
+      addToast('success', 'Backup archive ERP_DUMP_20260605.tar.gz created (458.2 MB).');
     }, 1500);
   };
 
@@ -838,7 +838,7 @@ const SystemSettings = () => {
     if (window.confirm('WARNING: Restoring database will overwrite all active transactions. Continue?')) {
       addToast('info', 'Initializing database transaction rollback sequence...');
       setTimeout(() => {
-        addToast('success', '✅ System schema restored successfully (1,452 tables synchronized).');
+        addToast('success', 'System schema restored successfully (1,452 tables synchronized).');
       }, 2000);
     }
   };

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { MdExpandMore, MdHolidayVillage, MdFlag, MdCelebration, MdStarBorder } from 'react-icons/md';
-import { BsCalendarEvent } from 'react-icons/bs';
+import { ChevronDown as MdExpandMore, House as MdHolidayVillage, Flag as MdFlag, PartyPopper as MdCelebration, Star as MdStarBorder } from 'lucide-react';
+import { CalendarDays as BsCalendarEvent } from 'lucide-react';
 
 const TYPE_ICON = {
   National: { Icon: MdFlag,          color: 'var(--color-warning, #f59e0b)',  bg: 'rgba(245,158,11,0.12)' },

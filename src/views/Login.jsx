@@ -3,7 +3,7 @@ import './Login.css';
 import { useNavigate } from '@/lib/router';
 import { useApp } from '../context/AppContext';
 import Button from '../components/common/Button';
-import { Sparkles, Key, Mail, Eye, EyeOff, ShieldCheck, Smartphone, CheckCircle, ArrowLeft, AlertCircle } from 'lucide-react';
+import { Fingerprint, Key, Mail, Eye, EyeOff, ShieldCheck, Smartphone, CheckCircle, ArrowLeft, AlertCircle } from 'lucide-react';
 
 // Default OTP for forgot password flow
 const VALID_OTP = '1234';
@@ -180,16 +180,22 @@ const Login = () => {
 
   return (
     <div className="login-wrapper flex-center">
-      <div className="login-card card animate-slide-up">
-
-        {/* Branding header block */}
+      <div className="login-shell animate-slide-up">
         <div className="login-brand">
-          <div className="brand-logo-icon">
-            <Sparkles size={22} className="text-primary" />
-          </div>
-          <h2>GateCode OMS</h2>
-          <p>Workforce Management Administration Panel</p>
+          <span className="login-logo">G</span>Gatecode OMS
         </div>
+
+        <div className="login-hero">
+          <div>
+            <h1>Welcome back</h1>
+            <p>Log in to mark attendance and manage your work.</p>
+          </div>
+          <div className="login-hero-mark" aria-hidden="true">
+            <Fingerprint size={52} />
+          </div>
+        </div>
+
+        <div className="login-card">
 
         {/* ── SIGN IN FORM ── */}
         {authMode === 'signin' && (
@@ -209,7 +215,7 @@ const Login = () => {
               </div>
             )}
             {signInError && (
-              <div className="login-error-alert animate-shake">
+              <div className="login-error-alert animate-shake" role="alert">
                 <AlertCircle size={16} className="text-danger flex-shrink-0" />
                 <span>{signInError}</span>
               </div>
@@ -225,7 +231,8 @@ const Login = () => {
                   required
                   value={email}
                   onChange={(e) => { setEmail(e.target.value); setSignInError(''); }}
-                  placeholder="admin@saas.com"
+                  placeholder="name@company.com"
+                  autoComplete="username"
                   className="form-control login-control"
                 />
               </div>
@@ -241,7 +248,8 @@ const Login = () => {
                   required
                   value={password}
                   onChange={(e) => { setPassword(e.target.value); setSignInError(''); }}
-                  placeholder="Enter password"
+                  placeholder="Your password"
+                  autoComplete="current-password"
                   className="form-control login-control"
                 />
                 <button
@@ -249,13 +257,13 @@ const Login = () => {
                   className="password-toggle-btn"
                   onClick={() => setShowPassword(!showPassword)}
                 >
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  {showPassword ? 'Hide' : 'Show'}
                 </button>
               </div>
             </div>
 
             <Button variant="primary" type="submit" loading={loading} className="login-submit-btn">
-              Sign In to Dashboard
+              Log in
             </Button>
           </form>
         )}
@@ -446,9 +454,11 @@ const Login = () => {
           </div>
         )}
 
+        </div>
+
         <div className="login-footer-notice">
-          <ShieldCheck size={14} className="text-success" />
-          <span>Secured with AES-256 and multi-factor compliance triggers.</span>
+          <span>Login problem? Contact your HR or admin.</span>
+          <span><ShieldCheck size={14} /> Secured with AES-256 and multi-factor compliance triggers.</span>
         </div>
       </div>
     </div>

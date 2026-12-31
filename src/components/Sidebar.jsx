@@ -33,7 +33,7 @@ import {
   Terminal,
   UserSquare2,
   LogOut,
-  Sparkles,
+  Database, MapPin, Folder, Shield, ClipboardCheck, IndianRupee, FolderOpen, TriangleAlert, ShieldCheck,
   UserCog,
   TrendingUp
 } from 'lucide-react';
@@ -44,7 +44,7 @@ const menuStructure = [
     items: [
       { name: 'Dashboard', icon: LayoutDashboard, path: '/' },
       { name: 'Employee Dashboard', icon: LayoutDashboard, path: '/employee-dashboard' },
-      { name: 'Company Overview', icon: Building2, path: '/overview' }
+      { name: 'Company Overview', icon: Database, path: '/overview' }
     ]
   },
   {
@@ -59,11 +59,11 @@ const menuStructure = [
           { name: 'Past Employees', path: '/employees/inactive' }
         ]
       },
-      { name: 'Agency Branch Management', icon: Network, path: '/branches' },
-      { name: 'Department Management', icon: GitMerge, path: '/departments' },
+      { name: 'Agency Branch Management', icon: MapPin, path: '/branches' },
+      { name: 'Department Management', icon: Folder, path: '/departments' },
       {
         name: 'Team Management',
-        icon: Award,
+        icon: Shield,
 
         path: '/teams',
         subItems: [
@@ -79,10 +79,10 @@ const menuStructure = [
     title: 'Operations',
     items: [
       { name: 'Project Management', icon: Briefcase, path: '/projects' },
-      { name: 'Task Monitoring', icon: KanbanSquare, path: '/tasks' },
+      { name: 'Task Monitoring', icon: ClipboardCheck, path: '/tasks' },
       { name: 'Work Reports', icon: FileText, path: '/work-reports' },
       { name: 'KPI Management', icon: TrendingUp, path: '/kpi', disabled: true },
-      { name: 'Payroll Management', icon: DollarSign, path: '/payroll', disabled: true },
+      { name: 'Payroll Management', icon: IndianRupee, path: '/payroll', disabled: true },
       { name: 'Meetings & Calendar', icon: CalendarDays, path: '/calendar', disabled: true }
     ]
   },
@@ -92,7 +92,7 @@ const menuStructure = [
       { name: 'Announcements', icon: Megaphone, path: '/announcements', disabled: true },
       { name: 'Notifications', icon: Bell, path: '/notifications', badgeKey: 'notifications', disabled: true },
       { name: 'Chat', icon: MessageSquare, path: '/chat', badgeKey: 'chat', disabled: true },
-      { name: 'Document Management', icon: FolderClosed, path: '/documents' }
+      { name: 'Document Management', icon: FolderOpen, path: '/documents' }
     ]
   },
   {
@@ -100,7 +100,7 @@ const menuStructure = [
     items: [
       {
         name: 'Role & Permission',
-        icon: Key,
+        icon: ShieldCheck,
         subItems: [
           { name: 'User Access Control', path: '/permissions' }
         ]
@@ -111,7 +111,7 @@ const menuStructure = [
     title: 'System',
     items: [
       { name: 'System Settings', icon: Settings, path: '/settings' },
-      { name: 'Security & Audit Logs', icon: Lock, path: '/security' }
+      { name: 'Security & Audit Logs', icon: TriangleAlert, path: '/security' }
     ]
   },
   {
@@ -402,7 +402,7 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
         <div className="sidebar-header">
           <Link to="/" className="sidebar-logo-link" onClick={() => setMobileOpen(false)}>
             <div className="logo-icon-holder">
-              <Sparkles size={18} className="logo-spark" />
+              {companyName.charAt(0).toUpperCase()}
             </div>
             {!effectiveCollapsed && <span className="sidebar-brand-name">{companyName}</span>}
           </Link>
@@ -418,14 +418,14 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
                   { name: 'Dashboard', icon: LayoutDashboard, path: '/employee-dashboard' },
                   { name: 'Attendance', icon: Clock, path: '/attendance' },
                   { name: 'Leave Management', icon: CalendarDays, path: '/leaves' },
-                  { name: 'My Tasks', icon: KanbanSquare, path: '/tasks' },
+                  { name: 'My Tasks', icon: ClipboardCheck, path: '/tasks' },
                   { name: 'My Projects', icon: Briefcase, path: '/projects' },
                   { name: 'Daily Work Reports', icon: FileText, path: '/work-reports' },
                   { name: 'Announcements', icon: Megaphone, path: '/announcements', disabled: true },
                   { name: 'Notifications', icon: Bell, path: '/notifications', badgeKey: 'notifications', disabled: true },
                   { name: 'Chat', icon: MessageSquare, path: '/chat', badgeKey: 'chat', disabled: true },
                   { name: 'KPI Management', icon: TrendingUp, path: '/kpi', disabled: true },
-                  { name: 'Payroll', icon: DollarSign, path: '/payroll', disabled: true },
+                  { name: 'Payroll', icon: IndianRupee, path: '/payroll', disabled: true },
                   { name: 'Documents', icon: FolderClosed, path: '/documents' },
                   { name: 'Meetings & Calendar', icon: CalendarDays, path: '/calendar', disabled: true }
                 ]

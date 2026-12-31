@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { MdClose, MdCheckCircle, MdError, MdBeachAccess, MdLocalHospital, MdDateRange, MdChildCare, MdPeople, MdAssignment } from 'react-icons/md';
-import { BsCalendar2Date, BsInfoCircle } from 'react-icons/bs';
-import { IoSendSharp } from 'react-icons/io5';
+import { X as MdClose, CircleCheck as MdCheckCircle, CircleAlert as MdError, Umbrella as MdBeachAccess, HeartPulse as MdLocalHospital, CalendarRange as MdDateRange, Baby as MdChildCare, Users as MdPeople, ClipboardList as MdAssignment } from 'lucide-react';
+import { Calendar as BsCalendar2Date, Info as BsInfoCircle } from 'lucide-react';
+import { Send as IoSendSharp } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 const LEAVE_TYPES = [

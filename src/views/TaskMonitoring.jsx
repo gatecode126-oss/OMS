@@ -1327,7 +1327,7 @@ const TaskMonitoring = () => {
           <div className="flex-center gap-2">
             {activeView === 'list' && (
               <button className="toggle-cols-btn" onClick={() => setGanttViewEnabled(prev => !prev)}>
-                <span>{ganttViewEnabled ? '📊 Show Metrics Table' : '🗓️ Show Timeline (Gantt)'}</span>
+                <span>{ganttViewEnabled ? 'Show Metrics Table' : 'Show Timeline (Gantt)'}</span>
               </button>
             )}
             <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Filtered: <strong>{filteredTasks.length}</strong> tasks</span>
@@ -1801,7 +1801,7 @@ const TaskMonitoring = () => {
                     ) : (
                       <tr>
                         <td colSpan="7" style={{ textAlign: 'center', padding: '20px', color: 'var(--text-muted)' }}>
-                          ✓ All task schedules are current! No overdue tasks flagged.
+                          All task schedules are current! No overdue tasks flagged.
                         </td>
                       </tr>
                     )}
@@ -2057,7 +2057,7 @@ const TaskMonitoring = () => {
                     {selectedTask.attachments && selectedTask.attachments.length > 0 ? (
                       selectedTask.attachments.map(att => (
                         <div key={att.id} className="attachment-file-row flex-row justify-between align-center" style={{ padding: '8px 12px', border: '1px solid var(--border-color)', borderRadius: '6px', fontSize: '0.8rem', background: 'rgba(255,255,255,0.01)' }}>
-                          <span style={{ color: 'var(--text-secondary)' }}>📎 {att.name} <small style={{ color: 'var(--text-muted)', marginLeft: '4px' }}>({att.size})</small></span>
+                          <span style={{ color: 'var(--text-secondary)' }}>{att.name} <small style={{ color: 'var(--text-muted)', marginLeft: '4px' }}>({att.size})</small></span>
                           <div className="flex-row gap-2">
                             <button
                               onClick={() => {

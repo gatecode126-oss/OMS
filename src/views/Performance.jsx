@@ -1370,7 +1370,7 @@ const Performance = () => {
                     <Badge variant={getRatingBadgeVariant(r.rating)}>{r.rating}</Badge>
                   </div>
                   <p className="review-notes-txt">"{r.notes}"</p>
-                  {r.recommendations && <p className="review-rec-txt">💡 Recommendation: <em>{r.recommendations}</em></p>}
+                  {r.recommendations && <p className="review-rec-txt">Recommendation: <em>{r.recommendations}</em></p>}
                   <div className="flex-row justify-between align-center" style={{ borderTop: '1px dashed var(--border-color)', paddingTop: 6, marginTop: 4 }}>
                     <span className="table-sub-text">Reviewer: <strong>{r.reviewer}</strong></span>
                     <span className="table-sub-text">{r.date}</span>

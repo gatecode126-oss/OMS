@@ -1257,7 +1257,7 @@ const SecurityAudit = () => {
       <div className="security-audit-header">
         <div className="flex gap-2 mb1">
           <h2>Security Settings &amp; Audit Logs</h2>
-          <span className="security-badge">🔒 Security Operations Center (SOC)</span>
+          <span className="security-badge">Security Operations Center (SOC)</span>
         </div>
         <p className="text-secondary font-small">
           Monitor system security, manage access policies, track user activities, detect suspicious behavior, enforce compliance standards, and maintain a complete audit trail of all actions performed within the ERP system.

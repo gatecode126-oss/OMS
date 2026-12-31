@@ -28,16 +28,9 @@ import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   PieChart as RechartsPieChart, Pie, Cell, BarChart as RechartsBarChart, Bar, Legend
 } from 'recharts';
-import {
-  MdOutlineDateRange, MdHourglassEmpty, MdCheckCircle, MdCancel, MdAdd, MdRefresh,
-  MdBeachAccess, MdLocalHospital, MdDateRange, MdChildCare, MdPeople, MdAssignment
-} from 'react-icons/md';
-import {
-  FiBriefcase, FiCalendar, FiClock, FiCheckSquare, FiAlertCircle, FiSettings, FiPlus, FiArrowRight
-} from 'react-icons/fi';
-import {
-  BsCalendarCheck, BsCalendarEvent, BsFileText, BsUmbrella
-} from 'react-icons/bs';
+import { CalendarRange as MdOutlineDateRange, Hourglass as MdHourglassEmpty, CircleCheck as MdCheckCircle, CircleX as MdCancel, Plus as MdAdd, RefreshCw as MdRefresh, Umbrella as MdBeachAccess, HeartPulse as MdLocalHospital, CalendarRange as MdDateRange, Baby as MdChildCare, Users as MdPeople, ClipboardList as MdAssignment } from 'lucide-react';
+import { Briefcase as FiBriefcase, Calendar as FiCalendar, Clock as FiClock, SquareCheck as FiCheckSquare, CircleAlert as FiAlertCircle, Settings as FiSettings, Plus as FiPlus, ArrowRight as FiArrowRight } from 'lucide-react';
+import { CalendarCheck as BsCalendarCheck, CalendarDays as BsCalendarEvent, FileText as BsFileText, Umbrella as BsUmbrella } from 'lucide-react';
 
 const LeaveManagement = () => {
   const isLoading = usePageLoading(600);
@@ -2140,7 +2133,7 @@ const LeaveManagement = () => {
                     <span className="text-xs text-muted mt-2">Max Carry Forward: {item.maxCarry} days</span>
                   )}
                   {item.genderRestriction !== 'All' && (
-                    <span className="text-xs text-primary mt-1">🎯 {item.genderRestriction} only</span>
+                    <span className="text-xs text-primary mt-1">{item.genderRestriction} only</span>
                   )}
                 </div>
               ))}
@@ -2557,9 +2550,9 @@ const LeaveManagement = () => {
                           {policy.genderRestriction === 'All' ? (
                             <Badge variant="neutral">All</Badge>
                           ) : policy.genderRestriction === 'Female' ? (
-                            <Badge variant="purple">👩 Female Only</Badge>
+                            <Badge variant="purple">Female Only</Badge>
                           ) : (
-                            <Badge variant="blue">👨 Male Only</Badge>
+                            <Badge variant="blue">Male Only</Badge>
                           )}
                         </td>
                         <td>

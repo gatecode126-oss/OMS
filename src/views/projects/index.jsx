@@ -1343,7 +1343,7 @@ const Projects = () => {
                         return inDept && isLeader;
                       }).length === 0 && (
                         <span style={{ fontSize: '0.75rem', color: 'var(--color-warning, #f59e0b)', marginTop: '2px' }}>
-                          ⚠ No team leaders found in the <strong>{createDept}</strong> department.
+                          No team leaders found in the <strong>{createDept}</strong> department.
                         </span>
                       )}
                     </div>
@@ -1454,7 +1454,7 @@ const Projects = () => {
                       />
                       {dateErrors.startDate && (
                         <span style={{ color: 'var(--color-danger)', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>
-                          ⚠ {dateErrors.startDate}
+                          {dateErrors.startDate}
                         </span>
                       )}
                     </div>
@@ -1469,7 +1469,7 @@ const Projects = () => {
                       />
                       {dateErrors.deadline && (
                         <span style={{ color: 'var(--color-danger)', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>
-                          ⚠ {dateErrors.deadline}
+                          {dateErrors.deadline}
                         </span>
                       )}
                     </div>
@@ -1663,7 +1663,7 @@ const Projects = () => {
                                 justifyContent: 'space-between',
                                 alignItems: 'center'
                               }}>
-                                <span>📁 {dept}</span>
+                                <span>{dept}</span>
                                 <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>{deptEmps.length} employee{deptEmps.length !== 1 ? 's' : ''}</span>
                               </div>
                               {deptEmps.map(emp => {

@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { BsCalendar2Date } from 'react-icons/bs';
+import { Calendar as BsCalendar2Date } from 'lucide-react';
 
 const YearFixedDateInput = ({
   value,
