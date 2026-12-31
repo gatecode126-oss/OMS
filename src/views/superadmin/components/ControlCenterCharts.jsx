@@ -201,7 +201,7 @@ const ControlCenterCharts = ({ stats = [], realTimeLoad = [], securityStats = {}
             <Tooltip content={<CustomTooltip />} />
             <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '10px' }} />
             <Bar name="Employees" dataKey="employees" fill="#a855f7" radius={[0, 4, 4, 0]} barSize={8} />
-            <Bar name="Activity Score" dataKey="score" fill="#1D42F5" radius={[0, 4, 4, 0]} barSize={8} />
+            <Bar name="Activity Score" dataKey="score" fill="#3D5BD9" radius={[0, 4, 4, 0]} barSize={8} />
           </BarChart>
         </ResponsiveContainer>
       </ChartCard>

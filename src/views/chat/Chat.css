@@ -1836,7 +1836,7 @@ body.dark .msg-bubble-other .msg-time {
 }
 
 :root.light-theme .msg-bubble.msg-bubble-pinned .msg-pin-icon {
-  color: #1D42F5 !important;
+  color: #3D5BD9 !important;
 }
 
 /* Dark Theme Pinned Messages (Own & Other) */
@@ -1867,7 +1867,7 @@ body.dark .msg-bubble-other .msg-time {
 }
 
 .msg-bubble.msg-bubble-pinned .msg-pin-icon {
-  color: #3457FF !important;
+  color: #5670E0 !important;
 }
 
 .msg-mention-tag {

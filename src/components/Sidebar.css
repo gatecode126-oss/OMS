@@ -46,7 +46,7 @@
   align-items: center;
   justify-content: center;
   color: var(--text-white);
-  box-shadow: 0 0 12px rgba(29, 66, 245, 0.4);
+  box-shadow: 0 0 12px rgba(61, 91, 217, 0.4);
 }
 
 .sidebar-brand-name {
@@ -120,7 +120,7 @@
   background-color: var(--color-primary);
   color: var(--text-white);
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(29, 66, 245, 0.25);
+  box-shadow: 0 4px 12px rgba(61, 91, 217, 0.25);
 }
 
 .menu-link.active .menu-icon {
@@ -314,7 +314,7 @@
 .upgrade-btn:hover {
   background-color: var(--color-primary);
   color: var(--text-white);
-  box-shadow: 0 4px 10px rgba(29, 66, 245, 0.25);
+  box-shadow: 0 4px 10px rgba(61, 91, 217, 0.25);
 }
 
 /* ==========================================================================
@@ -407,7 +407,7 @@
   font-size: 0.875rem;
   font-weight: 700;
   color: var(--text-white);
-  box-shadow: 0 4px 10px rgba(29, 66, 245, 0.25);
+  box-shadow: 0 4px 10px rgba(61, 91, 217, 0.25);
   flex-shrink: 0;
 }
 
@@ -477,7 +477,7 @@
   border-color: var(--color-primary);
   background: var(--bg-elevated);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-md), 0 0 10px rgba(29, 66, 245, 0.12);
+  box-shadow: var(--shadow-md), 0 0 10px rgba(61, 91, 217, 0.12);
 }
 
 .tile-icon {

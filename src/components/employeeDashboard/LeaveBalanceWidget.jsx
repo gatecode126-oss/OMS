@@ -66,7 +66,7 @@ const LeaveBalanceWidget = ({
           onClick={() => navigate('/leaves')}
           style={{ 
             fontSize: '0.75rem', 
-            color: 'var(--color-primary, #1D42F5)', 
+            color: 'var(--color-primary, #3D5BD9)', 
             fontWeight: '600',
             background: 'none',
             border: 'none',
@@ -159,7 +159,7 @@ const LeaveBalanceWidget = ({
             style={{ 
               border: 'none', 
               cursor: 'pointer', 
-              background: 'var(--color-primary, #1D42F5)', 
+              background: 'var(--color-primary, #3D5BD9)', 
               color: '#ffffff',
               fontWeight: '700',
               padding: '10px 14px'
@@ -169,7 +169,7 @@ const LeaveBalanceWidget = ({
               e.currentTarget.style.transform = 'translateY(-1px)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'var(--color-primary, #1D42F5)';
+              e.currentTarget.style.background = 'var(--color-primary, #3D5BD9)';
               e.currentTarget.style.transform = 'none';
             }}
           >

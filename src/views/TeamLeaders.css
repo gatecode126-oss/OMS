@@ -187,7 +187,7 @@
 
 .leaders-search-input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px rgba(29, 66, 245, 0.15);
+  box-shadow: 0 0 0 2px rgba(61, 91, 217, 0.15);
 }
 
 .leaders-filter-group {
@@ -255,7 +255,7 @@
 .leader-detail-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-  border-color: rgba(29, 66, 245, 0.2);
+  border-color: rgba(61, 91, 217, 0.2);
 }
 
 .leader-card-top {

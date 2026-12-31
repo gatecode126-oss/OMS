@@ -3,7 +3,7 @@ import './Login.css';
 import { useNavigate } from '@/lib/router';
 import { useApp } from '../context/AppContext';
 import Button from '../components/common/Button';
-import { Fingerprint, Key, Mail, Eye, EyeOff, ShieldCheck, Smartphone, CheckCircle, ArrowLeft, AlertCircle } from 'lucide-react';
+import { Clock, CalendarDays, ClipboardCheck, Fingerprint, Key, Mail, Eye, EyeOff, ShieldCheck, Smartphone, CheckCircle, ArrowLeft, AlertCircle } from 'lucide-react';
 
 // Default OTP for forgot password flow
 const VALID_OTP = '1234';
@@ -193,6 +193,11 @@ const Login = () => {
           <div className="login-hero-mark" aria-hidden="true">
             <Fingerprint size={52} />
           </div>
+          <ul className="login-tiles">
+            <li><Clock size={22} />Attendance</li>
+            <li><CalendarDays size={22} />Leave</li>
+            <li><ClipboardCheck size={22} />Tasks</li>
+          </ul>
         </div>
 
         <div className="login-card">

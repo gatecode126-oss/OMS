@@ -2178,7 +2178,7 @@ function KPIAnalytics({ evaluations }) {
     return Object.keys(ratings).map(k => ({ name: k, value: ratings[k] }));
   }, [evaluations]);
 
-  const COLORS = ['#1D42F5', '#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
+  const COLORS = ['#3D5BD9', '#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
 
   const trendData = useMemo(() => {
     // Group average scores by period label

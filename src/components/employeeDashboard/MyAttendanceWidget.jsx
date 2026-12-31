@@ -128,7 +128,7 @@ const MyAttendanceWidget = ({
           onClick={() => navigate('/attendance')}
           style={{ 
             fontSize: '0.75rem', 
-            color: 'var(--color-primary, #1D42F5)', 
+            color: 'var(--color-primary, #3D5BD9)', 
             fontWeight: '600',
             background: 'none',
             border: 'none',
@@ -202,7 +202,7 @@ const MyAttendanceWidget = ({
             border: '1px solid var(--color-primary-light, rgba(217, 70, 239, 0.15))'
           }}>
             <span className="text-xs text-text-muted block font-semibold" style={{ fontSize: '0.72rem' }}>Monthly Rate</span>
-            <span className="bold-text text-sm block mt-1" style={{ color: 'var(--color-primary, #1D42F5)', fontWeight: '700' }}>{attendancePercentage}%</span>
+            <span className="bold-text text-sm block mt-1" style={{ color: 'var(--color-primary, #3D5BD9)', fontWeight: '700' }}>{attendancePercentage}%</span>
           </div>
         </div>
 
@@ -214,7 +214,7 @@ const MyAttendanceWidget = ({
             style={{ 
               border: 'none', 
               cursor: 'pointer', 
-              background: 'var(--color-primary, #1D42F5)', 
+              background: 'var(--color-primary, #3D5BD9)', 
               color: '#ffffff',
               fontWeight: '700',
               padding: '10px 14px'
@@ -224,7 +224,7 @@ const MyAttendanceWidget = ({
               e.currentTarget.style.transform = 'translateY(-1px)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'var(--color-primary, #1D42F5)';
+              e.currentTarget.style.background = 'var(--color-primary, #3D5BD9)';
               e.currentTarget.style.transform = 'none';
             }}
           >

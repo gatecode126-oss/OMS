@@ -166,9 +166,9 @@
 }
 
 .icon-pink {
-  background: rgba(29, 66, 245, 0.12);
+  background: rgba(61, 91, 217, 0.12);
   color: #f472b6;
-  border: 1px solid rgba(29, 66, 245, 0.2);
+  border: 1px solid rgba(61, 91, 217, 0.2);
 }
 
 .icon-blue {
@@ -322,7 +322,7 @@
 .superadmin-search-wrapper .search-input:focus {
   background-color: var(--bg-card);
   border-color: var(--color-primary);
-  box-shadow: 0 0 15px rgba(29, 66, 245, 0.15);
+  box-shadow: 0 0 15px rgba(61, 91, 217, 0.15);
 }
 
 .superadmin-search-wrapper .search-input:focus+.search-icon {
@@ -523,7 +523,7 @@
 .progress-bar-fill {
   height: 100%;
   background: linear-gradient(90deg, var(--color-primary) 0%, #a855f7 100%);
-  box-shadow: 0 0 8px rgba(29, 66, 245, 0.4);
+  box-shadow: 0 0 8px rgba(61, 91, 217, 0.4);
   border-radius: var(--radius-full);
   transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -604,9 +604,9 @@
 }
 
 .action-btn-sa.btn-edit:hover {
-  border-color: rgba(29, 66, 245, 0.4);
+  border-color: rgba(61, 91, 217, 0.4);
   color: #f472b6;
-  box-shadow: 0 0 10px rgba(29, 66, 245, 0.2);
+  box-shadow: 0 0 10px rgba(61, 91, 217, 0.2);
 }
 
 .action-btn-sa.btn-suspend:hover {
@@ -645,7 +645,7 @@
 
 .pg-btn:hover:not(:disabled) {
   border-color: var(--color-primary);
-  background: rgba(29, 66, 245, 0.05);
+  background: rgba(61, 91, 217, 0.05);
   color: var(--text-white);
 }
 
@@ -1140,7 +1140,7 @@
 
 /* ── Layout & Nav Polishing ── */
 .superadmin-active-link {
-  background: linear-gradient(90deg, rgba(139, 92, 246, 0.14) 0%, rgba(29, 66, 245, 0.04) 100%) !important;
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.14) 0%, rgba(61, 91, 217, 0.04) 100%) !important;
   color: #c084fc !important;
   border-left: 3px solid #a855f7 !important;
   box-shadow: inset 3px 0 10px rgba(139, 92, 246, 0.12);
@@ -1158,7 +1158,7 @@
 }
 
 .superadmin-badge {
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.25) 0%, rgba(29, 66, 245, 0.15) 100%) !important;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.25) 0%, rgba(61, 91, 217, 0.15) 100%) !important;
   border: 1px solid rgba(139, 92, 246, 0.35) !important;
   color: #c084fc !important;
   padding: 4px 10px !important;
@@ -1307,7 +1307,7 @@
 .light-theme .superadmin-search-wrapper .search-input:focus {
   background-color: #ffffff;
   border-color: var(--color-primary);
-  box-shadow: 0 0 10px rgba(29, 66, 245, 0.1);
+  box-shadow: 0 0 10px rgba(61, 91, 217, 0.1);
 }
 
 .light-theme .topbar-user-badge-sa {

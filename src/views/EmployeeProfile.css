@@ -1163,7 +1163,7 @@
 .ep-profile-tab-btn.active {
   color: #ffffff;
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
-  box-shadow: 0 4px 15px rgba(29, 66, 245, 0.4);
+  box-shadow: 0 4px 15px rgba(61, 91, 217, 0.4);
 }
 
 /* ─── Grid layouts for Tab Panels ─── */

@@ -882,7 +882,7 @@ const Performance = () => {
                     <Legend iconSize={8} wrapperStyle={{ fontSize: '0.72rem' }} />
                     <Area type="monotone" name="Overall Index" dataKey="overall" stroke="var(--color-primary)" strokeWidth={2.5} fillOpacity={1} fill="url(#colorOverall)" />
                     {(departments || []).map((d, index) => {
-                      const colors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#1D42F5'];
+                      const colors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#3D5BD9'];
                       const strokeColor = d.color || colors[index % colors.length];
                       return (
                         <Line

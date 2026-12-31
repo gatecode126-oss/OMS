@@ -49,7 +49,7 @@ const Badge = ({ color, children, style = {} }) => (
 );
 
 // ─── Circular Progress Ring ───────────────────────────────────────────────────
-const CircularProgress = ({ value, size = 100, stroke = 8, color = '#1D42F5' }) => {
+const CircularProgress = ({ value, size = 100, stroke = 8, color = '#3D5BD9' }) => {
   const r = (size - stroke) / 2;
   const circ = 2 * Math.PI * r;
   const offset = circ - (value / 100) * circ;
@@ -187,12 +187,12 @@ const ProjectDetailPage = ({ project: initialProject, onBack, onEdit, allProject
   }));
 
   const utilizationData = [
-    { name: 'Utilized', value: project.productivityScore || 82, fill: '#1D42F5' },
+    { name: 'Utilized', value: project.productivityScore || 82, fill: '#3D5BD9' },
     { name: 'Available', value: 100 - (project.productivityScore || 82), fill: 'rgba(255,255,255,0.05)' }
   ];
 
   const performanceGauges = [
-    { name: 'Team Productivity', value: project.productivityScore || 82, fill: '#1D42F5' },
+    { name: 'Team Productivity', value: project.productivityScore || 82, fill: '#3D5BD9' },
     { name: 'Task Completion', value: Math.round((taskStats.done / Math.max(taskStats.total, 1)) * 100) || 0, fill: '#10b981' },
     { name: 'Project Delivery', value: project.progress || 0, fill: '#3b82f6' },
     { name: 'Resource Efficiency', value: Math.round(((project.productivityScore || 82) + project.progress) / 2), fill: '#f59e0b' }

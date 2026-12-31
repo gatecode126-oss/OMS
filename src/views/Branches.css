@@ -1418,7 +1418,7 @@
 }
 
 .btn-back:hover {
-  background: rgba(29, 66, 245, 0.08);
+  background: rgba(61, 91, 217, 0.08);
   border-color: var(--color-primary);
   transform: translateX(-4px);
 }
@@ -1820,7 +1820,7 @@
 .btn-view-profile:hover {
   color: var(--text-primary);
   border-color: var(--color-primary);
-  background: rgba(29, 66, 245, 0.1);
+  background: rgba(61, 91, 217, 0.1);
 }
 
 .departments-list-grid {

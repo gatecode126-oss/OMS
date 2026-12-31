@@ -30,7 +30,7 @@
 .ed-badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
 /* reuse preview-dept/branch badge from Employees.css */
-.preview-dept-badge { background: rgba(29, 66, 245,0.12); color: #3457FF; border: 1px solid rgba(29, 66, 245,0.25); border-radius: 99px; padding: 3px 10px; font-size: 0.72rem; font-weight: 600; }
+.preview-dept-badge { background: rgba(61, 91, 217,0.12); color: #5670E0; border: 1px solid rgba(61, 91, 217,0.25); border-radius: 99px; padding: 3px 10px; font-size: 0.72rem; font-weight: 600; }
 .preview-branch-badge { background: rgba(59,130,246,0.12); color: #60a5fa; border: 1px solid rgba(59,130,246,0.25); border-radius: 99px; padding: 3px 10px; font-size: 0.72rem; font-weight: 600; }
 .acc-badge { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 600; border: 1px solid; }
 .acc-active    { color: #4ade80; border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.06); }
@@ -94,7 +94,7 @@
 }
 .manager-node .org-role { color: var(--text-muted); font-size: 0.7rem; }
 .manager-node .org-name { color: var(--text-secondary); font-size: 0.875rem; font-weight: 600; }
-.self-node { border-color: var(--color-primary); background: rgba(29, 66, 245,0.06); }
+.self-node { border-color: var(--color-primary); background: rgba(61, 91, 217,0.06); }
 .self-node .org-role { color: var(--color-primary); font-size: 0.7rem; }
 .self-node .org-name { color: var(--text-primary); font-size: 0.875rem; font-weight: 700; }
 
@@ -260,7 +260,7 @@
 
 /* ─── Performance ────────────────────────────────────────────────────────── */
 .perf-score-card {
-  background: rgba(29, 66, 245,0.06); border: 1px solid rgba(29, 66, 245,0.2);
+  background: rgba(61, 91, 217,0.06); border: 1px solid rgba(61, 91, 217,0.2);
   border-radius: var(--radius-xl); padding: var(--spacing-6); text-align: center;
   display: flex; flex-direction: column; align-items: center; gap: var(--spacing-3);
 }
@@ -327,7 +327,7 @@
   display: flex; flex-direction: column; gap: 10px;
   transition: border-color 0.15s;
 }
-.doc-card:hover { border-color: rgba(29, 66, 245,0.3); }
+.doc-card:hover { border-color: rgba(61, 91, 217,0.3); }
 .doc-file-icon { display: flex; justify-content: center; padding: 12px 0; }
 .doc-pdf { color: #f87171; }
 .doc-img { color: #60a5fa; }
@@ -352,7 +352,7 @@
 }
 .at-updated { background: rgba(59,130,246,0.12); color: #60a5fa; }
 .at-created { background: rgba(34,197,94,0.12); color: #4ade80; }
-.at-status-changed { background: rgba(29, 66, 245,0.12); color: #3457FF; }
+.at-status-changed { background: rgba(61, 91, 217,0.12); color: #5670E0; }
 .at-deleted { background: rgba(239,68,68,0.12); color: #f87171; }
 
 /* ─── ID Card Modal ────────────────────────────────────────────────────────── */
@@ -1083,7 +1083,7 @@
 tr.row-green td:first-child { border-left: 3px solid #22c55e; }
 tr.row-amber td:first-child { border-left: 3px solid #f59e0b; }
 tr.row-cyan td:first-child  { border-left: 3px solid #06b6d4; }
-tr.row-pink td:first-child  { border-left: 3px solid #1D42F5; }
+tr.row-pink td:first-child  { border-left: 3px solid #3D5BD9; }
 tr.row-purple td:first-child { border-left: 3px solid #a855f7; }
 tr.row-red td:first-child   { border-left: 3px solid #ef4444; }
 
@@ -1304,8 +1304,8 @@ tr.row-red td:first-child   { border-left: 3px solid #ef4444; }
   color:var(--text-secondary); cursor:pointer; transition:all .15s;
 }
 .pior-action-btn:hover { background:rgba(127, 127, 140, .08); color:var(--text-primary); }
-.pior-btn-primary { background:rgba(29, 66, 245,.12)!important; border-color:rgba(29, 66, 245,.3)!important; color:#3457FF!important; }
-.pior-btn-primary:hover { background:rgba(29, 66, 245,.2)!important; }
+.pior-btn-primary { background:rgba(61, 91, 217,.12)!important; border-color:rgba(61, 91, 217,.3)!important; color:#5670E0!important; }
+.pior-btn-primary:hover { background:rgba(61, 91, 217,.2)!important; }
 
 /* KPI Row */
 .pior-kpi-row {
@@ -1349,7 +1349,7 @@ tr.row-red td:first-child   { border-left: 3px solid #ef4444; }
 .pior-table-header-right { display:flex; align-items:center; gap:8px; }
 .pior-count-tag {
   font-size:.67rem; padding:2px 8px; border-radius:99px;
-  background:rgba(29, 66, 245,.1); border:1px solid rgba(29, 66, 245,.2); color:#3457FF; font-weight:700;
+  background:rgba(61, 91, 217,.1); border:1px solid rgba(61, 91, 217,.2); color:#5670E0; font-weight:700;
 }
 
 /* LEFT PANEL: Analytics */
@@ -1474,7 +1474,7 @@ tr.row-red td:first-child   { border-left: 3px solid #ef4444; }
   background:rgba(127, 127, 140, .04); border:1px solid var(--border-color);
   color:var(--text-muted); cursor:pointer; transition:all .15s;
 }
-.pior-filter-chip:hover { background:rgba(29, 66, 245,.1); border-color:rgba(29, 66, 245,.3); color:#3457FF; }
+.pior-filter-chip:hover { background:rgba(61, 91, 217,.1); border-color:rgba(61, 91, 217,.3); color:#5670E0; }
 .pior-dept-row { display:flex; align-items:center; gap:6px; font-size:.7rem; padding:3px 0; }
 .pior-dept-name { flex:1; color:var(--text-secondary); }
 .pior-dept-total,.pior-dept-absent,.pior-dept-rate { font-weight:700; }
@@ -1554,7 +1554,7 @@ tr.row-red td:first-child   { border-left: 3px solid #ef4444; }
   background:rgba(127, 127, 140, .04); border:1px solid var(--border-color);
   color:var(--text-secondary); cursor:pointer; transition:all .15s;
 }
-.pior-range-btn:hover { background:rgba(29, 66, 245,.1); border-color:rgba(29, 66, 245,.25); color:#3457FF; }
+.pior-range-btn:hover { background:rgba(61, 91, 217,.1); border-color:rgba(61, 91, 217,.25); color:#5670E0; }
 .pior-gen-fmts { display:flex; gap:5px; }
 .pior-fmt-btn {
   display:flex; align-items:center; gap:4px; padding:5px 10px;

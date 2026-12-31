@@ -18,7 +18,7 @@ const PRESET_COLORS = [
   { name: 'Emerald',  value: '#34d399' },
   { name: 'Amber',    value: '#f59e0b' },
   { name: 'Rose',     value: '#f87171' },
-  { name: 'Pink',     value: '#1D42F5' },
+  { name: 'Pink',     value: '#3D5BD9' },
 ];
 
 const MONTH_NAMES      = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -856,7 +856,7 @@ export default function Calendar() {
             {/* Filter buttons */}
             <div className="cal-filter-group">
               {[
-                { key: 'all',      label: 'All Events', color: '#1D42F5' },
+                { key: 'all',      label: 'All Events', color: '#3D5BD9' },
                 { key: 'meeting',  label: 'Meetings',   color: 'var(--cal-event-meeting)' },
                 { key: 'reminder', label: 'Reminders',  color: 'var(--cal-event-reminder)' },
               ].map((f) => (

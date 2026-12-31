@@ -6,7 +6,7 @@ export const BrandingProvider = ({ children }) => {
   const [branding, setBranding] = useState({
     companyName: 'Gatecode OMS',
     logoUrl: '',
-    primaryColor: '#1D42F5',
+    primaryColor: '#3D5BD9',
     secondaryColor: '#1d4ed8',
     faviconUrl: '',
     timezone: 'Asia/Kolkata'

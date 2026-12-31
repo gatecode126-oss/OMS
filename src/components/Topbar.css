@@ -246,7 +246,7 @@
 }
 
 .notif-item.unread {
-  background-color: rgba(29, 66, 245, 0.04);
+  background-color: rgba(61, 91, 217, 0.04);
 }
 
 .notif-icon-wrapper {
@@ -405,7 +405,7 @@
 }
 
 .role-switcher-btn.active {
-  background-color: rgba(29, 66, 245, 0.06);
+  background-color: rgba(61, 91, 217, 0.06);
   color: var(--color-primary);
   font-weight: 600;
 }

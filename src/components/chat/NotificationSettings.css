@@ -71,8 +71,8 @@
 
 /* Active State */
 .notif-switch.toggle-on .notif-slider {
-  background-color: var(--color-primary, #1D42F5);
-  border-color: var(--color-primary, #1D42F5);
+  background-color: var(--color-primary, #3D5BD9);
+  border-color: var(--color-primary, #3D5BD9);
 }
 
 .notif-switch.toggle-on .notif-slider:before {

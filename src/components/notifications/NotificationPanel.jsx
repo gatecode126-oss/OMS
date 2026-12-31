@@ -155,7 +155,7 @@ const NotificationPanel = ({ notifications, onMarkAllRead, onClose, onOpenDrawer
       {/* Header */}
       <div className="notif-panel-header">
         <span className="notif-panel-title">
-          <Bell size={15} style={{ color: 'var(--color-primary, #1D42F5)' }} />
+          <Bell size={15} style={{ color: 'var(--color-primary, #3D5BD9)' }} />
           Notifications
         </span>
         {hasUnread && (

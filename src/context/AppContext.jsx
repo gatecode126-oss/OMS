@@ -409,7 +409,7 @@ export const AppProvider = ({ children }) => {
 
   // Accent color state
   const [accentColor, setAccentColorState] = useState(() => {
-    return localStorage.getItem('saas_accent') || '#1D42F5';
+    return localStorage.getItem('saas_accent') || '#3D5BD9';
   });
 
   const setAccentColor = (color) => {
