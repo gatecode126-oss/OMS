@@ -456,7 +456,7 @@
 }
 
 .cal-agenda-item:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(127, 127, 140, 0.06);
   transform: translateX(3px);
 }
 
@@ -1378,7 +1378,7 @@
 
 .cal-type-card:hover {
   border-color: var(--cal-border-strong);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(127, 127, 140, 0.04);
 }
 
 .cal-type-card--meeting.cal-type-card--active {
@@ -1441,7 +1441,7 @@
 
 .cal-color-swatch--active {
   border-color: var(--cal-text-primary);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 2px rgba(127, 127, 140, 0.15);
 }
 
 /* Footer */

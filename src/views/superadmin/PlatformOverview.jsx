@@ -552,7 +552,7 @@ const PlatformOverview = () => {
                   <div className="timeline-marker" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                     <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#ec4899', marginTop: '6px' }} />
                     {index < data.recentActivity.length - 1 && (
-                      <span style={{ width: '2px', flex: 1, backgroundColor: 'rgba(255, 255, 255, 0.06)', margin: '4px 0' }} />
+                      <span style={{ width: '2px', flex: 1, backgroundColor: 'rgba(127, 127, 140, 0.06)', margin: '4px 0' }} />
                     )}
                   </div>
                   <div className="timeline-content">
@@ -630,12 +630,12 @@ const PlatformOverview = () => {
                   key={alert.id}
                   className={`platform-alert-card border-${alert.severity.toLowerCase()}`}
                   style={{
-                    background: 'rgba(255, 255, 255, 0.02)',
+                    background: 'rgba(127, 127, 140, 0.02)',
                     borderLeft: `4px solid ${alert.severity === 'Critical' || alert.severity === 'High' ? '#f43f5e' : '#eab308'}`,
                     padding: '10px 12px',
                     borderRadius: '6px',
                     marginBottom: '10px',
-                    border: '1px solid rgba(255,255,255,0.04)',
+                    border: '1px solid rgba(127, 127, 140, 0.04)',
                     borderLeftWidth: '4px'
                   }}
                 >

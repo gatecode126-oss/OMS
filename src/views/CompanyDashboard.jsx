@@ -111,7 +111,7 @@ const OrgNode = ({ name, role, subItems }) => {
   const [expanded, setExpanded] = useState(true);
   const hasChildren = subItems && subItems.length > 0;
   return (
-    <div className="org-tree-branch" style={{ marginLeft: '24px', borderLeft: '1px dashed rgba(255,255,255,0.08)', paddingLeft: '16px', marginTop: '10px', position: 'relative' }}>
+    <div className="org-tree-branch" style={{ marginLeft: '24px', borderLeft: '1px dashed rgba(127, 127, 140, 0.08)', paddingLeft: '16px', marginTop: '10px', position: 'relative' }}>
       <div 
         onClick={() => hasChildren && setExpanded(!expanded)} 
         style={{ 
@@ -1132,7 +1132,7 @@ const CompanyDashboard = () => {
               value={reportDateFilter}
               onChange={(e) => setReportDateFilter(e.target.value)}
               style={{
-                background: 'var(--bg-card-hover, rgba(255,255,255,0.02))',
+                background: 'var(--bg-card-hover, rgba(127, 127, 140, 0.02))',
                 border: '1px solid var(--border-color)',
                 borderRadius: '6px',
                 color: 'var(--text-main)',
@@ -1349,7 +1349,7 @@ const CompanyDashboard = () => {
               </Badge>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--spacing-4)', backgroundColor: 'rgba(255,255,255,0.01)', padding: 'var(--spacing-3)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--spacing-4)', backgroundColor: 'rgba(127, 127, 140, 0.01)', padding: 'var(--spacing-3)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
               <div>
                 <span style={{ display: 'block', fontSize: '0.6875rem', textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.02em', marginBottom: '4px' }}>Hours Logged</span>
                 <strong style={{ fontSize: '1rem', color: 'var(--text-primary)' }}>{selectedReport.hours || selectedReport.workingHours} hours</strong>
@@ -1362,7 +1362,7 @@ const CompanyDashboard = () => {
 
             <div>
               <h5 style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '8px' }}>Tasks Completed</h5>
-              <div style={{ padding: 'var(--spacing-3)', backgroundColor: 'rgba(255,255,255,0.02)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <div style={{ padding: 'var(--spacing-3)', backgroundColor: 'rgba(127, 127, 140, 0.02)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 <p style={{ margin: 0 }}>{selectedReport.summary}</p>
               </div>
             </div>
@@ -1431,7 +1431,7 @@ const CompanyDashboard = () => {
 
             <div>
               <h5 style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '8px' }}>Description</h5>
-              <div style={{ padding: 'var(--spacing-3)', backgroundColor: 'rgba(255,255,255,0.02)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <div style={{ padding: 'var(--spacing-3)', backgroundColor: 'rgba(127, 127, 140, 0.02)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 <p style={{ margin: 0 }}>{selectedAlert.details}</p>
               </div>
             </div>
@@ -1474,7 +1474,7 @@ const CompanyDashboard = () => {
 
             <div>
               <h5 style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '8px' }}>Detailed Log</h5>
-              <div style={{ padding: 'var(--spacing-3)', backgroundColor: 'rgba(255,255,255,0.02)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <div style={{ padding: 'var(--spacing-3)', backgroundColor: 'rgba(127, 127, 140, 0.02)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 <p style={{ margin: 0 }}>{selectedActivity.details}</p>
               </div>
             </div>

@@ -235,8 +235,8 @@ const MyAttendanceWidget = ({
             className="flex-1 padding-2 text-xs bold-text rounded flex-center gap-2 transition-all"
             style={{ 
               cursor: 'pointer',
-              background: 'var(--bg-elevated, rgba(255, 255, 255, 0.02))',
-              border: '1px solid var(--border-color, rgba(255, 255, 255, 0.08))',
+              background: 'var(--bg-elevated, rgba(127, 127, 140, 0.02))',
+              border: '1px solid var(--border-color, rgba(127, 127, 140, 0.08))',
               color: 'var(--text-primary)',
               fontWeight: '600',
               padding: '10px 14px'

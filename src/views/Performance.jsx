@@ -983,7 +983,7 @@ const Performance = () => {
                       <td>{p.manager}</td>
                       <td>
                         <div className="flex-center gap-2 justify-start">
-                          <div className="progress-bar-mini" style={{ width: '80px', height: '6px', background: 'rgba(255,255,255,0.05)', borderRadius: '3px' }}>
+                          <div className="progress-bar-mini" style={{ width: '80px', height: '6px', background: 'rgba(127, 127, 140, 0.05)', borderRadius: '3px' }}>
                             <div style={{ width: `${p.progress}%`, height: '100%', background: 'var(--color-primary)', borderRadius: '3px' }} />
                           </div>
                           <span>{p.progress}%</span>
@@ -1151,7 +1151,7 @@ const Performance = () => {
                       </td>
                       <td>
                         <div className="flex-center gap-2 justify-start">
-                          <div className="progress-bar-mini" style={{ width: '60px', height: '6px', background: 'rgba(255,255,255,0.05)', borderRadius: '3px' }}>
+                          <div className="progress-bar-mini" style={{ width: '60px', height: '6px', background: 'rgba(127, 127, 140, 0.05)', borderRadius: '3px' }}>
                             <div
                               style={{
                                 width: `${emp.kpiScore}%`,

@@ -120,7 +120,7 @@ const GeneralDocuments = ({
               style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px', position: 'relative' }}
             >
               <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                <div style={{ background: 'rgba(255,255,255,0.04)', padding: '10px', borderRadius: '8px', color: 'var(--accent-color)' }}>
+                <div style={{ background: 'rgba(127, 127, 140, 0.04)', padding: '10px', borderRadius: '8px', color: 'var(--accent-color)' }}>
                   <FileText size={20} />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', overflow: 'hidden' }}>
@@ -145,7 +145,7 @@ const GeneralDocuments = ({
                 <span>{doc.uploadDate}</span>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid rgba(255,255,255,0.03)', paddingTop: '10px', marginTop: '4px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid rgba(127, 127, 140, 0.03)', paddingTop: '10px', marginTop: '4px' }}>
                 <span style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>{doc.downloads || 0} downloads</span>
                 
                 <div className="doc-actions" style={{ display: 'flex', gap: '4px' }}>

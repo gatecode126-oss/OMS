@@ -69,8 +69,8 @@
   --bg-input:    #23242C;   /* Form input backgrounds */
 
   /* Borders */
-  --border-color:      rgba(255, 255, 255, 0.07);
-  --border-color-dark: rgba(255, 255, 255, 0.12);
+  --border-color:      rgba(127, 127, 140, 0.07);
+  --border-color-dark: rgba(127, 127, 140, 0.12);
 
   /* Text Palette */
   --text-primary:   #F4F5F7;
@@ -97,7 +97,7 @@
   --color-purple-light:  var(--accent-purple-translucent);
 
   --color-neutral:       var(--color-slate-400);
-  --color-neutral-light: rgba(255, 255, 255, 0.06);
+  --color-neutral-light: rgba(127, 127, 140, 0.06);
 
   /* ── Spacing system (4px base) ── */
   --space-1:  4px;
@@ -257,8 +257,8 @@ a {
 ::-webkit-scrollbar-thumb       { background: var(--color-slate-700); border-radius: var(--radius-full); }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-slate-600); }
 
-.sidebar-scroll::-webkit-scrollbar-thumb       { background: rgba(255,255,255,0.08); }
-.sidebar-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.14); }
+.sidebar-scroll::-webkit-scrollbar-thumb       { background: rgba(127, 127, 140, 0.08); }
+.sidebar-scroll::-webkit-scrollbar-thumb:hover { background: rgba(127, 127, 140, 0.14); }
 
 /* ==========================================================================
    ANIMATIONS
@@ -419,7 +419,7 @@ tbody td {
 
 /* Glass effect */
 .glass {
-  background: rgba(17, 24, 39, 0.75);
+  background: var(--bg-card);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -762,7 +762,7 @@ rect:focus {
 }
 
 select option {
-  background-color: var(--bg-card, #111827);
+  background-color: var(--bg-card, var(--bg-card));
   color: var(--text-primary, #f1f5f9);
 }
 
@@ -787,14 +787,14 @@ select option {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: var(--bg-app, #090d16);
+  background-color: var(--bg-app, var(--bg-card));
   z-index: 9999;
 }
 
 .loading-spinner {
   width: 48px;
   height: 48px;
-  border: 4px solid var(--border-color-dark, rgba(255, 255, 255, 0.12));
+  border: 4px solid var(--border-color-dark, rgba(127, 127, 140, 0.12));
   border-top-color: var(--color-primary, #1D42F5);
   border-radius: 50%;
   animation: spinner-spin 1s linear infinite;
@@ -815,7 +815,7 @@ select option {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: var(--bg-card, #151f32);
+  background-color: var(--bg-card, var(--bg-card));
   border-bottom: 1px solid var(--border-color, #233554);
   padding: 12px 24px;
   gap: 16px;
@@ -895,7 +895,7 @@ select option {
 }
 
 .notif-banner-btn-dismiss:hover {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(127, 127, 140, 0.05);
   color: var(--text-primary, #f8fafc);
 }
 

@@ -2846,7 +2846,7 @@ const SystemSettings = () => {
                           className="settings-input"
                           value={brandingForm.subdomain}
                           disabled={true}
-                          style={{ cursor: 'not-allowed', background: 'rgba(255, 255, 255, 0.05)', flex: 1 }}
+                          style={{ cursor: 'not-allowed', background: 'rgba(127, 127, 140, 0.05)', flex: 1 }}
                         />
                         <span style={{ marginLeft: '8px', color: 'var(--text-muted)' }}>.saas.com</span>
                       </div>
@@ -2926,11 +2926,11 @@ const SystemSettings = () => {
                     <div 
                       className="logo-upload-zone" 
                       style={{
-                        border: '2px dashed rgba(255, 255, 255, 0.15)',
+                        border: '2px dashed rgba(127, 127, 140, 0.15)',
                         borderRadius: '8px',
                         padding: '20px',
                         textAlign: 'center',
-                        background: 'rgba(255, 255, 255, 0.02)',
+                        background: 'rgba(127, 127, 140, 0.02)',
                         transition: 'border-color 0.2s',
                         cursor: 'pointer'
                       }}

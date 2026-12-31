@@ -200,8 +200,8 @@ const styles = {
   errorBox: {
     marginTop: '16px',
     padding: '12px 16px',
-    backgroundColor: '#1e293b',
-    color: '#f8fafc',
+    backgroundColor: 'var(--bg-elevated)',
+    color: 'var(--text-primary)',
     borderRadius: '8px',
     textAlign: 'left',
     fontSize: '0.78rem',

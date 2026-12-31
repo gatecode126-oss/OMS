@@ -640,7 +640,7 @@
 /* Progress bar */
 .pm-progress-bar {
   height: 6px;
-  background: rgba(255,255,255,0.05);
+  background: rgba(127, 127, 140, 0.05);
   border-radius: var(--radius-full);
   overflow: hidden;
   min-width: 60px;
@@ -820,7 +820,7 @@
   user-select: none;
   transition: background 0.15s;
 }
-.pm-approval-header:hover { background: rgba(255,255,255,0.05); }
+.pm-approval-header:hover { background: rgba(127, 127, 140, 0.05); }
 .pm-approval-header-left {
   display: flex;
   align-items: center;
@@ -909,7 +909,7 @@
   flex-shrink: 0;
   transition: all 0.15s;
 }
-.pm-alert-dismiss:hover { color: var(--text-primary); background: rgba(255,255,255,0.05); }
+.pm-alert-dismiss:hover { color: var(--text-primary); background: rgba(127, 127, 140, 0.05); }
 
 /* Section J — Activity Feed */
 .pm-activity-feed {
@@ -1061,7 +1061,7 @@
 
 .pm-toggle-btn:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(127, 127, 140, 0.03);
 }
 
 .pm-toggle-btn.active {
@@ -1248,7 +1248,7 @@
   right: 0;
   height: 90px;
   background: linear-gradient(135deg, rgba(29, 66, 245, 0.08) 0%, rgba(59, 130, 246, 0.05) 50%, transparent 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(127, 127, 140, 0.02);
   z-index: 1;
 }
 
@@ -1355,7 +1355,7 @@
   font-family: monospace;
   font-size: 0.78rem;
   color: var(--text-muted);
-  background: rgba(255,255,255,0.03);
+  background: rgba(127, 127, 140, 0.03);
   border: 1px dashed var(--border-color);
   padding: 4px 10px;
   border-radius: var(--radius-md);

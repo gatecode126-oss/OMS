@@ -643,7 +643,7 @@ mark.search-highlight, .search-highlight {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--chat-other-text, var(--text-primary, #1e293b));
+  background: var(--chat-other-text, var(--text-primary, var(--bg-elevated)));
   opacity: 0.6;
   animation: typing-bounce 1.2s ease-in-out infinite;
 }
@@ -862,9 +862,9 @@ mark.search-highlight, .search-highlight {
 .dark-mode .msg-bubble-other,
 [data-theme="dark"] .msg-bubble-other,
 body.dark .msg-bubble-other {
-  background: var(--bg-card, #1e293b) !important;
-  color: #f8fafc !important;
-  border-color: var(--border-color, rgba(255, 255, 255, 0.12)) !important;
+  background: var(--bg-card, var(--bg-elevated)) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color, rgba(127, 127, 140, 0.12)) !important;
 }
 
 :root.dark-theme .msg-bubble-other .msg-text,
@@ -885,7 +885,7 @@ body.dark .msg-bubble-other {
 [data-theme="dark"] .msg-bubble-other .markdown-renderer p,
 body.dark .msg-bubble-other .msg-text,
 body.dark .msg-bubble-other .markdown-renderer p {
-  color: #f8fafc !important;
+  color: var(--text-primary) !important;
 }
 
 :root.dark-theme .msg-bubble-other .msg-time,
@@ -1036,7 +1036,7 @@ body.dark .msg-bubble-other .msg-time {
 .msg-edit-area { display: flex; flex-direction: column; gap: 6px; }
 
 .msg-edit-textarea {
-  background: rgba(255,255,255,.15);
+  background: rgba(127, 127, 140, .15);
   border: 1px solid rgba(255,255,255,.4);
   border-radius: 8px;
   color: inherit;
@@ -1226,7 +1226,7 @@ body.dark .msg-bubble-other .msg-time {
   bottom: 100%;
   left: 50%;
   transform: translateX(-50%) translateY(-2px);
-  background: #1e293b;
+  background: var(--bg-elevated);
   color: #ffffff !important;
   font-size: 11px;
   font-weight: 500;
@@ -1841,7 +1841,7 @@ body.dark .msg-bubble-other .msg-time {
 
 /* Dark Theme Pinned Messages (Own & Other) */
 .msg-bubble.msg-bubble-pinned {
-  background-color: #1e1b4b !important; /* Dark indigo */
+  background-color: var(--bg-card) !important; /* Dark indigo */
   border: 1.5px solid #818cf8 !important;
   box-shadow: 0 4px 16px rgba(99, 102, 241, 0.45);
 }
@@ -1859,11 +1859,11 @@ body.dark .msg-bubble-other .msg-time {
 .msg-bubble.msg-bubble-pinned .markdown-renderer h2,
 .msg-bubble.msg-bubble-pinned .markdown-renderer h3,
 .msg-bubble.msg-bubble-pinned .markdown-renderer h4 {
-  color: #f8fafc !important; /* Bright text */
+  color: var(--text-primary) !important; /* Bright text */
 }
 
 .msg-bubble.msg-bubble-pinned .msg-time {
-  color: #cbd5e1 !important;
+  color: var(--text-secondary) !important;
 }
 
 .msg-bubble.msg-bubble-pinned .msg-pin-icon {
@@ -1922,7 +1922,7 @@ body.dark .msg-bubble-other .msg-time {
 }
 
 :root.dark-theme .msg-system-pill {
-  background-color: rgba(30, 41, 59, 0.8);
+  background-color: var(--bg-card);
   border-color: #334155;
   color: #94a3b8;
 }
@@ -3138,7 +3138,7 @@ input:checked + .notif-slider:before {
 .markdown-code-block-wrap {
   border-radius: 8px;
   background-color: #1e1e1e;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(127, 127, 140, 0.1);
   margin: 8px 0;
   overflow: hidden;
 }
@@ -3149,7 +3149,7 @@ input:checked + .notif-slider:before {
   justify-content: space-between;
   padding: 6px 12px;
   background-color: #151515;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(127, 127, 140, 0.05);
 }
 
 .markdown-code-lang {
@@ -3162,8 +3162,8 @@ input:checked + .notif-slider:before {
 .markdown-code-copy-btn {
   font-size: 11px;
   padding: 2px 8px;
-  background-color: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(127, 127, 140, 0.08);
+  border: 1px solid rgba(127, 127, 140, 0.1);
   border-radius: 4px;
   color: #fff;
   cursor: pointer;
@@ -3171,7 +3171,7 @@ input:checked + .notif-slider:before {
 }
 
 .markdown-code-copy-btn:hover {
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: rgba(127, 127, 140, 0.15);
 }
 
 .markdown-code-copy-btn.copied {
@@ -3202,21 +3202,21 @@ input:checked + .notif-slider:before {
 
 /* If message bubble is own, invert blockquotes and codes for visibility if needed */
 .msg-bubble-own .markdown-renderer :not(pre) > code {
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: rgba(127, 127, 140, 0.15);
   border-color: rgba(255, 255, 255, 0.25);
   color: #fff;
 }
 
 .msg-bubble-own .markdown-renderer blockquote {
   border-left-color: rgba(255, 255, 255, 0.7);
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(127, 127, 140, 0.08);
   color: rgba(255, 255, 255, 0.9);
 }
 
 /* ── Dark Mode Adaptations ── */
 :root.dark-theme .markdown-renderer :not(pre) > code {
-  background-color: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(127, 127, 140, 0.05);
+  border-color: rgba(127, 127, 140, 0.1);
   color: #f28b82;
 }
 
@@ -3704,7 +3704,7 @@ input:checked + .notif-slider:before {
 }
 
 .thread-reply-item.own-reply .reply-file-card {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(127, 127, 140, 0.12);
 }
 
 .thread-reply-item.own-reply .reply-file-card .file-link {
@@ -3973,7 +3973,7 @@ input:checked + .notif-slider:before {
   color: rgba(255, 255, 255, 0.7) !important;
 }
 .reply-content-box.visual-color-own .reply-file-card {
-  background: rgba(255, 255, 255, 0.12) !important;
+  background: rgba(127, 127, 140, 0.12) !important;
 }
 .reply-content-box.visual-color-own .reply-file-card .file-link {
   color: #ffffff !important;

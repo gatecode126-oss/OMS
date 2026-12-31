@@ -939,7 +939,7 @@
 /* ==================== 1. PROFILE HERO CARD ==================== */
 .profile-hero-card {
   position: relative;
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+  background: linear-gradient(135deg, var(--bg-card) 0%, rgba(15, 23, 42, 0.8) 100%);
   border: 1px solid var(--border-color);
   border-radius: 16px;
   overflow: hidden;
@@ -1151,7 +1151,7 @@
 }
 
 .hero-badge-disabled {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(127, 127, 140, 0.05);
   color: var(--text-muted);
   border-color: var(--border-color);
 }

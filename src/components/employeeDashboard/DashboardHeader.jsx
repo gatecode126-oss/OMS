@@ -66,8 +66,8 @@ const DashboardHeader = ({ currentUser }) => {
         
         {/* Date Display Pill */}
         <div style={{
-          background: 'rgba(255, 255, 255, 0.02)',
-          border: '1px solid var(--border-color, rgba(255, 255, 255, 0.06))',
+          background: 'rgba(127, 127, 140, 0.02)',
+          border: '1px solid var(--border-color, rgba(127, 127, 140, 0.06))',
           padding: '8px 16px',
           borderRadius: '30px',
           fontSize: '0.82rem',

@@ -9,8 +9,8 @@ import { useApp } from '../../context/AppContext';
 
 const CHART_TT_STYLE = {
   contentStyle: {
-    backgroundColor: 'var(--bg-elevated, #1a2133)',
-    border: '1px solid var(--border-color, rgba(255, 255, 255, 0.07))',
+    backgroundColor: 'var(--bg-elevated, var(--bg-elevated))',
+    border: '1px solid var(--border-color, rgba(127, 127, 140, 0.07))',
     borderRadius: '8px',
     color: 'var(--text-primary, #f1f5f9)',
     fontSize: '0.75rem',

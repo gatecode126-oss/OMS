@@ -100,7 +100,7 @@
 
 .reports-tab-btn:hover {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: rgba(127, 127, 140, 0.02);
 }
 
 .reports-tab-btn.active {
@@ -210,7 +210,7 @@
   gap: var(--space-4);
   padding: var(--space-4) var(--space-5);
   border-bottom: 1px solid var(--border-color);
-  background-color: rgba(255, 255, 255, 0.01);
+  background-color: rgba(127, 127, 140, 0.01);
 }
 
 .reports-filters-group {
@@ -242,7 +242,7 @@
 }
 
 .reports-search-box:hover {
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(127, 127, 140, 0.15);
 }
 
 .reports-search-box:focus-within {
@@ -291,7 +291,7 @@ select.reports-select-filter {
 }
 
 .reports-select-filter:hover {
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(127, 127, 140, 0.15);
 }
 
 .reports-select-filter:focus {
@@ -324,7 +324,7 @@ select.reports-select-filter {
 }
 
 .view-link-btn:hover {
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: rgba(127, 127, 140, 0.04);
   color: var(--text-primary);
 }
 
@@ -385,7 +385,7 @@ select.reports-select-filter {
   color: var(--text-secondary);
   font-weight: 600;
   border-bottom: 1px solid var(--border-color);
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: rgba(127, 127, 140, 0.02);
 }
 
 .reports-data-table td {
@@ -396,7 +396,7 @@ select.reports-select-filter {
 }
 
 .reports-data-table tr:hover td {
-  background-color: rgba(255, 255, 255, 0.015);
+  background-color: rgba(127, 127, 140, 0.015);
 }
 
 .reports-data-table tr.row-selected td {
@@ -433,7 +433,7 @@ select.reports-select-filter {
   align-items: center;
   padding: var(--space-4) var(--space-5);
   border-top: 1px solid var(--border-color);
-  background-color: rgba(255, 255, 255, 0.01);
+  background-color: rgba(127, 127, 140, 0.01);
 }
 
 .pagination-info-text {
@@ -572,12 +572,12 @@ select.reports-select-filter {
   border-radius: var(--radius-md);
   padding: var(--space-5);
   cursor: pointer;
-  background-color: rgba(255, 255, 255, 0.005);
+  background-color: rgba(127, 127, 140, 0.005);
   transition: all 0.2s;
 }
 
 .reports-upload-placeholder-btn:hover {
-  background-color: rgba(255, 255, 255, 0.015);
+  background-color: rgba(127, 127, 140, 0.015);
   border-color: var(--color-primary);
 }
 
@@ -704,13 +704,13 @@ select.reports-select-filter {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background-color: rgba(255, 255, 255, 0.005);
+  background-color: rgba(127, 127, 140, 0.005);
 }
 
 .calendar-weekdays-row {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: rgba(127, 127, 140, 0.02);
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -745,12 +745,12 @@ select.reports-select-filter {
 }
 
 .day-cell:hover:not(.cell-empty) {
-  background-color: rgba(255, 255, 255, 0.015);
+  background-color: rgba(127, 127, 140, 0.015);
 }
 
 .day-cell.cell-empty {
   cursor: default;
-  background-color: rgba(255, 255, 255, 0.001);
+  background-color: rgba(127, 127, 140, 0.001);
 }
 
 .day-cell.cell-today {
@@ -816,14 +816,14 @@ select.reports-select-filter {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background-color: rgba(255, 255, 255, 0.005);
+  background-color: rgba(127, 127, 140, 0.005);
   margin-bottom: var(--space-3);
 }
 
 .heatmap-header-row {
   display: grid;
   grid-template-columns: 200px repeat(7, 1fr);
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: rgba(127, 127, 140, 0.02);
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -1006,7 +1006,7 @@ select.reports-select-filter {
 }
 
 .reports-meta-block {
-  background-color: rgba(255, 255, 255, 0.005);
+  background-color: rgba(127, 127, 140, 0.005);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: var(--space-3) var(--space-4);

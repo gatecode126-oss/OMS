@@ -1924,7 +1924,7 @@ const Branches = () => {
                     <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem' }}>No pending WFH requests.</div>
                   ) : (
                     wfhRequests.map(req => (
-                      <div key={req.id} className="wfh-req-row" style={{ padding: '12px', background: 'rgba(255,255,255,0.02)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+                      <div key={req.id} className="wfh-req-row" style={{ padding: '12px', background: 'rgba(127, 127, 140, 0.02)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
                         <div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                             <strong style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>{req.employeeName}</strong>
@@ -2700,7 +2700,7 @@ const Branches = () => {
                         <h4><Award size={14} /> Productivity Score</h4>
                         <div className="productivity-gauge-box">
                           <div className="score-circle-container">
-                            <div className="score-circle" style={{ background: `conic-gradient(${selectedBranch.color} 0deg ${selectedBranch.productivity * 3.6}deg, rgba(255,255,255,0.05) ${selectedBranch.productivity * 3.6}deg 360deg)` }}>
+                            <div className="score-circle" style={{ background: `conic-gradient(${selectedBranch.color} 0deg ${selectedBranch.productivity * 3.6}deg, rgba(127, 127, 140, 0.05) ${selectedBranch.productivity * 3.6}deg 360deg)` }}>
                               <span className="score-number">{selectedBranch.productivity}%</span>
                             </div>
                           </div>

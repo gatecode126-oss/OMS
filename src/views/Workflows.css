@@ -173,7 +173,7 @@
   flex-wrap: wrap;
   gap: var(--space-4);
   padding: var(--space-4) 0;
-  background: radial-gradient(circle, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background: radial-gradient(circle, rgba(127, 127, 140, 0.015) 1px, transparent 1px);
   background-size: 16px 16px;
   border: 1px dashed var(--border-color);
   border-radius: var(--radius-lg);

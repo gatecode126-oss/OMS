@@ -900,14 +900,14 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--spacing-3) var(--spacing-4);
-  background: rgba(255, 255, 255, 0.015);
+  background: rgba(127, 127, 140, 0.015);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   transition: all 0.2s ease;
 }
 
 .payslip-period-item:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(127, 127, 140, 0.04);
   border-color: rgba(29, 66, 245, 0.25);
   transform: translateX(2px);
 }
@@ -971,7 +971,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: var(--spacing-4);
-  background: rgba(255, 255, 255, 0.015);
+  background: rgba(127, 127, 140, 0.015);
   border: 1px solid var(--border-color);
   padding: var(--spacing-4);
   border-radius: var(--radius-lg);

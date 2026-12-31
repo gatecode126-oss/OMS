@@ -643,8 +643,8 @@ const Topbar = ({ onMenuToggle }) => {
                                   flexDirection: 'column',
                                   gap: '6px', 
                                   padding: '10px 12px', 
-                                  background: 'var(--bg-elevated, rgba(255, 255, 255, 0.02))', 
-                                  border: '1px solid var(--border-color, rgba(255, 255, 255, 0.06))',
+                                  background: 'var(--bg-elevated, rgba(127, 127, 140, 0.02))', 
+                                  border: '1px solid var(--border-color, rgba(127, 127, 140, 0.06))',
                                   borderRadius: '8px',
                                   cursor: 'pointer'
                                 }}
@@ -719,7 +719,7 @@ const Topbar = ({ onMenuToggle }) => {
                                 gap: '12px', 
                                 padding: '10px 12px', 
                                 background: 'rgba(0, 0, 0, 0.1)', 
-                                border: '1px solid rgba(255, 255, 255, 0.03)',
+                                border: '1px solid rgba(127, 127, 140, 0.03)',
                                 borderRadius: '8px',
                                 opacity: 0.6
                               }}

@@ -2246,15 +2246,15 @@ const Employees = () => {
             </div>
             <div className="att-metric-list">
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', marginBottom: '12px' }}>
-                <div style={{ background: 'rgba(255,255,255,0.02)', padding: '6px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)', textAlign: 'center' }}>
+                <div style={{ background: 'rgba(127, 127, 140, 0.02)', padding: '6px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)', textAlign: 'center' }}>
                   <span style={{ display: 'block', fontSize: '0.65rem', color: 'var(--text-muted)' }}>Monthly</span>
                   <strong style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>{avgMonthlyScore}/100</strong>
                 </div>
-                <div style={{ background: 'rgba(255,255,255,0.02)', padding: '6px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)', textAlign: 'center' }}>
+                <div style={{ background: 'rgba(127, 127, 140, 0.02)', padding: '6px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)', textAlign: 'center' }}>
                   <span style={{ display: 'block', fontSize: '0.65rem', color: 'var(--text-muted)' }}>Quarterly</span>
                   <strong style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>{avgQuarterlyScore}/100</strong>
                 </div>
-                <div style={{ background: 'rgba(255,255,255,0.02)', padding: '6px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)', textAlign: 'center' }}>
+                <div style={{ background: 'rgba(127, 127, 140, 0.02)', padding: '6px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)', textAlign: 'center' }}>
                   <span style={{ display: 'block', fontSize: '0.65rem', color: 'var(--text-muted)' }}>Annual</span>
                   <strong style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>{avgAnnualScore}/100</strong>
                 </div>
@@ -2264,7 +2264,7 @@ const Employees = () => {
                   <span>Global Rating</span>
                   <Badge variant={globalRatingLabel === 'Outstanding' || globalRatingLabel === 'Excellent' ? 'success' : 'warning'}>{globalRatingLabel}</Badge>
                 </div>
-                <div style={{ marginTop: '4px', borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
+                <div style={{ marginTop: '4px', borderTop: '1px solid rgba(127, 127, 140, 0.04)', paddingTop: '6px' }}>
                   <span style={{ fontWeight: 600, fontSize: '0.75rem', color: 'var(--text-primary)', display: 'block', marginBottom: '4px' }}>Feedback Summary</span>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', fontSize: '0.6875rem' }}>
                     <div style={{ color: 'var(--text-secondary)', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }} title={managerFeedback}><strong>Manager:</strong> "{managerFeedback}"</div>
@@ -3004,7 +3004,7 @@ const Employees = () => {
                       {formMode === 'add' ? (
                         <div style={{
                           display: 'flex', alignItems: 'center', gap: '8px',
-                          background: 'var(--bg-secondary, #1e293b)',
+                          background: 'var(--bg-secondary, var(--bg-elevated))',
                           border: '1px dashed var(--border-color, #334155)',
                           borderRadius: '8px', padding: '10px 14px',
                           color: 'var(--text-muted, #94a3b8)', fontSize: '13px'

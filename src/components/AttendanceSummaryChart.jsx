@@ -43,8 +43,8 @@ export const AttendanceSummaryChart = ({ records = [] }) => {
       const data = payload[0].payload;
       return (
         <div style={{
-          background: 'var(--bg-elevated, #1a2133)',
-          border: '1px solid var(--border-color, rgba(255,255,255,0.08))',
+          background: 'var(--bg-elevated, var(--bg-elevated))',
+          border: '1px solid var(--border-color, rgba(127, 127, 140, 0.08))',
           padding: '10px',
           borderRadius: '8px',
           fontSize: '0.8rem',

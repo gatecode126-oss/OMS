@@ -83,7 +83,7 @@
   background: rgba(17, 24, 39, 0.55);
   backdrop-filter: blur(12px) saturate(180%);
   -webkit-backdrop-filter: blur(12px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(127, 127, 140, 0.06);
   border-radius: var(--radius-xl);
   padding: var(--space-5);
   display: flex;
@@ -124,7 +124,7 @@
 
 .superadmin-stat-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(127, 127, 140, 0.15);
 }
 
 .superadmin-stat-card.card-purple:hover {
@@ -156,7 +156,7 @@
   width: 42px;
   height: 42px;
   border-radius: var(--radius-lg);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 1px rgba(127, 127, 140, 0.1);
 }
 
 .icon-purple {
@@ -208,7 +208,7 @@
   background: rgba(17, 24, 39, 0.45);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(127, 127, 140, 0.05);
   border-radius: var(--radius-xl);
   padding: var(--space-5);
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
@@ -243,7 +243,7 @@
   background: rgba(12, 16, 24, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(127, 127, 140, 0.1);
   border-radius: var(--radius-lg);
   padding: var(--space-3) var(--space-4);
   box-shadow: var(--shadow-lg), 0 0 15px rgba(0, 0, 0, 0.5);
@@ -255,7 +255,7 @@
   font-weight: 700;
   color: var(--text-white);
   margin-bottom: var(--space-2);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(127, 127, 140, 0.08);
   padding-bottom: 4px;
 }
 
@@ -285,7 +285,7 @@
   background: rgba(17, 24, 39, 0.4);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(127, 127, 140, 0.05);
   border-radius: var(--radius-xl);
   padding: var(--space-4);
   display: flex;
@@ -312,15 +312,15 @@
 
 .superadmin-search-wrapper .search-input {
   padding-left: 42px;
-  background-color: rgba(17, 24, 39, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background-color: var(--bg-card);
+  border: 1px solid rgba(127, 127, 140, 0.07);
   border-radius: var(--radius-lg);
   font-size: 0.875rem;
   transition: all 0.2s ease;
 }
 
 .superadmin-search-wrapper .search-input:focus {
-  background-color: rgba(17, 24, 39, 0.9);
+  background-color: var(--bg-card);
   border-color: var(--color-primary);
   box-shadow: 0 0 15px rgba(29, 66, 245, 0.15);
 }
@@ -333,10 +333,10 @@
   font-size: 0.8rem;
   color: var(--text-muted);
   font-weight: 500;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(127, 127, 140, 0.03);
   padding: 6px 12px;
   border-radius: var(--radius-full);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(127, 127, 140, 0.04);
 }
 
 /* Detailed Diagnostic Table & Companies Table */
@@ -345,7 +345,7 @@
   background: rgba(17, 24, 39, 0.35);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(127, 127, 140, 0.05);
   border-radius: var(--radius-xl);
   overflow: hidden;
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.35);
@@ -360,7 +360,7 @@
 .superadmin-diagnostic-table th,
 .superadmin-diagnostic-table td {
   padding: var(--space-4) var(--space-5);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(127, 127, 140, 0.04);
 }
 
 .superadmin-diagnostic-table th {
@@ -370,7 +370,7 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-secondary);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(127, 127, 140, 0.08);
 }
 
 .superadmin-diagnostic-table tr {
@@ -378,7 +378,7 @@
 }
 
 .superadmin-diagnostic-table tbody tr:hover {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(127, 127, 140, 0.02);
 }
 
 .superadmin-diagnostic-table tr:last-child td {
@@ -411,11 +411,11 @@
 .subdomain-tag {
   font-size: 0.78rem;
   font-family: monospace;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(127, 127, 140, 0.03);
   color: var(--text-secondary);
   padding: 4px 8px;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(127, 127, 140, 0.05);
 }
 
 .plan-badge {
@@ -514,10 +514,10 @@
 .progress-bar-track {
   width: 100%;
   height: 6px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(127, 127, 140, 0.04);
   border-radius: var(--radius-full);
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(127, 127, 140, 0.03);
 }
 
 .progress-bar-fill {
@@ -550,8 +550,8 @@
 .company-logo-avatar {
   width: 36px;
   height: 36px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(127, 127, 140, 0.02);
+  border: 1px solid rgba(127, 127, 140, 0.07);
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
@@ -561,8 +561,8 @@
 }
 
 .superadmin-diagnostic-table tr:hover .company-logo-avatar {
-  border-color: rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(127, 127, 140, 0.15);
+  background: rgba(127, 127, 140, 0.05);
 }
 
 .company-list-logo-img {
@@ -578,8 +578,8 @@
 }
 
 .action-btn-sa {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(127, 127, 140, 0.03);
+  border: 1px solid rgba(127, 127, 140, 0.08);
   color: var(--text-secondary);
   width: 30px;
   height: 30px;
@@ -592,7 +592,7 @@
 }
 
 .action-btn-sa:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(127, 127, 140, 0.08);
   color: var(--text-white);
   transform: translateY(-2px);
 }
@@ -628,12 +628,12 @@
   align-items: center;
   padding: var(--space-4) var(--space-5);
   background: rgba(26, 33, 51, 0.2);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(127, 127, 140, 0.05);
 }
 
 .pg-btn {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(127, 127, 140, 0.03);
+  border: 1px solid rgba(127, 127, 140, 0.06);
   color: var(--text-secondary);
   padding: 8px 16px;
   border-radius: var(--radius-md);
@@ -876,7 +876,7 @@
   width: 48px;
   height: 40px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(127, 127, 140, 0.08);
   background: none;
   cursor: pointer;
   border-radius: var(--radius-md);
@@ -995,8 +995,8 @@
 .company-logo-avatar-large {
   width: 56px;
   height: 56px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(127, 127, 140, 0.02);
+  border: 1px solid rgba(127, 127, 140, 0.08);
   border-radius: var(--radius-xl);
   display: flex;
   align-items: center;
@@ -1154,7 +1154,7 @@
 .superadmin-logo-holder {
   background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%) !important;
   box-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(127, 127, 140, 0.1);
 }
 
 .superadmin-badge {
@@ -1174,8 +1174,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(127, 127, 140, 0.02);
+  border: 1px solid rgba(127, 127, 140, 0.05);
   padding: 4px 8px 4px 4px;
   border-radius: var(--radius-full);
 }
@@ -1192,18 +1192,18 @@
 }
 
 .table-responsive::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(127, 127, 140, 0.08);
   border-radius: var(--radius-full);
 }
 
 .table-responsive::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(127, 127, 140, 0.15);
 }
 
 /* Theme Toggle Button */
 .theme-toggle-btn-sa {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(127, 127, 140, 0.04);
+  border: 1px solid rgba(127, 127, 140, 0.08);
   border-radius: 50%;
   width: 36px;
   height: 36px;
@@ -1216,8 +1216,8 @@
 }
 
 .theme-toggle-btn-sa:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(127, 127, 140, 0.08);
+  border-color: rgba(127, 127, 140, 0.15);
   color: var(--text-white);
   transform: scale(1.05);
 }

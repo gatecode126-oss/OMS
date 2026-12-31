@@ -223,7 +223,7 @@ const UploadDocumentModal = ({ isOpen, onClose, initialDocument = null }) => {
                   justifyContent: 'center',
                   gap: '8px',
                   padding: '16px',
-                  background: 'rgba(255, 255, 255, 0.02)',
+                  background: 'rgba(127, 127, 140, 0.02)',
                   border: '1px dashed var(--border-color-dark)',
                   borderRadius: 'var(--radius-lg)',
                   color: 'var(--text-secondary)',

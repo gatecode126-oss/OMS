@@ -111,7 +111,7 @@
 }
 
 .menu-link:hover {
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: rgba(127, 127, 140, 0.03);
   color: var(--text-primary);
 }
 
@@ -221,7 +221,7 @@
 
 .submenu-link:hover {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: rgba(127, 127, 140, 0.02);
 }
 
 .submenu-link.active {
@@ -274,7 +274,7 @@
 }
 
 .upgrade-card {
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: rgba(127, 127, 140, 0.02);
   border: 1px dashed var(--border-color-dark);
   border-radius: var(--radius-lg);
   padding: var(--spacing-4);
