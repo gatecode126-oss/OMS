@@ -11,12 +11,13 @@
 }
 
 .login-shapes { position: fixed; inset: 0; pointer-events: none; }
-.login-shapes i { position: absolute; border-radius: 50%; translate: calc(var(--mx, 0) * var(--d)) calc(var(--my, 0) * var(--d)); transition: translate 0.4s ease-out; animation: login-float 9s ease-in-out infinite alternate; }
-.login-shapes i:nth-child(1) { --d: 60px; width: 34vmin; height: 34vmin; top: -8vmin; left: 8vw; background: #F2D675; }
-.login-shapes i:nth-child(2) { --d: -90px; width: 26vmin; height: 26vmin; bottom: -6vmin; left: 18vw; background: #7BCBA4; animation-delay: -3s; }
-.login-shapes i:nth-child(3) { --d: 80px; width: 40vmin; height: 40vmin; top: 12vh; right: 6vw; background: #C6DCF4; animation-delay: -5s; }
-.login-shapes i:nth-child(4) { --d: -50px; width: 18vmin; height: 18vmin; bottom: 8vh; right: 20vw; background: #3D5BD9; animation-delay: -7s; }
-@keyframes login-float { from { transform: translateY(-14px) scale(0.96); } to { transform: translateY(18px) scale(1.04); } }
+.login-shapes i { position: absolute; left: 50%; top: 50%; translate: calc(var(--mx, 0) * var(--d)) calc(var(--my, 0) * var(--d)); transition: translate 0.4s ease-out; animation: login-float 8s ease-in-out infinite alternate; }
+/* placed around the card's centre so they frame it on every screen width */
+.login-shapes i:nth-child(1) { --d: 50px; --r: -14deg; width: 170px; height: 170px; margin: -250px 0 0 -350px; border-radius: 48px; background: #F2D675; }
+.login-shapes i:nth-child(2) { --d: -70px; --r: 18deg; width: 220px; height: 96px; margin: 130px 0 0 -420px; border-radius: 999px; background: #7BCBA4; animation-delay: -3s; }
+.login-shapes i:nth-child(3) { --d: 64px; --r: 0deg; width: 200px; height: 200px; margin: -220px 0 0 180px; border-radius: 50%; background: #C6DCF4; animation-delay: -5s; }
+.login-shapes i:nth-child(4) { --d: -45px; --r: 12deg; width: 130px; height: 130px; margin: 110px 0 0 260px; border-radius: 50%; border: 30px solid #3D5BD9; animation-delay: -6s; }
+@keyframes login-float { from { transform: translateY(-12px) rotate(var(--r)); } to { transform: translateY(14px) rotate(calc(var(--r) + 10deg)); } }
 
 .login-shell { position: relative; width: 100%; max-width: 420px; margin: auto; display: grid; gap: 14px; }
 
@@ -180,4 +181,25 @@
 @media (max-height: 640px) {
   .login-wrapper :is(#email, #password).login-control { height: 50px; padding-top: 16px !important; }
   .login-form .form-group:has(#email, #password) > label { top: 16px; }
+}
+
+/* finishing */
+.login-shell { max-width: 440px; }
+.login-card { padding: 32px 30px; gap: 18px; border-radius: 32px; border: 1px solid rgba(255, 255, 255, 0.06); }
+.login-card .login-form { gap: 14px; }
+.login-heading { text-align: center; }
+.login-title { font-size: 30px; }
+.login-heading p { margin-top: 6px; font-size: 13px; color: var(--text-secondary); }
+.login-arrow { margin-left: 8px; vertical-align: -3px; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.login-submit-btn:hover .login-arrow { transform: translateX(6px); }
+.login-footer-notice span:last-child { font-size: 11px; opacity: 0.75; }
+
+@media (max-height: 700px) {
+  .login-card { padding: 18px 26px; gap: 10px; }
+  .login-card .login-form { gap: 10px; }
+  .login-orb { width: 62px; height: 62px; }
+  .login-orb > svg:last-child { width: 24px; height: 24px; }
+  .login-title { font-size: 22px; }
+  .login-heading p { display: none; }
+  .login-card .login-submit-btn { height: 46px; }
 }

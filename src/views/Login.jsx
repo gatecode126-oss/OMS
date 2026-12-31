@@ -3,7 +3,7 @@ import './Login.css';
 import { useNavigate } from '@/lib/router';
 import { useApp } from '../context/AppContext';
 import Button from '../components/common/Button';
-import { Key, Mail, Eye, EyeOff, ShieldCheck, Smartphone, CheckCircle, ArrowLeft, AlertCircle, Fingerprint, Lock } from 'lucide-react';
+import { Key, Mail, Eye, EyeOff, ShieldCheck, Smartphone, CheckCircle, ArrowLeft, AlertCircle, Fingerprint, Lock, ArrowRight } from 'lucide-react';
 
 // Default OTP for forgot password flow
 const VALID_OTP = '1234';
@@ -207,7 +207,10 @@ const Login = () => {
         {/* ── SIGN IN FORM ── */}
         {authMode === 'signin' && (
           <form onSubmit={handleSubmit} className="login-form">
-            <h1 className="login-title">Log in</h1>
+            <div className="login-heading">
+              <h1 className="login-title">Welcome back</h1>
+              <p>Log in to mark attendance and manage your work.</p>
+            </div>
             {/* Force Logout Warning Banner */}
             {forceLogoutReason && (
               <div style={{
@@ -272,6 +275,7 @@ const Login = () => {
 
             <Button variant="primary" type="submit" loading={loading} className="login-submit-btn">
               Log in
+              <ArrowRight size={18} className="login-arrow" aria-hidden="true" />
             </Button>
           </form>
         )}
