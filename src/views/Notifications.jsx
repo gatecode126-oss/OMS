@@ -69,7 +69,7 @@ import {
   Cell
 } from 'recharts';
 
-const CHART_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#d946ef'];
+const CHART_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#1D42F5'];
 
 const Notifications = () => {
   const isLoading = usePageLoading(600);

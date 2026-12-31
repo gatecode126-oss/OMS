@@ -246,7 +246,7 @@
 }
 
 .notif-item.unread {
-  background-color: rgba(217, 70, 239, 0.04);
+  background-color: rgba(29, 66, 245, 0.04);
 }
 
 .notif-icon-wrapper {
@@ -405,7 +405,7 @@
 }
 
 .role-switcher-btn.active {
-  background-color: rgba(217, 70, 239, 0.06);
+  background-color: rgba(29, 66, 245, 0.06);
   color: var(--color-primary);
   font-weight: 600;
 }
@@ -520,4 +520,42 @@
     transform: scale(1.05);
     opacity: 0.6;
   }
+}
+
+/* ==========================================================================
+   REDESIGN: no bar, floating round controls
+   ========================================================================== */
+.app-topbar { background: var(--bg-app); border: 0; padding: 0 18px 0 0; }
+.app-topbar.expanded-width { left: var(--sidebar-width-collapsed); }
+.topbar-icon-btn,
+.topbar-search-trigger,
+.topbar-profile-btn {
+  height: 44px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--bg-card);
+  box-shadow: 0 6px 14px rgba(23, 24, 29, 0.08);
+}
+.topbar-icon-btn { width: 44px; color: var(--text-primary); }
+.topbar-icon-btn:hover,
+.topbar-search-trigger:hover,
+.topbar-profile-btn:hover { background: var(--bg-elevated); }
+.topbar-breadcrumbs { font-size: 14px; }
+.topbar-search-trigger { width: 320px; padding: 0 16px; }
+.shortcut-badge { border: 0; border-radius: 8px; background: var(--bg-elevated); }
+.topbar-profile-btn { height: 48px; border-radius: 24px; padding: 0 14px 0 5px; }
+.profile-name { font-size: 13px; }
+.topbar-dropdown-panel { border: 0; border-radius: 24px; }
+.bell-badge-dot { background: var(--color-danger); border-color: var(--bg-card); }
+.profile-logout-btn:hover { color: var(--color-danger) !important; }
+
+@media (max-width: 1280px) {
+  .topbar-search-trigger { width: 220px; }
+}
+@media (max-width: 1024px) {
+  .app-topbar { padding: 0 16px; }
+  .topbar-search-trigger { width: 44px; padding: 0; background: var(--bg-card); }
+}
+@media (max-width: 640px) {
+  .topbar-right { gap: 8px; }
 }

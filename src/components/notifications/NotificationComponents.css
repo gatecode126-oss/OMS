@@ -128,7 +128,7 @@
 .notif-panel-btn {
   background: none;
   border: none;
-  color: var(--color-primary, #d946ef);
+  color: var(--color-primary, #1D42F5);
   font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
@@ -141,7 +141,7 @@
 }
 
 .notif-panel-btn:hover {
-  background: rgba(217, 70, 239, 0.1);
+  background: rgba(29, 66, 245, 0.1);
 }
 
 /* ── NOTIFICATION LIST ───────────────────────────────────── */
@@ -193,7 +193,7 @@
 
 /* Unread state: left accent bar */
 .notif-item-wrapper.unread {
-  background: rgba(217, 70, 239, 0.04);
+  background: rgba(29, 66, 245, 0.04);
 }
 
 .notif-item-wrapper.unread::before {
@@ -203,7 +203,7 @@
   top: 8px;
   bottom: 8px;
   width: 3px;
-  background: linear-gradient(180deg, #d946ef, #a855f7);
+  background: linear-gradient(180deg, #1D42F5, #a855f7);
   border-radius: 0 2px 2px 0;
 }
 
@@ -256,8 +256,8 @@
   width: 6px;
   height: 6px;
   border-radius: 3px;
-  background: var(--color-primary, #d946ef);
-  box-shadow: 0 0 6px var(--color-primary, #d946ef);
+  background: var(--color-primary, #1D42F5);
+  box-shadow: 0 0 6px var(--color-primary, #1D42F5);
   flex-shrink: 0;
 }
 
@@ -331,7 +331,7 @@
 }
 
 .notif-view-all:hover {
-  color: var(--color-primary, #d946ef);
+  color: var(--color-primary, #1D42F5);
 }
 
 /* ── CATEGORY FILTER TABS ────────────────────────────────── */
@@ -369,10 +369,10 @@
 }
 
 .notif-filter-btn.active {
-  background: rgba(217, 70, 239, 0.15);
-  border-color: rgba(217, 70, 239, 0.5);
-  color: #d946ef;
-  box-shadow: 0 0 12px rgba(217, 70, 239, 0.2);
+  background: rgba(29, 66, 245, 0.15);
+  border-color: rgba(29, 66, 245, 0.5);
+  color: #1D42F5;
+  box-shadow: 0 0 12px rgba(29, 66, 245, 0.2);
 }
 
 /* ── DRAWER FULL PANEL ───────────────────────────────────── */

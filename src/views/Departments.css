@@ -85,7 +85,7 @@
 .dept-nav-btn.active {
   color: var(--color-primary);
   border-bottom-color: var(--color-primary);
-  background-color: rgba(217, 70, 239, 0.04);
+  background-color: rgba(29, 66, 245, 0.04);
 }
 
 /* KPI Summary stats row */
@@ -353,7 +353,7 @@
 
 .document-uploader-mock-zone:hover {
   border-color: var(--color-primary);
-  background-color: rgba(217, 70, 239, 0.02);
+  background-color: rgba(29, 66, 245, 0.02);
 }
 
 .uploader-icon {
@@ -413,7 +413,7 @@
   width: 36px;
   height: 36px;
   border-radius: var(--radius-md);
-  background-color: rgba(217, 70, 239, 0.08);
+  background-color: rgba(29, 66, 245, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;

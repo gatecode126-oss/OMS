@@ -33,8 +33,8 @@
 .wp-header-icon {
   width: 52px;
   height: 52px;
-  background: linear-gradient(135deg, rgba(217, 70, 239, 0.15), rgba(99, 102, 241, 0.1));
-  border: 1px solid rgba(217, 70, 239, 0.25);
+  background: linear-gradient(135deg, rgba(29, 66, 245, 0.15), rgba(99, 102, 241, 0.1));
+  border: 1px solid rgba(29, 66, 245, 0.25);
   border-radius: var(--radius-lg);
   display: flex;
   align-items: center;
@@ -92,7 +92,7 @@
 
 .wp-stat-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(217, 70, 239, 0.3);
+  border-color: rgba(29, 66, 245, 0.3);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
@@ -201,9 +201,9 @@
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 99px;
-  background: rgba(217,70,239,0.1);
+  background: rgba(29, 66, 245,0.1);
   color: var(--color-primary);
-  border: 1px solid rgba(217,70,239,0.2);
+  border: 1px solid rgba(29, 66, 245,0.2);
 }
 
 .wp-header-controls {
@@ -235,7 +235,7 @@
 }
 
 .wp-view-btn.active {
-  background: rgba(217,70,239,0.12);
+  background: rgba(29, 66, 245,0.12);
   color: var(--color-primary);
 }
 
@@ -307,8 +307,8 @@
 }
 
 .wp-search-box:focus-within {
-  border-color: rgba(217,70,239,0.4);
-  background: rgba(217,70,239,0.02);
+  border-color: rgba(29, 66, 245,0.4);
+  background: rgba(29, 66, 245,0.02);
 }
 
 .wp-search-box input {
@@ -348,7 +348,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.wp-filter-select:focus { outline: none; border-color: rgba(217,70,239,0.4); }
+.wp-filter-select:focus { outline: none; border-color: rgba(29, 66, 245,0.4); }
 
 /* Clear Filters */
 .wp-clear-filters {
@@ -515,8 +515,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(217,70,239,0.07);
-  border-bottom: 1px solid rgba(217,70,239,0.2);
+  background: rgba(29, 66, 245,0.07);
+  border-bottom: 1px solid rgba(29, 66, 245,0.2);
   max-height: 0;
   opacity: 0;
   overflow: hidden;
@@ -601,8 +601,8 @@
 .wp-bulk-leave:hover { background: rgba(168,85,247,0.18); }
 .wp-bulk-export  { background: rgba(255,255,255,0.04); color: var(--text-secondary); border-color: var(--border-color); }
 .wp-bulk-export:hover { background: rgba(255,255,255,0.08); color: var(--text-primary); }
-.wp-bulk-update  { background: rgba(217,70,239,0.1); color: var(--color-primary); border-color: rgba(217,70,239,0.25); }
-.wp-bulk-update:hover { background: rgba(217,70,239,0.18); }
+.wp-bulk-update  { background: rgba(29, 66, 245,0.1); color: var(--color-primary); border-color: rgba(29, 66, 245,0.25); }
+.wp-bulk-update:hover { background: rgba(29, 66, 245,0.18); }
 
 /* ─── Table Wrapper ────────────────────────────────────── */
 .wp-table-wrapper {
@@ -656,8 +656,8 @@
 .wp-emp-row:hover td { background: rgba(255,255,255,0.025); }
 
 /* Selected row */
-.wp-row-selected td { background: rgba(217,70,239,0.06) !important; }
-.wp-row-selected:hover td { background: rgba(217,70,239,0.09) !important; }
+.wp-row-selected td { background: rgba(29, 66, 245,0.06) !important; }
+.wp-row-selected:hover td { background: rgba(29, 66, 245,0.09) !important; }
 
 /* Col widths */
 .wp-th-check { width: 42px; padding: 0 8px 0 16px !important; }
@@ -788,7 +788,7 @@
   font-family: monospace;
   transition: border-color 0.15s;
 }
-.wp-time-input:focus { outline: none; border-color: rgba(217,70,239,0.4); }
+.wp-time-input:focus { outline: none; border-color: rgba(29, 66, 245,0.4); }
 .wp-time-input::placeholder { color: var(--text-muted); opacity: 0.7; }
 
 .wp-time-btn {
@@ -849,7 +849,7 @@
   min-width: 110px;
   transition: border-color 0.15s;
 }
-.wp-status-select:focus { outline: none; border-color: rgba(217,70,239,0.4); }
+.wp-status-select:focus { outline: none; border-color: rgba(29, 66, 245,0.4); }
 
 /* ─── Premium Status Pills (for badges, not selects) ─────────────────────── */
 .wp-status-pill {
@@ -985,8 +985,8 @@
 .wp-empty-clear-btn {
   margin-top: 6px;
   padding: 6px 16px;
-  background: rgba(217,70,239,0.1);
-  border: 1px solid rgba(217,70,239,0.25);
+  background: rgba(29, 66, 245,0.1);
+  border: 1px solid rgba(29, 66, 245,0.25);
   border-radius: var(--radius-md);
   color: var(--color-primary);
   font-size: 0.78rem;
@@ -994,7 +994,7 @@
   cursor: pointer;
   transition: all 0.15s;
 }
-.wp-empty-clear-btn:hover { background: rgba(217,70,239,0.18); }
+.wp-empty-clear-btn:hover { background: rgba(29, 66, 245,0.18); }
 
 /* ─── Right Panel (now bottom cards) ──────────────────────── */
 /* Bottom row cards use same card styles, just in a horizontal grid */
@@ -1020,7 +1020,7 @@
   transition: all 0.2s;
 }
 .wp-quick-stat:hover {
-  border-color: rgba(217,70,239,0.2);
+  border-color: rgba(29, 66, 245,0.2);
   background: rgba(255,255,255,0.03);
 }
 
@@ -1233,8 +1233,8 @@
 .wp-edit-field select:focus,
 .wp-edit-field textarea:focus {
   outline: none;
-  border-color: rgba(217,70,239,0.5);
-  background: rgba(217,70,239,0.02);
+  border-color: rgba(29, 66, 245,0.5);
+  background: rgba(29, 66, 245,0.02);
 }
 
 .wp-edit-field {
@@ -1249,8 +1249,8 @@
   align-items: center;
   gap: 12px;
   padding: 12px;
-  background: rgba(217,70,239,0.06);
-  border: 1px solid rgba(217,70,239,0.2);
+  background: rgba(29, 66, 245,0.06);
+  border: 1px solid rgba(29, 66, 245,0.2);
   border-radius: var(--radius-md);
   animation: wp-fade-in-down 0.14s ease;
 }
@@ -1318,8 +1318,8 @@
   align-items: center;
   gap: 10px;
   padding: 10px 14px;
-  background: rgba(217,70,239,0.06);
-  border: 1px solid rgba(217,70,239,0.2);
+  background: rgba(29, 66, 245,0.06);
+  border: 1px solid rgba(29, 66, 245,0.2);
   border-radius: var(--radius-md);
   font-size: 0.85rem;
   color: var(--text-secondary);

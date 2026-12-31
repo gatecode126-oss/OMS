@@ -659,7 +659,7 @@ const CompanyDashboard = () => {
     return (departments || []).map((d, index) => {
       const deptEmployees = employees.filter(e => e.department === d.name);
       const deptTasks = tasks.filter(t => t.department === d.name);
-      const colors = ['var(--color-primary)', '#f59e0b', '#10b981', '#8b5cf6', '#d946ef'];
+      const colors = ['var(--color-primary)', '#f59e0b', '#10b981', '#8b5cf6', '#1D42F5'];
       
       const totalProd = deptEmployees.reduce((sum, e) => sum + (employeeScores[e.id || e.name] || 0), 0);
       const avgProd = deptEmployees.length > 0 ? Math.round(totalProd / deptEmployees.length) : 0;

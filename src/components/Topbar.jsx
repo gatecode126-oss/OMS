@@ -514,7 +514,7 @@ const Topbar = ({ onMenuToggle }) => {
             <div className="topbar-dropdown-panel meetings-panel animate-slide-up" style={{ right: 0, width: '320px' }}>
               <div className="panel-header" style={{ padding: '12px 16px', borderBottom: '1px solid var(--border-color)' }}>
                 <span className="panel-title flex-row align-center gap-2" style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Calendar size={16} style={{ color: 'var(--color-primary, #d946ef)' }} />
+                  <Calendar size={16} style={{ color: 'var(--color-primary, #1D42F5)' }} />
                   <span>Meetings & Events</span>
                 </span>
               </div>

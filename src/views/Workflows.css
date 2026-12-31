@@ -62,8 +62,8 @@
 }
 
 .recipe-card.active {
-  border-color: rgba(217, 70, 239, 0.4);
-  background-color: rgba(217, 70, 239, 0.03);
+  border-color: rgba(29, 66, 245, 0.4);
+  background-color: rgba(29, 66, 245, 0.03);
 }
 
 .recipe-card-header {
@@ -202,7 +202,7 @@
 
 .canvas-node.selected {
   transform: translateY(-2px);
-  box-shadow: 0 0 12px rgba(217, 70, 239, 0.2);
+  box-shadow: 0 0 12px rgba(29, 66, 245, 0.2);
   border-color: var(--color-primary);
 }
 

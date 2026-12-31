@@ -791,8 +791,8 @@ const SystemSettings = () => {
       setNotificationSettings(defaultNotif);
       setSecuritySettings(defaultSecurity);
 
-      setThemeMode('dark');
-      setAccentColor('#d946ef');
+      setThemeMode('light');
+      setAccentColor('#1D42F5');
       setFontSize('medium');
       setSidebarDense(false);
 
@@ -907,7 +907,7 @@ const SystemSettings = () => {
             }
             .header h1 {
               font-size: 24px;
-              color: #d946ef;
+              color: #1D42F5;
               margin: 0;
             }
             .header p {
@@ -1098,7 +1098,7 @@ const SystemSettings = () => {
             }
             .header h1 {
               font-size: 24px;
-              color: #d946ef;
+              color: #1D42F5;
               margin: 0;
             }
             .header p {
@@ -2211,7 +2211,7 @@ const SystemSettings = () => {
               <h4 className="settings-group-title">Primary UI Accent Color</h4>
               <div className="accent-picker">
                 {[
-                  '#d946ef', // default pink
+                  '#1D42F5', // default pink
                   '#3b82f6', // blue
                   '#8b5cf6', // purple
                   '#10b981', // green

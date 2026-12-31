@@ -136,10 +136,10 @@
 .gradient-purple .kpi-icon-sec { color: var(--accent-purple-solid); }
 
 .gradient-pink {
-  background: linear-gradient(135deg, rgba(217, 70, 239, 0.1) 0%, rgba(217, 70, 239, 0.02) 100%);
-  border-color: rgba(217, 70, 239, 0.2);
+  background: linear-gradient(135deg, rgba(29, 66, 245, 0.1) 0%, rgba(29, 66, 245, 0.02) 100%);
+  border-color: rgba(29, 66, 245, 0.2);
 }
-.gradient-pink:hover { border-color: rgba(217, 70, 239, 0.4); }
+.gradient-pink:hover { border-color: rgba(29, 66, 245, 0.4); }
 .gradient-pink .kpi-icon-sec { color: var(--accent-pink-solid); }
 
 .kpi-info-sec {
@@ -805,7 +805,7 @@
 }
 
 .balance-badge.cl-badge { background-color: rgba(59, 130, 246, 0.15); color: var(--accent-blue-solid); }
-.balance-badge.sl-badge { background-color: rgba(217, 70, 239, 0.15); color: var(--accent-pink-solid); }
+.balance-badge.sl-badge { background-color: rgba(29, 66, 245, 0.15); color: var(--accent-pink-solid); }
 .balance-badge.pl-badge { background-color: rgba(16, 185, 129, 0.15); color: var(--accent-green-solid); }
 .balance-badge.danger-badge { background-color: rgba(239, 68, 68, 0.15); color: #ef4444; }
 .balance-badge.warning-badge { background-color: rgba(245, 158, 11, 0.15); color: #f59e0b; }

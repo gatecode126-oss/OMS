@@ -1083,7 +1083,7 @@ const Managers = () => {
                       <XAxis dataKey="name" stroke="var(--text-muted)" fontSize={10} tickLine={false}/>
                       <YAxis domain={[70,100]} stroke="var(--text-muted)" fontSize={10} tickLine={false}/>
                       <Tooltip {...TT}/>
-                      <Bar dataKey="delivery" radius={[4,4,0,0]}>{DELIVERY_DATA.map((_,i)=><Cell key={i} fill={i===0?'#d946ef':'#8b5cf6'}/>)}</Bar>
+                      <Bar dataKey="delivery" radius={[4,4,0,0]}>{DELIVERY_DATA.map((_,i)=><Cell key={i} fill={i===0?'#1D42F5':'#8b5cf6'}/>)}</Bar>
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

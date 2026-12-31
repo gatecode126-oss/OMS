@@ -351,7 +351,7 @@ export const AppProvider = ({ children }) => {
 
   // Theme states
   const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('saas_theme') || 'dark';
+    const saved = localStorage.getItem('saas_theme') || 'light';
     let resolved = saved;
     if (saved === 'auto') {
       resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -409,7 +409,7 @@ export const AppProvider = ({ children }) => {
 
   // Accent color state
   const [accentColor, setAccentColorState] = useState(() => {
-    return localStorage.getItem('saas_accent') || '#d946ef';
+    return localStorage.getItem('saas_accent') || '#1D42F5';
   });
 
   const setAccentColor = (color) => {

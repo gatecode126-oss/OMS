@@ -6,7 +6,7 @@ export const BrandingProvider = ({ children }) => {
   const [branding, setBranding] = useState({
     companyName: 'Gatecode OMS',
     logoUrl: '',
-    primaryColor: '#d946ef',
+    primaryColor: '#1D42F5',
     secondaryColor: '#1d4ed8',
     faviconUrl: '',
     timezone: 'Asia/Kolkata'
@@ -46,7 +46,7 @@ export const BrandingProvider = ({ children }) => {
             setBranding(data);
 
             // Inject branding properties into CSS custom variables
-            if (data.primaryColor) {
+            if (data.primaryColor && data.primaryColor.toLowerCase() !== '#d946ef') {
               document.documentElement.style.setProperty('--color-primary', data.primaryColor);
               // Handle translucent variants for highlights & focus rings
               if (data.primaryColor.startsWith('#') && data.primaryColor.length === 7) {

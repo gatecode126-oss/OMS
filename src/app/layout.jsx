@@ -1,12 +1,13 @@
-import { Inter, Caveat } from 'next/font/google';
+import { Instrument_Sans, Caveat } from 'next/font/google';
 import '@/styles/index.css';
+import '@/styles/theme.css';
 import ClientRoot from './client-root';
 
 // Self-hosted at build time (no render-blocking request to Google Fonts at runtime)
-const inter = Inter({
+const appFont = Instrument_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-app',
   display: 'swap'
 });
 
@@ -29,7 +30,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${caveat.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${appFont.variable} ${caveat.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>
         <ClientRoot>{children}</ClientRoot>
       </body>

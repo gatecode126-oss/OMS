@@ -242,7 +242,7 @@
 
 .sub-metric-val.sub-primary {
   color: var(--color-primary);
-  text-shadow: 0 0 8px rgba(217, 70, 239, 0.15);
+  text-shadow: 0 0 8px rgba(29, 66, 245, 0.15);
 }
 
 .sub-metric-val.sub-success {

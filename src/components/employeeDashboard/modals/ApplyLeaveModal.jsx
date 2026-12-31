@@ -211,7 +211,7 @@ const ApplyLeaveModal = ({
               onChange={(e) => setType(e.target.value)}
               required
               style={inputStyle}
-              onFocus={(e) => e.target.style.borderColor = 'var(--color-primary, #d946ef)'}
+              onFocus={(e) => e.target.style.borderColor = 'var(--color-primary, #1D42F5)'}
               onBlur={(e) => e.target.style.borderColor = '#282F3E'}
             >
               <option value="">-- Select --</option>
@@ -231,7 +231,7 @@ const ApplyLeaveModal = ({
                   onChange={(e) => setCustomType(e.target.value)}
                   required
                   style={inputStyle}
-                  onFocus={(e) => e.target.style.borderColor = 'var(--color-primary, #d946ef)'}
+                  onFocus={(e) => e.target.style.borderColor = 'var(--color-primary, #1D42F5)'}
                   onBlur={(e) => e.target.style.borderColor = '#282F3E'}
                 />
               </div>
@@ -302,7 +302,7 @@ const ApplyLeaveModal = ({
               minHeight: '60px',
               fontFamily: 'inherit'
             }}
-            onFocus={(e) => e.target.style.borderColor = 'var(--color-primary, #d946ef)'}
+            onFocus={(e) => e.target.style.borderColor = 'var(--color-primary, #1D42F5)'}
             onBlur={(e) => e.target.style.borderColor = '#282F3E'}
           />
         </div>

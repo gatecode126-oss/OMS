@@ -106,7 +106,7 @@
 .reports-tab-btn.active {
   color: var(--color-primary);
   border-bottom-color: var(--color-primary);
-  background-color: rgba(217, 70, 239, 0.04);
+  background-color: rgba(29, 66, 245, 0.04);
 }
 
 /* Stats Metric Cards */
@@ -400,7 +400,7 @@ select.reports-select-filter {
 }
 
 .reports-data-table tr.row-selected td {
-  background-color: rgba(217, 70, 239, 0.03);
+  background-color: rgba(29, 66, 245, 0.03);
 }
 
 .table-dept-text {
@@ -754,7 +754,7 @@ select.reports-select-filter {
 }
 
 .day-cell.cell-today {
-  background-color: rgba(217, 70, 239, 0.02);
+  background-color: rgba(29, 66, 245, 0.02);
 }
 
 .day-cell.cell-today .day-number-text {
@@ -925,8 +925,8 @@ select.reports-select-filter {
 }
 
 .notification-item.unread {
-  background-color: rgba(217, 70, 239, 0.015);
-  border-color: rgba(217, 70, 239, 0.15);
+  background-color: rgba(29, 66, 245, 0.015);
+  border-color: rgba(29, 66, 245, 0.15);
 }
 
 .notification-unread-dot {
@@ -1236,7 +1236,7 @@ select.reports-select-filter {
 
 .review-action-btn.approve-btn:hover {
   background-color: var(--color-primary-hover);
-  box-shadow: 0 0 12px rgba(217, 70, 239, 0.3);
+  box-shadow: 0 0 12px rgba(29, 66, 245, 0.3);
 }
 
 .reports-kpi-grid {

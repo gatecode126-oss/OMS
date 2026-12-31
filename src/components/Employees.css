@@ -163,7 +163,7 @@
   background-color: var(--color-primary);
   color: var(--text-white);
   border-color: var(--color-primary);
-  box-shadow: 0 0 8px rgba(217, 70, 239, 0.3);
+  box-shadow: 0 0 8px rgba(29, 66, 245, 0.3);
 }
 
 .indicator-sep {

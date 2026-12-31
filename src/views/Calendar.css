@@ -17,7 +17,7 @@
   --cal-accent:           var(--color-primary);
   --cal-accent-fg:        #ffffff;
   --cal-accent-glow:      var(--color-primary-light);
-  --cal-accent-ring:      rgba(217, 70, 239, 0.35);
+  --cal-accent-ring:      rgba(29, 66, 245, 0.35);
 
   --cal-event-meeting:    #38bdf8;
   --cal-event-reminder:   #f59e0b;
@@ -35,7 +35,7 @@
 
   --cal-shadow-card:      0 4px 24px rgba(0, 0, 0, 0.35);
   --cal-shadow-float:     0 8px 32px rgba(0, 0, 0, 0.5);
-  --cal-shadow-accent:    0 0 20px rgba(217, 70, 239, 0.25);
+  --cal-shadow-accent:    0 0 20px rgba(29, 66, 245, 0.25);
 }
 
 /* ── Page Wrapper ── */
@@ -82,7 +82,7 @@
   height: 46px;
   border-radius: var(--cal-radius-md);
   background: var(--cal-accent-glow);
-  border: 1px solid rgba(217, 70, 239, 0.25);
+  border: 1px solid rgba(29, 66, 245, 0.25);
   color: var(--cal-accent);
   display: flex;
   align-items: center;
@@ -165,8 +165,8 @@
 }
 
 .cal-new-btn:hover {
-  background: #e879f9;
-  box-shadow: 0 6px 20px rgba(217, 70, 239, 0.4);
+  background: #3457FF;
+  box-shadow: 0 6px 20px rgba(29, 66, 245, 0.4);
   transform: translateY(-1px);
 }
 
@@ -204,7 +204,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(217, 70, 239, 0.04), transparent);
+  background: linear-gradient(135deg, rgba(29, 66, 245, 0.04), transparent);
   opacity: 0;
   transition: opacity 0.2s;
 }
@@ -214,7 +214,7 @@
 }
 
 .cal-stat-tile:hover {
-  border-color: rgba(217, 70, 239, 0.2);
+  border-color: rgba(29, 66, 245, 0.2);
   transform: translateY(-2px);
   box-shadow: var(--cal-shadow-card);
 }
@@ -367,7 +367,7 @@
 
 .cal-filter-btn.active {
   background: var(--cal-accent-glow);
-  border-color: rgba(217, 70, 239, 0.2);
+  border-color: rgba(29, 66, 245, 0.2);
   color: var(--cal-text-primary);
   font-weight: 600;
 }
@@ -701,7 +701,7 @@
 }
 
 .cal-cell--today {
-  background: rgba(217, 70, 239, 0.025);
+  background: rgba(29, 66, 245, 0.025);
 }
 
 .cal-cell--selected {
@@ -846,7 +846,7 @@
 }
 
 .cal-week-col--today {
-  background: rgba(217, 70, 239, 0.02);
+  background: rgba(29, 66, 245, 0.02);
 }
 
 .cal-week-col-header {
@@ -1485,7 +1485,7 @@
 }
 
 .cal-btn--primary:hover {
-  background: #e879f9;
+  background: #3457FF;
   transform: translateY(-1px);
 }
 
@@ -1714,7 +1714,7 @@
   align-items: center;
   gap: 4px;
   background: var(--cal-accent-glow);
-  border: 1px solid rgba(217, 70, 239, 0.2);
+  border: 1px solid rgba(29, 66, 245, 0.2);
   color: var(--cal-text-primary);
   font-size: 0.75rem;
   font-weight: 600;
@@ -1724,7 +1724,7 @@
 }
 
 .cal-selected-pill:hover {
-  background: rgba(217, 70, 239, 0.25);
+  background: rgba(29, 66, 245, 0.25);
 }
 
 .cal-selected-pill-remove {
@@ -1816,11 +1816,11 @@
 }
 
 .cal-dropdown-item--selected {
-  background: rgba(217, 70, 239, 0.05);
+  background: rgba(29, 66, 245, 0.05);
 }
 
 .cal-dropdown-item--selected:hover {
-  background: rgba(217, 70, 239, 0.08);
+  background: rgba(29, 66, 245, 0.08);
 }
 
 /* Checkbox */

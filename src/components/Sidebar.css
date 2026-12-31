@@ -46,7 +46,7 @@
   align-items: center;
   justify-content: center;
   color: var(--text-white);
-  box-shadow: 0 0 12px rgba(217, 70, 239, 0.4);
+  box-shadow: 0 0 12px rgba(29, 66, 245, 0.4);
 }
 
 .sidebar-brand-name {
@@ -120,7 +120,7 @@
   background-color: var(--color-primary);
   color: var(--text-white);
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(217, 70, 239, 0.25);
+  box-shadow: 0 4px 12px rgba(29, 66, 245, 0.25);
 }
 
 .menu-link.active .menu-icon {
@@ -314,7 +314,7 @@
 .upgrade-btn:hover {
   background-color: var(--color-primary);
   color: var(--text-white);
-  box-shadow: 0 4px 10px rgba(217, 70, 239, 0.25);
+  box-shadow: 0 4px 10px rgba(29, 66, 245, 0.25);
 }
 
 /* ==========================================================================
@@ -407,7 +407,7 @@
   font-size: 0.875rem;
   font-weight: 700;
   color: var(--text-white);
-  box-shadow: 0 4px 10px rgba(217, 70, 239, 0.25);
+  box-shadow: 0 4px 10px rgba(29, 66, 245, 0.25);
   flex-shrink: 0;
 }
 
@@ -477,7 +477,7 @@
   border-color: var(--color-primary);
   background: var(--bg-elevated);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-md), 0 0 10px rgba(217, 70, 239, 0.12);
+  box-shadow: var(--shadow-md), 0 0 10px rgba(29, 66, 245, 0.12);
 }
 
 .tile-icon {
@@ -500,3 +500,92 @@
 }
 
 
+
+/* ==========================================================================
+   REDESIGN: floating sidebar card, pill items, ink active state
+   ========================================================================== */
+.app-sidebar {
+  top: 18px;
+  bottom: 18px;
+  left: 18px;
+  width: 240px;
+  height: auto;
+  border: 0;
+  border-radius: 28px;
+  box-shadow: var(--shadow-md);
+}
+.app-sidebar.collapsed { width: 64px; }
+.sidebar-header { height: auto; padding: 16px 18px 6px; border: 0; }
+.app-sidebar.collapsed .sidebar-header { padding: 16px 14px 6px; }
+.logo-icon-holder {
+  width: 36px;
+  height: 36px;
+  border-radius: 13px;
+  background: var(--text-primary);
+  color: var(--bg-card);
+  box-shadow: none;
+}
+.sidebar-brand-name { font-size: 17px; letter-spacing: -0.02em; }
+.sidebar-menu-container { padding: 4px 10px 12px; gap: 6px; }
+.sidebar-section { gap: 2px; }
+.sidebar-section-title {
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-secondary);
+  padding: 8px 14px 2px;
+  margin: 0;
+}
+.menu-link {
+  min-height: 36px;
+  padding: 0 12px 0 14px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.app-sidebar.collapsed .menu-link { padding: 0; justify-content: center; }
+.app-sidebar.collapsed .menu-item-content { justify-content: center; }
+.menu-item-content { gap: 10px; }
+.menu-icon { width: 15px; height: 15px; color: currentColor; }
+.menu-link:hover { background: var(--bg-elevated); }
+.menu-link:hover .menu-icon { color: currentColor; }
+.menu-link.active,
+.menu-link.active:hover {
+  background: var(--text-primary);
+  color: var(--bg-card);
+  box-shadow: none;
+}
+.menu-link.active .menu-icon { color: var(--bg-card); }
+.submenu-wrapper { padding-left: 16px; }
+.submenu-link { min-height: 32px; padding: 0 12px 0 14px; border-radius: 16px; font-weight: 600; color: var(--text-primary); }
+.submenu-link:hover { background: var(--bg-elevated); }
+.submenu-link.active { color: var(--color-primary); background: var(--color-primary-light); }
+.collapsed-tooltip { left: 72px; border-radius: 12px; }
+.sidebar-quick-actions { margin-top: 8px; padding: 12px 4px 4px; }
+.quick-actions-title { font-size: 11px; letter-spacing: 0; text-transform: none; color: var(--text-secondary); }
+.quick-action-tile { border: 0; border-radius: 16px; background: var(--bg-elevated); box-shadow: none; }
+.quick-action-tile:hover { box-shadow: var(--shadow-sm); }
+.sidebar-employee-footer-row {
+  margin: 8px;
+  padding: 8px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--bg-elevated);
+  box-shadow: none;
+}
+.sidebar-footer-logout-btn {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--bg-card);
+  color: var(--color-danger);
+  font-size: 14px;
+}
+.sidebar-footer-logout-btn:hover { background: var(--color-danger); color: #fff; }
+
+@media (max-width: 1024px) {
+  .app-sidebar { top: 8px; bottom: 8px; left: 8px; transform: translateX(calc(-100% - 8px)); }
+  .app-sidebar.mobile-show { transform: translateX(0); }
+}

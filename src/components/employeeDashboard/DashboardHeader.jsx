@@ -37,7 +37,7 @@ const DashboardHeader = ({ currentUser }) => {
             fontWeight: '700', 
             textTransform: 'uppercase', 
             letterSpacing: '1.2px', 
-            color: 'var(--color-primary, #d946ef)' 
+            color: 'var(--color-primary, #1D42F5)' 
           }}>
             {timeOfDayGreeting}
           </span>
@@ -48,7 +48,7 @@ const DashboardHeader = ({ currentUser }) => {
             fontWeight: '850',
             letterSpacing: '-1.2px',
             lineHeight: '1.1',
-            background: 'linear-gradient(135deg, var(--text-primary) 30%, var(--color-primary, #d946ef) 100%)', 
+            background: 'linear-gradient(135deg, var(--text-primary) 30%, var(--color-primary, #1D42F5) 100%)', 
             WebkitBackgroundClip: 'text', 
             WebkitTextFillColor: 'transparent', 
             margin: '4px 0' 
@@ -78,7 +78,7 @@ const DashboardHeader = ({ currentUser }) => {
           alignSelf: 'flex-start',
           marginTop: '6px'
         }} className="date-pill">
-          <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: 'var(--color-primary, #d946ef)' }}></span>
+          <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: 'var(--color-primary, #1D42F5)' }}></span>
           <span>{formattedDate}</span>
         </div>
       </div>

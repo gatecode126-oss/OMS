@@ -899,7 +899,7 @@ const CallScreen = () => {
               <BottomBtn
                 onClick={toggleScreenShare}
                 active={isScreenSharing}
-                activeColor="#d946ef"
+                activeColor="#1D42F5"
                 label={isScreenSharing ? 'Stop Share' : 'Share'}
               >
                 <ScreenShareIcon />

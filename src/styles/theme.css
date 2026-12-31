@@ -1,0 +1,30 @@
+/* Redesign layer for elements shared by every page. Tokens live in index.css. */
+.app-shell-content h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.03em; }
+.app-shell-content h2 { letter-spacing: -0.02em; }
+.app-shell-content .card { border: 0; border-radius: var(--radius-xl); padding: 22px; }
+.app-shell-content .card:hover { box-shadow: var(--shadow-md); }
+.app-shell-content td,
+.app-shell-content .stat-value,
+.app-shell-content time { font-variant-numeric: tabular-nums; }
+
+label, .input-label { font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--text-primary); }
+thead th { font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text-secondary); }
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select { min-height: 44px; }
+input, select, textarea { border-color: transparent; color: var(--text-primary); }
+:root.light-theme input, :root.light-theme select, :root.light-theme textarea { color: var(--text-primary); }
+:root.light-theme input[type="date"]::-webkit-calendar-picker-indicator { filter: none; }
+
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Pill buttons everywhere, whatever class name the page gave them */
+.app-shell-layout :is(.btn, [class*="btn-primary"], [class*="btn-secondary"], [class*="btn-danger"], [class*="primary-btn"], [class*="secondary-btn"]) {
+  border-radius: 999px;
+  font-weight: 600;
+}
+.app-shell-layout .btn-md { min-height: 44px; }
+.app-shell-layout .btn-secondary { background: var(--bg-card); color: var(--text-primary); border-color: transparent; box-shadow: var(--shadow-sm); }
+.app-shell-layout .btn-secondary:hover:not(:disabled) { background: var(--bg-elevated); border-color: transparent; }

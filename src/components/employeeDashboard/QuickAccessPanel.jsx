@@ -43,7 +43,7 @@ const QuickAccessPanel = ({
       name: 'My Tasks',
       desc: 'Check pending work',
       icon: CheckSquare,
-      color: '#d946ef',
+      color: '#1D42F5',
       bgLight: 'rgba(217, 70, 239, 0.12)',
       path: '/tasks'
     },

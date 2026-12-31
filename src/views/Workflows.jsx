@@ -65,7 +65,7 @@ const btnOutline = { padding: '8px 14px', borderRadius: 'var(--radius-md)', curs
 const btnDanger = { padding: '6px 12px', borderRadius: 'var(--radius-md)', cursor: 'pointer', fontSize: '0.78rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 5, border: 'none', background: '#ef444422', color: '#ef4444' };
 
 // ─── CircularProgress ─────────────────────────────────────────────────────────
-const CircleProgress = ({ value, color = '#d946ef', size = 80, stroke = 7 }) => {
+const CircleProgress = ({ value, color = '#1D42F5', size = 80, stroke = 7 }) => {
   const r = (size - stroke) / 2, circ = 2 * Math.PI * r, offset = circ - (value / 100) * circ;
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
@@ -413,7 +413,7 @@ const WorkflowDetailPage = ({ workflow: wfInit, onBack, onEdit, employees }) => 
           {miniCard('Assigned Workflows', wf.totalSteps, '#3b82f6')}
           {miniCard('Completed', stageStats.completed, '#10b981')}
           {miniCard('Avg. Completion', `${wf.estimatedDays}d`, '#f59e0b')}
-          {miniCard('Productivity Impact', `${wf.progress}%`, '#d946ef')}
+          {miniCard('Productivity Impact', `${wf.progress}%`, '#1D42F5')}
         </div>
         <div>
           <div style={secHdr}>Pending Actions</div>
@@ -747,7 +747,7 @@ const Workflows = () => {
     const onTime = total > 0 ? Math.round(((completed) / (completed + delayed || 1)) * 100) : 100;
     
     return [
-      { name: 'Team Productivity', value: prod, fill: '#d946ef' },
+      { name: 'Team Productivity', value: prod, fill: '#1D42F5' },
       { name: 'Workflow Efficiency', value: eff, fill: '#10b981' },
       { name: 'On-Time Delivery', value: onTime, fill: '#3b82f6' },
       { name: 'Approval Rate', value: 100, fill: '#f59e0b' }
@@ -970,7 +970,7 @@ const Workflows = () => {
       {/* SUMMARY CARDS */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6,1fr)', gap: 14 }}>
         {[
-          { label: 'Total Workflows', val: stats.total, filter: null, color: '#d946ef', icon: Activity },
+          { label: 'Total Workflows', val: stats.total, filter: null, color: '#1D42F5', icon: Activity },
           { label: 'Active', val: stats.active, filter: 'Active', color: '#10b981', icon: CheckCircle },
           { label: 'Completed', val: stats.completed, filter: 'Completed', color: '#3b82f6', icon: CheckCircle },
           { label: 'Pending Approval', val: stats.pending, filter: 'Pending Approval', color: '#f59e0b', icon: Clock },
@@ -1030,7 +1030,7 @@ const Workflows = () => {
                   <XAxis dataKey="department" stroke="var(--text-muted)" fontSize={10} />
                   <YAxis stroke="var(--text-muted)" fontSize={10} />
                   <Tooltip {...ChartTip} />
-                  <Bar dataKey="active" name="Active" fill="#d946ef" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="active" name="Active" fill="#1D42F5" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="completed" name="Done" fill="#10b981" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -1073,7 +1073,7 @@ const Workflows = () => {
             {/* KPI stats */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase' }}>KPI Widgets</div>
-              {[['Avg. Completion Time', '12.4 days', '#d946ef'], ['On-Time Delivery Rate', '84%', '#10b981'], ['Active Automations', '4 / 5', '#3b82f6'], ['Pending Escalations', '2', '#f59e0b']].map(([l, v, c]) => (
+              {[['Avg. Completion Time', '12.4 days', '#1D42F5'], ['On-Time Delivery Rate', '84%', '#10b981'], ['Active Automations', '4 / 5', '#3b82f6'], ['Pending Escalations', '2', '#f59e0b']].map(([l, v, c]) => (
                 <div key={l} style={{ ...rowItem, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>{l}</span>
                   <span style={{ fontSize: '1rem', fontWeight: 800, color: c }}>{v}</span>

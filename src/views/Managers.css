@@ -64,7 +64,7 @@
 }
 .pm-stat-card.active-filter {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px rgba(217, 70, 239, 0.2);
+  box-shadow: 0 0 0 2px rgba(29, 66, 245, 0.2);
 }
 .pm-stat-card-top {
   display: flex;
@@ -311,8 +311,8 @@
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  background: rgba(217, 70, 239, 0.1);
-  border: 1px solid rgba(217, 70, 239, 0.25);
+  background: rgba(29, 66, 245, 0.1);
+  border: 1px solid rgba(29, 66, 245, 0.25);
   border-radius: var(--radius-full);
   font-size: 0.75rem;
   font-weight: 500;
@@ -1066,8 +1066,8 @@
 
 .pm-toggle-btn.active {
   color: var(--color-primary);
-  background: rgba(217, 70, 239, 0.1);
-  border: 1px solid rgba(217, 70, 239, 0.15);
+  background: rgba(29, 66, 245, 0.1);
+  border: 1px solid rgba(29, 66, 245, 0.15);
 }
 
 /* PM Card Grid Layout */
@@ -1247,7 +1247,7 @@
   left: 0;
   right: 0;
   height: 90px;
-  background: linear-gradient(135deg, rgba(217, 70, 239, 0.08) 0%, rgba(59, 130, 246, 0.05) 50%, transparent 100%);
+  background: linear-gradient(135deg, rgba(29, 66, 245, 0.08) 0%, rgba(59, 130, 246, 0.05) 50%, transparent 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.02);
   z-index: 1;
 }
@@ -1451,9 +1451,9 @@
 
 .pm-detail-tab-btn.active {
   color: var(--color-primary);
-  background: rgba(217, 70, 239, 0.08);
-  border-color: rgba(217, 70, 239, 0.15);
-  box-shadow: 0 2px 4px rgba(217, 70, 239, 0.04);
+  background: rgba(29, 66, 245, 0.08);
+  border-color: rgba(29, 66, 245, 0.15);
+  box-shadow: 0 2px 4px rgba(29, 66, 245, 0.04);
 }
 
 /* Tab Content Transitions */
@@ -1472,6 +1472,6 @@
   color: var(--color-primary) !important;
   border-color: var(--color-primary) !important;
   font-weight: 600;
-  box-shadow: 0 0 6px rgba(217, 70, 239, 0.1);
+  box-shadow: 0 0 6px rgba(29, 66, 245, 0.1);
 }
 
