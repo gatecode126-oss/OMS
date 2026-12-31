@@ -103,3 +103,52 @@ input, select, textarea { border-color: transparent; color: var(--text-primary);
 
 .app-shell-content .teams-top-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); overflow: visible; }
 .app-shell-content .teams-top-cards > * { width: auto; }
+
+/* ==========================================================================
+   DROPDOWNS: themed list. Browsers without base-select keep their native one.
+   ========================================================================== */
+@supports (appearance: base-select) {
+  select:not([multiple], [size]), select:not([multiple], [size])::picker(select) { appearance: base-select; }
+  select:not([multiple], [size]) { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; line-height: 1.2; cursor: pointer; }
+  select::picker-icon {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-left: auto;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+  select:open::picker-icon { transform: translateY(2px) rotate(225deg); }
+
+  ::picker(select) {
+    margin-block: 6px;
+    padding: 6px;
+    min-width: anchor-size(width);
+    max-height: 320px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: var(--bg-card);
+    box-shadow: var(--shadow-xl);
+  }
+  select option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 14px;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  select option:hover, select option:focus-visible { background: var(--bg-elevated); outline: none; }
+  select option:checked { background: var(--text-primary); color: var(--bg-card); font-weight: 600; }
+  select option::checkmark { order: 1; }
+  select option:disabled { opacity: 0.45; cursor: not-allowed; }
+}

@@ -84,7 +84,8 @@ const Dashboard = () => {
           style={{
             padding: '12px 24px',
             background: 'var(--bg-card)',
-            borderBottom: '1px solid var(--border-color)',
+            borderRadius: '24px',
+            boxShadow: 'var(--shadow-md)',
             display: 'flex',
             justifyContent: 'flex-end',
             alignItems: 'center',
