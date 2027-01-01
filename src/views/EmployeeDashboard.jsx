@@ -14,7 +14,6 @@ import ActiveProjectsWidget from '../components/employeeDashboard/ActiveProjects
 import DailyWorkReportWidget from '../components/employeeDashboard/DailyWorkReportWidget';
 import LeaveBalanceWidget from '../components/employeeDashboard/LeaveBalanceWidget';
 import PerformanceSummaryWidget from '../components/employeeDashboard/PerformanceSummaryWidget';
-import ProductivityAnalytics from '../components/employeeDashboard/ProductivityAnalytics';
 import UpcomingSchedule from '../components/employeeDashboard/UpcomingSchedule';
 import CompanyUpdates from '../components/employeeDashboard/CompanyUpdates';
 import QuickAccessPanel from '../components/employeeDashboard/QuickAccessPanel';
@@ -576,13 +575,6 @@ const EmployeeDashboard = () => {
 
       {/* SECTION 4: Full Width Analytics & Schedule Row */}
       <div className="flex-column gap-5 mt-2">
-        {/* Productivity Trends Charts */}
-        <ProductivityAnalytics
-          myTasks={myTasks}
-          myAttendance={myAttendance}
-          currentUser={currentUser}
-        />
-
         <div className="columns-grid">
           {/* Today's Schedule List */}
           <UpcomingSchedule myTasks={myTasks} />
