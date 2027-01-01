@@ -5,7 +5,7 @@
 
 import express from 'express';
 import controller from './security.controller.js';
-import { authenticate } from '../../middlewares/auth.middleware.js';
+import { authenticate, checkPermission } from '../../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
@@ -14,34 +14,34 @@ router.use(authenticate);
 
 // IP Whitelist
 router.route('/whitelist')
-  .get(controller.getWhitelist)
-  .post(controller.postWhitelist);
+  .get(checkPermission('Security', 'read'), controller.getWhitelist)
+  .post(checkPermission('Security', 'create'), controller.postWhitelist);
 
 router.route('/whitelist/:id')
-  .put(controller.putWhitelist)
-  .delete(controller.deleteWhitelist);
+  .put(checkPermission('Security', 'update'), controller.putWhitelist)
+  .delete(checkPermission('Security', 'delete'), controller.deleteWhitelist);
 
 // IP Blocklist
 router.route('/blocklist')
-  .get(controller.getBlocklist)
-  .post(controller.postBlocklist);
+  .get(checkPermission('Security', 'read'), controller.getBlocklist)
+  .post(checkPermission('Security', 'create'), controller.postBlocklist);
 
 router.route('/blocklist/:id')
-  .delete(controller.deleteBlocklist);
+  .delete(checkPermission('Security', 'delete'), controller.deleteBlocklist);
 
 // Devices
 router.route('/devices')
   .get(controller.getDevices)
-  .post(controller.postDevice);
+  .post(checkPermission('Security', 'create'), controller.postDevice);
 
 router.route('/devices/:id')
-  .put(controller.putDevice)
-  .delete(controller.deleteDevice);
+  .put(checkPermission('Security', 'update'), controller.putDevice)
+  .delete(checkPermission('Security', 'delete'), controller.deleteDevice);
 
 // Sessions
 router.route('/sessions')
   .get(controller.getSessions)
-  .post(controller.postSession);
+  .post(checkPermission('Security', 'create'), controller.postSession);
 
 router.route('/sessions/terminate-others')
   .post(controller.deleteSessionsExcept);
@@ -51,10 +51,10 @@ router.route('/sessions/:id')
 
 // Alerts
 router.route('/alerts')
-  .get(controller.getAlerts)
-  .delete(controller.deleteAlerts);
+  .get(checkPermission('Security', 'read'), controller.getAlerts)
+  .delete(checkPermission('Security', 'delete'), controller.deleteAlerts);
 
 router.route('/alerts/:id')
-  .put(controller.putAlert);
+  .put(checkPermission('Security', 'update'), controller.putAlert);
 
 export default router;

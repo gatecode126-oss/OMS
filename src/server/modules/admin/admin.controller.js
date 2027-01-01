@@ -357,49 +357,6 @@ export const getOverview = asyncHandler(async (req, res) => {
 
   const inactiveTenantsCount = companies.filter(c => c.status !== 'Active').length;
 
-  // Seeding logic: if DB has no IP Blocklist but companies exist, seed realistic items in the first company
-  if (totalBlockedIps === 0 && companies.length > 0) {
-    try {
-      const firstCompany = companies[0];
-      const connection = await getTenantConnection(firstCompany.id);
-
-      const securityModel = (await import('../security/security.model.js')).default;
-      const { IpBlocklist, SecurityAlert } = securityModel;
-
-      const IpBlocklistModel = connection.models['IpBlocklist'] || connection.model('IpBlocklist', IpBlocklist.schema);
-      const SecurityAlertModel = connection.models['SecurityAlert'] || connection.model('SecurityAlert', SecurityAlert.schema);
-
-      await IpBlocklistModel.deleteMany({});
-      await SecurityAlertModel.deleteMany({});
-
-      // Seed Blocked IPs
-      await IpBlocklistModel.create([
-        { id: 'ipb-1', ipAddress: '198.51.100.42', reason: 'Brute force attempts on auth gate', blockDate: '2026-06-15', attempts: 14 },
-        { id: 'ipb-2', ipAddress: '203.0.113.19', reason: 'SQL injection attempt on employee registry', blockDate: '2026-06-16', attempts: 8 },
-        { id: 'ipb-3', ipAddress: '198.51.100.89', reason: 'Multiple failed API key validations', blockDate: '2026-06-16', attempts: 22 }
-      ]);
-
-      // Seed Security Alerts
-      await SecurityAlertModel.create([
-        { id: 'sa-1', timestamp: '2026-06-16T08:30:00Z', severity: 'High', alertType: 'Brute Force', description: 'Suspicious login rate threshold exceeded for user admin@saas.com', user: 'admin@saas.com', ipAddress: '198.51.100.42', location: 'Mumbai, India', status: 'New' },
-        { id: 'sa-2', timestamp: '2026-06-16T10:15:00Z', severity: 'Medium', alertType: 'IP Blocked', description: 'IP address 203.0.113.19 blocked by firewall due to injection patterns', user: 'System', ipAddress: '203.0.113.19', location: 'Delhi, India', status: 'Resolved' },
-        { id: 'sa-3', timestamp: '2026-06-16T12:00:00Z', severity: 'Critical', alertType: 'Privilege Escalation', description: 'Privilege escalation attempt detected for employee EMP-2026-009', user: 'EMP-2026-009', ipAddress: '192.168.1.15', location: 'Office LAN', status: 'Investigating' }
-      ]);
-
-      totalBlockedIps = 3;
-      totalThreatAudits = 3;
-
-      const firstData = data.find(c => c.companyId === firstCompany.id);
-      if (firstData) {
-        firstData.blockCount = 3;
-        firstData.alertCount = 3;
-      }
-      console.log('Successfully seeded dynamic security logs in first tenant connection.');
-    } catch (err) {
-      console.error('Failed to seed security metrics:', err.message);
-    }
-  }
-
   // Construct dynamic Security chart data
   const currentHour = new Date().getHours();
   const securityChartData = [];

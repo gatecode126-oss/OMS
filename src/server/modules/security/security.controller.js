@@ -11,6 +11,10 @@ import { UserSession, EmployeeLockout } from './security.model.js';
 import { blacklistToken } from '../../services/security.service.js';
 import jwt from 'jsonwebtoken';
 import env from '../../config/env.js';
+import { checkActionPermission } from '../../security/permissionMatrix.js';
+import { forbidden } from '../../security/roles.js';
+
+const may = (req, action) => checkActionPermission('Security', req.user.role, action);
 
 // --- IP Whitelist ---
 export const getWhitelist = asyncHandler(async (req, res) => {
@@ -46,7 +50,8 @@ export const deleteBlocklist = asyncHandler(async (req, res) => {
 
 // --- Devices ---
 export const getDevices = asyncHandler(async (req, res) => {
-  const data = await service.fetchDevices();
+  const all = await service.fetchDevices();
+  const data = await may(req, 'read') ? all : all.filter(d => d.registeredBy === req.user.id || d.registeredBy === req.user.name);
   return successResponse(res, data, 'Authorized devices fetched');
 });
 export const postDevice = asyncHandler(async (req, res) => {
@@ -64,7 +69,8 @@ export const deleteDevice = asyncHandler(async (req, res) => {
 
 // --- Sessions ---
 export const getSessions = asyncHandler(async (req, res) => {
-  const data = await service.fetchSessions();
+  const all = await service.fetchSessions();
+  const data = await may(req, 'read') ? all : all.filter(s => s.employeeId === req.user.id);
   return successResponse(res, data, 'Active login sessions fetched');
 });
 export const postSession = asyncHandler(async (req, res) => {
@@ -76,7 +82,10 @@ export const deleteSession = asyncHandler(async (req, res) => {
   const session = await UserSession.findOne({ id: req.params.id });
 
   // 2. Read optional lock duration from query parameter (in minutes)
-  const durationMin = parseInt(req.query.duration, 10);
+  const admin = await may(req, 'delete');
+  if (!admin && session?.employeeId !== req.user.id) throw forbidden();
+
+  const durationMin = admin ? parseInt(req.query.duration, 10) : NaN;
   let lockedUntil = null;
   let durationLabel = '';
 
@@ -128,7 +137,13 @@ export const deleteSession = asyncHandler(async (req, res) => {
   return successResponse(res, data, 'Session terminated successfully');
 });
 export const deleteSessionsExcept = asyncHandler(async (req, res) => {
-  const { keepId } = req.body;
+  const { keepId } = req.body || {};
+
+  // Without the Security permission this only ends the caller's own other sessions
+  if (!await may(req, 'delete')) {
+    const data = await UserSession.deleteMany({ employeeId: req.user.id, id: { $ne: keepId } });
+    return successResponse(res, data, 'All other sessions terminated successfully');
+  }
 
   // Get all sessions that will be terminated (everyone except current user)
   const toTerminate = await UserSession.find({ employeeId: { $ne: keepId } });

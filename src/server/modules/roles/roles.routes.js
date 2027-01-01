@@ -7,7 +7,7 @@ import express from 'express';
 import controller from './roles.controller.js';
 import validation from './roles.validation.js';
 import { validateRequest } from '../../middlewares/validation.middleware.js';
-import { authenticate, restrictTo } from '../../middlewares/auth.middleware.js';
+import { authenticate, restrictTo, checkPermission } from '../../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
@@ -19,25 +19,25 @@ router.use(authenticate);
 
 router.route('/')
   .get(controller.getAll)
-  .post(validateRequest(validation.create), controller.create);
+  .post(checkPermission('Role', 'create'), validateRequest(validation.create), controller.create);
 
 router.route('/overrides')
   .get(controller.getAllOverrides)
-  .post(controller.createOverride);
+  .post(checkPermission('Role', 'create'), controller.createOverride);
 
 router.route('/overrides/:id')
   .delete(restrictTo('super_admin'), controller.deleteOverride);
 
 router.route('/permissions-modules')
   .get(controller.getAllPermissionModules)
-  .post(controller.createPermissionModule);
+  .post(checkPermission('PermissionModule', 'create'), controller.createPermissionModule);
 
 router.route('/permissions-modules/:key')
   .delete(restrictTo('super_admin'), controller.deletePermissionModule);
 
 router.route('/:id')
   .get(controller.getById)
-  .put(validateRequest(validation.update), controller.update)
+  .put(checkPermission('Role', 'update'), validateRequest(validation.update), controller.update)
   .delete(restrictTo('super_admin'), controller.remove);
 
 export default router;

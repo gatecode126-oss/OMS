@@ -46,6 +46,14 @@ for (const [feKey, beKeys] of Object.entries(FRONTEND_TO_BACKEND_KEYS)) {
 // ─── FIELD-LEVEL SECURITY POLICIES (HARDCODED — NOT UI-CONFIGURABLE) ────────
 // These protect sensitive fields from being modified by unauthorized roles.
 // They remain static and cannot be toggled from the Roles & Permissions UI.
+const SELF_LOCKED_EMPLOYEE_FIELDS = [
+  'salary', 'roleId', 'role', 'companyId', 'branch', 'department', 'team', 'teamLeader', 'projectManager',
+  'leaveBalance', 'clBalance', 'slBalance', 'plBalance', 'maternityBalance',
+  'status', 'accountStatus', 'employmentStatus', 'employeeCode', 'designation', 'joinDate', 'shiftTiming', 'shiftType',
+  'salaryType', 'monthlySalary', 'salaryAmount', 'salaryDeductions', 'overtimeEligibility', 'taxRegime', 'pfContribution',
+  'hra', 'travel', 'medical', 'special', 'performanceScore', 'productivityScore', 'performanceRating'
+];
+
 const fieldPolicies = {
   Employee: {
     classification: ResourceClassifications.INTERNAL,
@@ -57,8 +65,8 @@ const fieldPolicies = {
       manager: ['phone', 'address', 'profilePhoto', 'password']
     },
     restrictedFields: {
-      employee: ['salary', 'roleId', 'role', 'companyId', 'branch', 'department', 'team', 'teamLeader', 'projectManager'],
-      team_leader: ['salary', 'roleId', 'role', 'companyId', 'branch', 'department', 'team', 'teamLeader', 'projectManager']
+      employee: SELF_LOCKED_EMPLOYEE_FIELDS,
+      team_leader: SELF_LOCKED_EMPLOYEE_FIELDS
     }
   },
   Attendance: {

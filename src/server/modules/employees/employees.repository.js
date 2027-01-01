@@ -16,6 +16,7 @@ import { CacheKeys, TTL, cacheGetOrSet, cacheDel } from '../../services/cache.se
 import { resolveSecurityContext } from '../../security/scopeEngine.js';
 import { validateRepositoryAccess, getQueryLogging } from '../../security/repositoryContract.js';
 import { EmployeeQueryBuilder } from './employees.queryBuilder.js';
+import { forbidden } from '../../security/roles.js';
 
 /**
  * Sync real-time employee counts back into Branch and Department stored fields.
@@ -213,7 +214,18 @@ export const update = async (id, data) => {
   const context = resolveSecurityContext();
 
   // Fetch the existing employee record to validate scope
+  if (Object.keys(data).some(key => key.startsWith('$'))) {
+    const err = new Error('Update operators are not allowed.');
+    err.statusCode = 400;
+    throw err;
+  }
+
   const oldEmployee = await Employee.findOne({ id }).lean();
+
+  // Admin and Company accounts have no employee scope check, so only their owner or a super admin may write them
+  if (!oldEmployee && context && !context.isSuperAdmin && id !== context.userId) {
+    throw forbidden();
+  }
 
   if (oldEmployee) {
     if (context) {

@@ -68,9 +68,9 @@ export const getMasterPayrollData = async () => {
   const showGrades = context ? await checkActionPermission('PayrollGrade', context.role, 'read') : true;
   const showConfig = context ? await checkActionPermission('PayrollConfig', context.role, 'read') : true;
 
-  // Use a role-scoped cache key so employee vs admin see correct filtered data
+  // The result is filtered to the caller, so the cache key must name the caller, not only the role
   const roleScope = context?.role || 'unknown';
-  const cacheKey = companyId ? `payroll_master:${companyId}:${roleScope}` : null;
+  const cacheKey = companyId ? `payroll_master:${companyId}:${roleScope}:${context?.userId || 'system'}` : null;
 
   const fetchFreshData = async () => {
     const grades = showGrades ? await PayrollGrade.find().lean() : [];

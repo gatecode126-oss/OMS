@@ -7,24 +7,42 @@ import service from './employees.service.js';
 import * as exitService from './exit.service.js';
 import { successResponse } from '../../utils/response.js';
 import { asyncHandler } from '../../utils/asyncHandler.js';
+import { isSelfService } from '../../security/roles.js';
+
+const PRIVATE_FIELDS = [
+  'bankName', 'bankAccountNumber', 'bankIfscCode', 'bankUpiId', 'salaryType', 'monthlySalary', 'salaryAmount',
+  'salaryDeductions', 'taxRegime', 'pfUan', 'pfContribution', 'hra', 'travel', 'medical', 'special',
+  'panNumber', 'aadhaarNumber', 'payrollSummary', 'securityInfo', 'dob', 'personalEmail', 'currentAddress', 'permanentAddress',
+  'emergencyContactName', 'emergencyContactPhone', 'emergencyContactPhoneAlt', 'emergencyContactRelation'
+];
+
+// Copies, because list results may be the cached objects themselves.
+const present = (record, viewer) => {
+  if (!record) return record;
+  const out = { ...(record.toObject ? record.toObject() : record) };
+  delete out.password;
+  if (isSelfService(viewer.role) && out.id !== viewer.id) PRIVATE_FIELDS.forEach(field => delete out[field]);
+  return out;
+};
 
 export const getAll = asyncHandler(async (req, res) => {
-  const data = await service.findAll(req.query);
+  const found = await service.findAll(req.query);
+  const data = Array.isArray(found) ? found.map(record => present(record, req.user)) : found;
   return successResponse(res, data, 'Records fetched successfully');
 });
 
 export const getById = asyncHandler(async (req, res) => {
-  const data = await service.findById(req.params.id);
+  const data = present(await service.findById(req.params.id), req.user);
   return successResponse(res, data, 'Record fetched successfully');
 });
 
 export const create = asyncHandler(async (req, res) => {
-  const data = await service.createRecord(req.body, req.user);
+  const data = present(await service.createRecord(req.body, req.user), req.user);
   return successResponse(res, data, 'Record created successfully', 201);
 });
 
 export const update = asyncHandler(async (req, res) => {
-  const data = await service.updateRecord(req.params.id, req.body, req.user);
+  const data = present(await service.updateRecord(req.params.id, req.body, req.user), req.user);
   return successResponse(res, data, 'Record updated successfully');
 });
 
@@ -61,7 +79,7 @@ export const updateAvatar = asyncHandler(async (req, res) => {
   if (req.params.id !== req.user.id) {
     return res.status(403).json({ status: 'fail', message: 'Access denied: You can only update your own profile photo.' });
   }
-  const data = await service.updateAvatarRecord(req.params.id, { avatar, photoUrl }, req.user);
+  const data = present(await service.updateAvatarRecord(req.params.id, { avatar, photoUrl }, req.user), req.user);
   return successResponse(res, data, 'Profile photo updated successfully');
 });
 

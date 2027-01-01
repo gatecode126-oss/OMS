@@ -14,7 +14,7 @@ export const getAll = asyncHandler(async (req, res) => {
 
 export const getById = asyncHandler(async (req, res) => {
   // Security check: Company Admin can only fetch their own company details
-  if (req.user.roleId === 'company_admin' && req.params.id !== req.user.companyId) {
+  if (req.user.role === 'company_admin' && req.params.id !== req.user.companyId) {
     return res.status(403).json({ status: 'fail', message: 'Unauthorized to view this company profile' });
   }
   const data = await service.findById(req.params.id);
@@ -23,7 +23,7 @@ export const getById = asyncHandler(async (req, res) => {
 
 export const update = asyncHandler(async (req, res) => {
   // Security check: Company Admin can only update their own company profile
-  if (req.user.roleId === 'company_admin' && req.params.id !== req.user.companyId) {
+  if (req.user.role === 'company_admin' && req.params.id !== req.user.companyId) {
     return res.status(403).json({ status: 'fail', message: 'Unauthorized to update this company profile' });
   }
   const data = await service.updateCompany(req.params.id, req.body);
