@@ -1,4 +1,5 @@
 // HTTP-level checks for the holes found in BACKEND_AUDIT.md. Needs a throwaway database whose name ends in "_test".
+import bcrypt from 'bcryptjs';
 import assert from 'assert';
 import mongoose from 'mongoose';
 import jwt from 'jsonwebtoken';
@@ -207,6 +208,36 @@ const run = async () => {
     const { isStorageUrl } = await import('../../src/server/security/files.js');
     for (const url of ['http://169.254.169.254/latest', 'https://evil.example/x', 'http://localhost:5000/api']) assert.strictEqual(isStorageUrl(url), false, url);
     assert.strictEqual(isStorageUrl(`${env.imagekitUrlEndpoint}/a.pdf`), true);
+  });
+
+  await check('login locks an account after repeated wrong passwords', async () => {
+    await db.collection('employees').insertOne(person('EMP-4', 'employee', { password: await bcrypt.hash('Right-pass-1', 4) }));
+    const login = (password) => call(null, 'POST', '/auth/login', { email: 'emp-4@test.local', password, companyCode: CO });
+    const ok = await login('Right-pass-1');
+    assert.strictEqual(ok.status, 200, ok.body.message);
+    for (let i = 0; i < 5; i++) assert.strictEqual((await login('wrong-guess')).status, 401);
+    assert.strictEqual((await login('Right-pass-1')).status, 429);
+    await db.collection('login_attempts').deleteMany({});
+  });
+  await check('logout ends that login only, refreshed tokens included', async () => {
+    const login = async () => (await call(null, 'POST', '/auth/login', { email: 'emp-4@test.local', password: 'Right-pass-1', companyCode: CO })).body.data.token;
+    const [one_, two] = [await login(), await login()];
+    const refreshed = (await call(one_, 'POST', '/auth/refresh')).body.data.token;
+    assert.strictEqual((await call(one_, 'POST', '/auth/logout')).status, 200);
+    assert.strictEqual((await call(one_, 'GET', '/notifications')).status, 401);
+    assert.strictEqual((await call(refreshed, 'GET', '/notifications')).status, 401);
+    assert.strictEqual((await call(two, 'GET', '/notifications')).status, 200);
+  });
+  await check('a password change ends old sessions; weak passwords are refused', async () => {
+    const old = tokenFor('EMP-4', 'employee');
+    for (const password of ['short1', 'password123']) {
+      assert.strictEqual((await call(admin, 'PUT', '/employees/EMP-4', { password })).status, 400, password);
+    }
+    const res = await call(admin, 'PUT', '/employees/EMP-4', { password: 'Another-pass-2' });
+    assert.strictEqual(res.status, 200, res.body.message);
+    assert.strictEqual((await call(old, 'GET', '/notifications')).status, 401);
+    const again = await call(null, 'POST', '/auth/login', { email: 'emp-4@test.local', password: 'Another-pass-2', companyCode: CO });
+    assert.strictEqual((await call(again.body.data.token, 'GET', '/notifications')).status, 200);
   });
 
   server.close();

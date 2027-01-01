@@ -10,6 +10,7 @@ import jwt from 'jsonwebtoken';
 import env from '../../config/env.js';
 import { runWithTenant } from '../../utils/tenantContext.js';
 import { isStorageUrl, inlineSafe } from '../../security/files.js';
+import { isRevoked } from '../../security/sessions.js';
 
 export const getAll = asyncHandler(async (req, res) => {
   const data = await service.findAll(req.query, req.user);
@@ -105,6 +106,9 @@ export const serveFile = asyncHandler(async (req, res) => {
     decoded = jwt.verify(token, env.jwtSecret);
   } catch {
     return res.status(401).json({ status: 'fail', message: 'Invalid or expired token.' });
+  }
+  if (await isRevoked(decoded)) {
+    return res.status(401).json({ status: 'fail', message: 'This session has ended.' });
   }
 
   const companyId = decoded.companyId || 'COMP-DEFAULT';

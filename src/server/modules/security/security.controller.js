@@ -8,8 +8,10 @@ import { successResponse } from '../../utils/response.js';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 import { getIO } from '../../config/socket.js';
 import { UserSession, EmployeeLockout } from './security.model.js';
-import { blacklistToken } from '../../services/security.service.js';
 import jwt from 'jsonwebtoken';
+import { revokeSession } from '../../security/sessions.js';
+
+const ownSessionId = (req) => jwt.decode(req.headers.authorization.split(' ')[1])?.sid;
 import env from '../../config/env.js';
 import { checkActionPermission } from '../../security/permissionMatrix.js';
 import { forbidden } from '../../security/roles.js';
@@ -115,6 +117,7 @@ export const deleteSession = asyncHandler(async (req, res) => {
 
   // 3. Delete the session record from DB
   const data = await service.deleteSession(req.params.id);
+  if (session) await revokeSession(session.id);
 
   if (session) {
     // 4. Emit force_logout to the target user's socket room
@@ -141,7 +144,10 @@ export const deleteSessionsExcept = asyncHandler(async (req, res) => {
 
   // Without the Security permission this only ends the caller's own other sessions
   if (!await may(req, 'delete')) {
-    const data = await UserSession.deleteMany({ employeeId: req.user.id, id: { $ne: keepId } });
+    const others = { employeeId: req.user.id, id: { $nin: [keepId, ownSessionId(req)] } };
+    const ended = await UserSession.find(others);
+    await Promise.all(ended.map(s => revokeSession(s.id)));
+    const data = await UserSession.deleteMany(others);
     return successResponse(res, data, 'All other sessions terminated successfully');
   }
 
@@ -150,6 +156,7 @@ export const deleteSessionsExcept = asyncHandler(async (req, res) => {
 
   // Delete them from DB
   const data = await service.terminateAllSessionsExcept(keepId);
+  await Promise.all(toTerminate.filter(s => s.id !== ownSessionId(req)).map(s => revokeSession(s.id)));
 
   // Emit force_logout to each terminated user's socket room
   try {

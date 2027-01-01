@@ -7,6 +7,7 @@ import jwt from 'jsonwebtoken';
 import redis from '../config/redis.js';
 import env from '../config/env.js';
 import logger from '../config/logger.js';
+import { isRevoked } from '../security/sessions.js';
 
 /**
  * Validates a JWT token against the configured secret.
@@ -53,7 +54,11 @@ export const blacklistToken = async (token, expiresInSeconds = 3600) => {
  * @returns {Promise<Boolean>}
  */
 export const isTokenBlacklisted = async (token) => {
-  if (!token || !redis.isAvailable) return false;
+  if (!token) return false;
+  // Logout and password changes; the signature is verified by the caller
+  const claims = jwt.decode(token);
+  if (claims && await isRevoked(claims)) return true;
+  if (!redis.isAvailable) return false;
   try {
     const key = `blacklist:${token}`;
     const value = await redis.get(key);

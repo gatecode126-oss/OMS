@@ -1,3 +1,5 @@
+import bcrypt from 'bcryptjs';
+import { assertStrongPassword, revokeUser } from '../../security/sessions.js';
 import Company from './company.model.js';
 import Employee from '../employees/employees.model.js';
 import SystemSettings from '../settings/settings.model.js';
@@ -49,6 +51,7 @@ export const createCompany = async (data) => {
   const providedUri = data.settings?.dbUri || data.dbUri || data.mongoUri || '';
   const isDedicated = !!providedUri;
 
+  assertStrongPassword(data.adminPassword);
   const newCompanyData = {
     id: companyId,
     name: data.name,
@@ -244,6 +247,13 @@ export const updateCompany = async (id, data) => {
   const cleanData = { ...data };
   delete cleanData.id;
   delete cleanData.subdomain;
+  // findOneAndUpdate skips the model's hashing hook
+  if (cleanData.password && cleanData.password !== '••••••••') {
+    assertStrongPassword(cleanData.password);
+    cleanData.password = await bcrypt.hash(cleanData.password, 10);
+  } else {
+    delete cleanData.password;
+  }
 
   // Flatten nested settings fields to avoid overwriting the entire object
   const updatePayload = {};
@@ -270,6 +280,8 @@ export const updateCompany = async (id, data) => {
     err.statusCode = 404;
     throw err;
   }
+
+  if (updatePayload.password) await revokeUser(id, id);
 
   // Invalidate cache
   cacheDel(CacheKeys.company(id)).catch(() => {});

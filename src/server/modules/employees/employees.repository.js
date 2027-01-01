@@ -4,6 +4,7 @@
  */
 
 import bcrypt from 'bcryptjs';
+import { assertStrongPassword, revokeUser } from '../../security/sessions.js';
 import Employee from './employees.model.js';
 import Admin from '../admin/admin.model.js';
 import Company from '../companies/company.model.js';
@@ -173,6 +174,7 @@ export const save = async (data) => {
     });
   }
 
+  assertStrongPassword(data.password);
   const processedData = await processEmployeeAssets(data);
   const isHrRole = processedData.roleId?.toLowerCase().includes('hr') || processedData.role?.toLowerCase().includes('hr');
   if (isHrRole) {
@@ -258,6 +260,7 @@ export const update = async (id, data) => {
   if (updateData.password === '••••••••' || !updateData.password) {
     delete updateData.password;
   } else {
+    assertStrongPassword(updateData.password);
     // If it's a new password, hash it!
     const salt = await bcrypt.genSalt(10);
     updateData.password = await bcrypt.hash(updateData.password, salt);
@@ -307,6 +310,9 @@ export const update = async (id, data) => {
       updated.companyId = updated.id;
     }
   }
+
+  // A new password ends the sessions opened with the old one
+  if (updated && updateData.password) await revokeUser(updated.companyId, updated.id);
 
   // Cascade a name change to every collection holding a copy of the name
   if (updated && oldEmployee && updateData.name !== undefined && (oldEmployee.name || '').trim() !== (updated.name || '').trim()) {
