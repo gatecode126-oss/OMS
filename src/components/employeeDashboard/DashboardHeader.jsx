@@ -19,9 +19,9 @@ const DashboardHeader = ({ currentUser }) => {
   }, []);
 
   return (
-    <div className="flex-column gap-4 w-full mb-3">
+    <div className="emp-header w-full">
       {/* 1. Page Greeting (Modern Multi-line Typography Dashboard Header) */}
-      <div className="flex-row justify-between align-start flex-wrap gap-4 mt-2 mb-1">
+      <div className="flex-row justify-between align-center flex-wrap gap-4">
         <div className="flex-column gap-1">
           {/* Top category/greeting tag */}
           <span style={{ 
