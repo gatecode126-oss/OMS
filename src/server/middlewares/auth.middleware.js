@@ -11,6 +11,7 @@ import Company from '../modules/companies/company.model.js';
 import logger from '../config/logger.js';
 import mongoose from 'mongoose';
 import { runWithTenant } from '../utils/tenantContext.js';
+import { isSelfService } from '../security/roles.js';
 
 /**
  * Validates JWT access token stored in Authorization header.
@@ -40,6 +41,10 @@ export const authenticate = async (req, res, next) => {
 
     // Decode token
     const decoded = jwt.verify(token, env.jwtSecret);
+    // A file ticket opens one file, nothing else
+    if (decoded.use) {
+      return res.status(401).json({ status: 'fail', message: 'Authentication failed. Invalid token.' });
+    }
     
     // In offline sandbox mode, use the token payload directly
     if (mongoose.connection.readyState !== 1) {
@@ -149,6 +154,10 @@ export const restrictTo = (...allowedRoles) => {
     next();
   };
 };
+
+export const staffOr = (moduleName, action) => (req, res, next) => (
+  req.user && !isSelfService(req.user.role) ? next() : checkPermission(moduleName, action)(req, res, next)
+);
 
 export const checkPermission = (moduleName, action) => {
   return async (req, res, next) => {

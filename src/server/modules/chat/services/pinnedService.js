@@ -4,6 +4,7 @@
  *   Validates conversation membership and enforces logical tenant scoping.
  */
 
+import { escapeRegex } from '../../../utils/escapeRegex.js';
 import Conversation from '../conversation.repository.js';
 import Message from '../message.repository.js';
 import { runWithTenant } from '../../../utils/tenantContext.js';
@@ -44,9 +45,9 @@ export const getPinnedMessages = async (conversationId, employeeId, companyId, q
       const q = queryOptions.search.trim();
       if (q) {
         query.$or = [
-          { content: { $regex: q, $options: 'i' } },
-          { senderName: { $regex: q, $options: 'i' } },
-          { 'media.fileName': { $regex: q, $options: 'i' } }
+          { content: { $regex: escapeRegex(q), $options: 'i' } },
+          { senderName: { $regex: escapeRegex(q), $options: 'i' } },
+          { 'media.fileName': { $regex: escapeRegex(q), $options: 'i' } }
         ];
       }
     }

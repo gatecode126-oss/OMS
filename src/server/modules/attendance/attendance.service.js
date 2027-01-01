@@ -10,6 +10,28 @@ import { getTenantConnection } from '../../utils/multidbConnection.js';
 import { runWithTenant } from '../../utils/tenantContext.js';
 import { emitEntitySync } from '../../services/sync.service.js';
 import { istNow } from '../../utils/istTime.js';
+import SystemSettings from '../settings/settings.model.js';
+import { isSelfService, forbidden } from '../../security/roles.js';
+
+const pick = (data, keys) => Object.fromEntries(keys.filter(k => data?.[k] !== undefined).map(k => [k, data[k]]));
+const SELF_PUNCH_IN_FIELDS = ['workMode', 'workLocation', 'location', 'notes', 'breaks', 'breakTime', 'shift', 'source'];
+const SELF_PUNCH_OUT_FIELDS = ['workMode', 'workLocation', 'location', 'notes', 'breaks', 'breakTime'];
+const notPunched = (t) => !t || t === '--:--';
+
+const minutesOf = (time) => {
+  const match = String(time || '').match(/(\d{1,2}):(\d{2})\s*([AP]M)?/i);
+  if (!match) return null;
+  let hours = Number(match[1]) % (match[3] ? 12 : 24);
+  if (match[3]?.toUpperCase() === 'PM') hours += 12;
+  return hours * 60 + Number(match[2]);
+};
+
+const attendanceRules = async (companyId) => (await SystemSettings.findOne({ key: 'global', companyId }).lean())?.attendanceRules || {};
+
+const punchInStatus = async (companyId, time) => {
+  const limit = minutesOf((await attendanceRules(companyId)).lateTimeThreshold || '09:15');
+  return minutesOf(time) > limit ? 'Late' : 'Present';
+};
 
 const notifyAdminsAndManagers = async (companyId, title, message, data = {}) => {
   try {
@@ -25,6 +47,7 @@ const notifyAdminsAndManagers = async (companyId, title, message, data = {}) => 
     // 2. Query and notify other managers/HR/admins in that company
     const conn = await getTenantConnection(companyId);
     const managers = await conn.collection('employees').find({
+      companyId,
       roleId: { $in: ['manager', 'hr', 'admin'] },
       status: 'Active'
     }).toArray();
@@ -60,14 +83,24 @@ export const createRecord = async (data, currentUser) => {
   
   const { date: todayStr, time: currentTimeStr } = istNow();
 
-  const empId = currentUser?.id || data?.employeeId;
+  const self = !!currentUser && isSelfService(currentUser.role);
+  const empId = self ? currentUser?.id : (data?.employeeId || currentUser?.id);
 
   // Check if today's record already exists to prevent E11000 duplicate key errors
   const existingRecords = await repository.find({ employeeId: empId, date: todayStr });
   if (existingRecords && existingRecords.length > 0) {
     const existing = existingRecords[0];
     logger.info(`Attendance record for ${empId} on ${todayStr} already exists (${existing.id}). Updating existing record.`);
-    return updateRecord(existing.id, data, currentUser);
+    if (!self) return updateRecord(existing.id, data, currentUser);
+    // A second punch-in is not a punch-out
+    if (!notPunched(existing.punchIn)) return existing;
+    const started = await repository.update(existing.id, {
+      ...pick(data, SELF_PUNCH_IN_FIELDS),
+      punchIn: currentTimeStr,
+      ...(data?.punchOut === null && { punchOut: null }),
+      status: await punchInStatus(currentUser.companyId, currentTimeStr)
+    });
+    return started;
   }
 
   const enrichedData = {
@@ -80,8 +113,13 @@ export const createRecord = async (data, currentUser) => {
     punchOut: '--:--',
     status: 'Present',
     source: 'Mobile App',
-    ...data
+    ...(self ? pick(data, SELF_PUNCH_IN_FIELDS) : data)
   };
+  if (self) {
+    enrichedData.status = await punchInStatus(currentUser?.companyId, currentTimeStr);
+    // The web sends null for "not punched out yet"; keep what it sent
+    if (data?.punchOut === null) enrichedData.punchOut = null;
+  }
 
   const record = await repository.save(enrichedData);
   if (record) {
@@ -126,6 +164,23 @@ export const updateRecord = async (id, data, currentUser) => {
     status: existing.status === 'Late' ? 'Late' : 'Present',
     ...data
   };
+
+  if (currentUser && isSelfService(currentUser.role)) {
+    if (existing.employeeId !== currentUser.id) throw forbidden();
+    Object.keys(enrichedData).forEach(k => delete enrichedData[k]);
+    Object.assign(enrichedData, pick(data, SELF_PUNCH_OUT_FIELDS));
+    // Punch out once, with server time. The mobile app sends only notes to punch out.
+    if (notPunched(existing.punchOut) && !notPunched(existing.punchIn)) {
+      const hours = totalHours > 0 ? totalHours : 0.01;
+      const dailyHours = Number((await attendanceRules(currentUser.companyId)).dailyHours) || 8;
+      Object.assign(enrichedData, {
+        punchOut: currentTimeStr,
+        totalHours: hours,
+        overtime: `${Math.max(0, Number((hours - dailyHours).toFixed(2)))} hrs`,
+        status: data?.status === 'Half Day' ? 'Half Day' : (existing.status === 'Late' ? 'Late' : 'Present')
+      });
+    }
+  }
 
   const record = await repository.update(id, enrichedData);
   if (record) {
@@ -308,20 +363,23 @@ export const findMonthlyPayrollSummary = async (companyId, monthYear) => {
   const totalDaysInMonth = new Date(yearInt, monthInt, 0).getDate();
 
   const holidays = await conn.collection('holidays').find({
+    companyId: { $in: [companyId, null] },
     date: { $regex: new RegExp(`^${year}-${month}`) }
   }).toArray();
   const holidayDates = new Set(holidays.map(h => h.date));
 
-  const settings = await conn.collection('system_settings').findOne({ key: 'global' });
+  const settings = await conn.collection('system_settings').findOne({ key: 'global', companyId: { $in: [companyId, null] } });
   const weekendPolicy = settings?.payrollRules?.weekendPolicy || 'Saturday & Sunday';
 
-  const employees = await conn.collection('employees').find({ status: 'Active' }).toArray();
+  const employees = await conn.collection('employees').find({ status: 'Active', companyId }).toArray();
 
   const attendanceRecords = await conn.collection('attendance').find({
+    companyId,
     date: { $regex: new RegExp(`^${year}-${month}`) }
   }).toArray();
 
   const leaves = await conn.collection('leaves').find({
+    companyId,
     status: 'Approved',
     isPolicy: { $ne: true },
     $or: [

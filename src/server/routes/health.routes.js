@@ -12,7 +12,7 @@ import {
   checkAllHealth
 } from '../services/health.service.js';
 import { getPrometheusMetrics, gatherSystemMetrics } from '../services/monitoring.service.js';
-import { authenticate } from '../middlewares/auth.middleware.js';
+import { authenticate, restrictTo } from '../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
@@ -76,7 +76,7 @@ router.get('/socket', async (req, res) => {
  * GET /health/system
  * Server OS resources diagnostics.
  */
-router.get('/system', async (req, res) => {
+router.get('/system', authenticate, restrictTo('super_admin'), async (req, res) => {
   try {
     const check = await checkSystemHealth();
     return res.status(200).json(check);
@@ -89,7 +89,7 @@ router.get('/system', async (req, res) => {
  * GET /api/system/metrics (Prometheus format)
  * Exposes system performance metrics.
  */
-router.get('/metrics', async (req, res) => {
+router.get('/metrics', authenticate, restrictTo('super_admin'), async (req, res) => {
   try {
     const format = req.query.format || 'prometheus';
     if (format === 'json') {

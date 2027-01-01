@@ -5,7 +5,7 @@
 
 import express from 'express';
 import controller from './kpi-template.controller.js';
-import { authenticate } from '../../../middlewares/auth.middleware.js';
+import { authenticate, staffOr } from '../../../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
@@ -13,20 +13,20 @@ router.use(authenticate);
 
 router.route('/')
   .get(controller.getTemplates)
-  .post(controller.postTemplate);
+  .post(staffOr('KpiTemplate', 'create'), controller.postTemplate);
 
 router.route('/:id')
   .get(controller.getTemplateById)
-  .put(controller.putTemplate)
-  .delete(controller.deleteTemplate);
+  .put(staffOr('KpiTemplate', 'update'), controller.putTemplate)
+  .delete(staffOr('KpiTemplate', 'delete'), controller.deleteTemplate);
 
 router.route('/:id/publish')
-  .post(controller.postPublish);
+  .post(staffOr('KpiTemplate', 'update'), controller.postPublish);
 
 router.route('/:id/new-version')
-  .post(controller.postNewVersion);
+  .post(staffOr('KpiTemplate', 'update'), controller.postNewVersion);
 
 router.route('/:id/archive')
-  .post(controller.postArchive);
+  .post(staffOr('KpiTemplate', 'update'), controller.postArchive);
 
 export default router;

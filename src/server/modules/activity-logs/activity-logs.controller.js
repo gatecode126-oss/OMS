@@ -6,9 +6,14 @@
 import service from './activity-logs.service.js';
 import { successResponse } from '../../utils/response.js';
 import { asyncHandler } from '../../utils/asyncHandler.js';
+import { checkActionPermission } from '../../security/permissionMatrix.js';
+import { isSelfService } from '../../security/roles.js';
 
 export const getAll = asyncHandler(async (req, res) => {
-  const data = await service.findAll(req.query);
+  const { role, name } = req.user;
+  const seesAll = !isSelfService(role) || await checkActionPermission('ActivityLog', role, 'read');
+  // Everyone else gets their own lines only (dashboard and profile "recent activity")
+  const data = await service.findAll(seesAll ? req.query : { actor: name });
   return successResponse(res, data, 'Records fetched successfully');
 });
 

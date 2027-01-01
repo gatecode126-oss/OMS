@@ -8,6 +8,7 @@ import logger from '../../config/logger.js';
 import { createNotification } from '../notifications/notifications.service.js';
 import { getTenantConnection } from '../../utils/multidbConnection.js';
 import { emitEntitySync } from '../../services/sync.service.js';
+import { isSelfService, forbidden } from '../../security/roles.js';
 
 const notifyAdminsAndManagers = async (companyId, title, message, data = {}) => {
   try {
@@ -23,6 +24,7 @@ const notifyAdminsAndManagers = async (companyId, title, message, data = {}) => 
     // 2. Query and notify other managers/HR/admins in that company
     const conn = await getTenantConnection(companyId);
     const managers = await conn.collection('employees').find({
+      companyId,
       roleId: { $in: ['manager', 'hr', 'admin'] },
       status: 'Active'
     }).toArray();
@@ -53,10 +55,10 @@ const handleLeaveStatusChangeBalances = async (oldRecord, newStatus, companyId) 
 
     // 1. APPROVAL: transition to 'Approved'
     if (newStatus === 'Approved' && oldStatus !== 'Approved') {
-      const employee = await conn.collection('employees').findOne({ id: oldRecord.employeeId });
+      const employee = await conn.collection('employees').findOne({ id: oldRecord.employeeId, companyId });
       if (!employee) return;
 
-      const policy = await conn.collection('leaves').findOne({ isPolicy: true, leaveName: oldRecord.type });
+      const policy = await conn.collection('leaves').findOne({ isPolicy: true, leaveName: oldRecord.type, companyId: { $in: [companyId, null] } });
       let code = 'PL';
       if (policy) {
         code = policy.leaveCode;
@@ -91,18 +93,18 @@ const handleLeaveStatusChangeBalances = async (oldRecord, newStatus, companyId) 
         updates.leaveBalance = Math.max(0, employee.leaveBalance - paidDaysUsed);
       }
 
-      await conn.collection('employees').updateOne({ id: oldRecord.employeeId }, { $set: updates });
-      await conn.collection('leaves').updateOne({ id: oldRecord.id }, { $set: { leaveClass, unpaidDays } });
+      await conn.collection('employees').updateOne({ id: oldRecord.employeeId, companyId }, { $set: updates });
+      await conn.collection('leaves').updateOne({ id: oldRecord.id, companyId }, { $set: { leaveClass, unpaidDays } });
       
       logger.info(`Deducted balances for employee ${oldRecord.employeeId}: ${paidDaysUsed} Paid, ${unpaidDays} Unpaid.`);
     }
 
     // 2. CANCELLATION/REJECTION: transition from 'Approved' to 'Cancelled' or 'Rejected'
     if (oldStatus === 'Approved' && (newStatus === 'Cancelled' || newStatus === 'Rejected')) {
-      const employee = await conn.collection('employees').findOne({ id: oldRecord.employeeId });
+      const employee = await conn.collection('employees').findOne({ id: oldRecord.employeeId, companyId });
       if (!employee) return;
 
-      const policy = await conn.collection('leaves').findOne({ isPolicy: true, leaveName: oldRecord.type });
+      const policy = await conn.collection('leaves').findOne({ isPolicy: true, leaveName: oldRecord.type, companyId: { $in: [companyId, null] } });
       let code = 'PL';
       if (policy) {
         code = policy.leaveCode;
@@ -125,7 +127,7 @@ const handleLeaveStatusChangeBalances = async (oldRecord, newStatus, companyId) 
         updates.leaveBalance = employee.leaveBalance + paidDaysUsed;
       }
 
-      await conn.collection('employees').updateOne({ id: oldRecord.employeeId }, { $set: updates });
+      await conn.collection('employees').updateOne({ id: oldRecord.employeeId, companyId }, { $set: updates });
       logger.info(`Restored balances for employee ${oldRecord.employeeId}: added back ${paidDaysUsed} Paid days.`);
     }
   } catch (err) {
@@ -166,7 +168,8 @@ const triggerPayrollRecalculationForLeave = async (leaveRecord, companyId) => {
         
         // Notify Payroll Admin / HR
         const managers = await conn.collection('employees').find({
-          roleId: { $in: ['manager', 'hr', 'admin'] },
+          companyId,
+      roleId: { $in: ['manager', 'hr', 'admin'] },
           status: 'Active'
         }).toArray();
 
@@ -279,6 +282,24 @@ const syncLeavesToAttendance = async (record, currentUser) => {
 
 export const createRecord = async (data, currentUser) => {
   logger.info('Executing LeavesService::createRecord by user: ' + currentUser?.id);
+  const admin = ['super_admin', 'company_admin'].includes(currentUser?.role);
+  if (currentUser && isSelfService(currentUser.role)) {
+    data.employeeId = currentUser.id;
+    data.employeeName = currentUser.name;
+  }
+  if (currentUser && !admin && (!data.employeeId || data.employeeId === currentUser.id)) {
+    data.status = 'Pending';
+    delete data.approver;
+    delete data.approvedBy;
+    delete data.approvalDate;
+    delete data.approverNotes;
+  }
+  const span = (Date.parse(data.toDate) - Date.parse(data.fromDate)) / 86400000 + 1;
+  if (data.days !== undefined && !(Number(data.days) > 0 && (Number.isNaN(span) || Number(data.days) <= span))) {
+    const err = new Error('Leave days must be more than 0 and no more than the selected dates.');
+    err.statusCode = 400;
+    throw err;
+  }
   if (!data.appliedDate) {
     data.appliedDate = new Date().toISOString().split('T')[0];
   }
@@ -313,7 +334,12 @@ export const updateRecord = async (id, data, currentUser) => {
   logger.info('Executing LeavesService::updateRecord for: ' + id + ' by user: ' + currentUser?.id);
   const companyId = currentUser?.companyId || data.companyId;
   const conn = await getTenantConnection(companyId);
-  const oldRecord = await conn.collection('leaves').findOne({ id });
+  const oldRecord = await conn.collection('leaves').findOne({ id, companyId });
+
+  const decides = data.status === 'Approved' || data.status === 'Rejected';
+  if (decides && oldRecord?.status !== data.status && oldRecord?.employeeId === currentUser?.id && !['super_admin', 'company_admin'].includes(currentUser?.role)) {
+    throw forbidden('You cannot approve or reject your own leave request.');
+  }
 
   const record = await repository.update(id, data);
   if (record) {

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronsRight, Check } from 'lucide-react';
-import { usePunch } from './modals/MarkAttendanceModal';
+import { usePunch, openPunch } from './modals/MarkAttendanceModal';
 
 // Drag the knob to the end to punch. A short drag springs back and sends nothing.
 // Keyboard (Enter/Space on the knob) calls onKeyboard, which opens the full form instead.
@@ -52,7 +52,8 @@ const PunchSlider = ({ label, done, busy, out, onConfirm, onKeyboard }) => {
 };
 
 // Work location + slider, shared by the dashboard widget and the Attendance page.
-export const PunchRow = ({ record = {}, user = {}, onKeyboard, onDone }) => {
+export const PunchRow = ({ record: rawRecord = {}, user = {}, onKeyboard, onDone }) => {
+  const record = openPunch(rawRecord);
   const { punch, saving } = usePunch(record, user);
   const [workMode, setWorkMode] = useState('WFO');
   const punchedIn = !!record.punchIn && !record.punchOut;

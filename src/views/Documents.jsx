@@ -1,3 +1,4 @@
+import { documentFileUrl } from '../utils/documentUrl';
 import React, { useState, useRef, useEffect } from 'react';
 import './Documents.css';
 import { useApp } from '../context/AppContext';
@@ -77,7 +78,7 @@ const Documents = () => {
   }, [documentsList, selectedDocForDetails]);
 
   // Document file downloader (uses proxy path to avoid CORS issues)
-  const handleDownloadFile = (doc) => {
+  const handleDownloadFile = async (doc) => {
     if (!doc.fileUrl) {
       addToast('warning', 'No download link available.');
       return;
@@ -104,10 +105,13 @@ const Documents = () => {
       return;
     }
 
-    const token = localStorage.getItem('saas_token') || sessionStorage.getItem('saas_token') || '';
-    const base = (window.API_URL || '') + '/api/v1';
-    const params = new URLSearchParams({ token, download: 'true' });
-    const proxyUrl = `${base}/documents/${doc.id}/file?${params.toString()}`;
+    let proxyUrl;
+    try {
+      proxyUrl = await documentFileUrl(doc.id, true);
+    } catch (err) {
+      addToast('error', err.message);
+      return;
+    }
 
     const link = document.createElement('a');
     link.href = proxyUrl;

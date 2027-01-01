@@ -8,9 +8,15 @@ import { successResponse } from '../../utils/response.js';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 import { getIO } from '../../config/socket.js';
 import { UserSession, EmployeeLockout } from './security.model.js';
-import { blacklistToken } from '../../services/security.service.js';
 import jwt from 'jsonwebtoken';
+import { revokeSession } from '../../security/sessions.js';
+
+const ownSessionId = (req) => jwt.decode(req.headers.authorization.split(' ')[1])?.sid;
 import env from '../../config/env.js';
+import { checkActionPermission } from '../../security/permissionMatrix.js';
+import { forbidden } from '../../security/roles.js';
+
+const may = (req, action) => checkActionPermission('Security', req.user.role, action);
 
 // --- IP Whitelist ---
 export const getWhitelist = asyncHandler(async (req, res) => {
@@ -46,7 +52,8 @@ export const deleteBlocklist = asyncHandler(async (req, res) => {
 
 // --- Devices ---
 export const getDevices = asyncHandler(async (req, res) => {
-  const data = await service.fetchDevices();
+  const all = await service.fetchDevices();
+  const data = await may(req, 'read') ? all : all.filter(d => d.registeredBy === req.user.id || d.registeredBy === req.user.name);
   return successResponse(res, data, 'Authorized devices fetched');
 });
 export const postDevice = asyncHandler(async (req, res) => {
@@ -64,7 +71,8 @@ export const deleteDevice = asyncHandler(async (req, res) => {
 
 // --- Sessions ---
 export const getSessions = asyncHandler(async (req, res) => {
-  const data = await service.fetchSessions();
+  const all = await service.fetchSessions();
+  const data = await may(req, 'read') ? all : all.filter(s => s.employeeId === req.user.id);
   return successResponse(res, data, 'Active login sessions fetched');
 });
 export const postSession = asyncHandler(async (req, res) => {
@@ -76,7 +84,10 @@ export const deleteSession = asyncHandler(async (req, res) => {
   const session = await UserSession.findOne({ id: req.params.id });
 
   // 2. Read optional lock duration from query parameter (in minutes)
-  const durationMin = parseInt(req.query.duration, 10);
+  const admin = await may(req, 'delete');
+  if (!admin && session?.employeeId !== req.user.id) throw forbidden();
+
+  const durationMin = admin ? parseInt(req.query.duration, 10) : NaN;
   let lockedUntil = null;
   let durationLabel = '';
 
@@ -106,6 +117,7 @@ export const deleteSession = asyncHandler(async (req, res) => {
 
   // 3. Delete the session record from DB
   const data = await service.deleteSession(req.params.id);
+  if (session) await revokeSession(session.id);
 
   if (session) {
     // 4. Emit force_logout to the target user's socket room
@@ -128,13 +140,23 @@ export const deleteSession = asyncHandler(async (req, res) => {
   return successResponse(res, data, 'Session terminated successfully');
 });
 export const deleteSessionsExcept = asyncHandler(async (req, res) => {
-  const { keepId } = req.body;
+  const { keepId } = req.body || {};
+
+  // Without the Security permission this only ends the caller's own other sessions
+  if (!await may(req, 'delete')) {
+    const others = { employeeId: req.user.id, id: { $nin: [keepId, ownSessionId(req)] } };
+    const ended = await UserSession.find(others);
+    await Promise.all(ended.map(s => revokeSession(s.id)));
+    const data = await UserSession.deleteMany(others);
+    return successResponse(res, data, 'All other sessions terminated successfully');
+  }
 
   // Get all sessions that will be terminated (everyone except current user)
   const toTerminate = await UserSession.find({ employeeId: { $ne: keepId } });
 
   // Delete them from DB
   const data = await service.terminateAllSessionsExcept(keepId);
+  await Promise.all(toTerminate.filter(s => s.id !== ownSessionId(req)).map(s => revokeSession(s.id)));
 
   // Emit force_logout to each terminated user's socket room
   try {

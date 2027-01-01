@@ -497,7 +497,7 @@ export const provisionTenantDatabase = async (company, clusterKey, dbName, admin
       phone: adminData.adminPhone || '0000000000',
       role: 'Company Admin',
       roleId: 'company_admin',
-      password: adminData.adminPassword || 'password123',
+      password: adminData.adminPassword || (() => { throw new Error('A password is required for the company admin.'); })(),
       status: 'Active',
       accountStatus: 'Active'
     });

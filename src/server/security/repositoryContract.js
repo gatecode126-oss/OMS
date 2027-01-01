@@ -215,7 +215,9 @@ export const validateRepositoryAccess = async (operation, resource, options = {}
     }
     const restrictedFields = getRestrictedFields(moduleName, context.role);
     for (const field of restrictedFields) {
-      if (updatePayload[field] !== undefined && String(updatePayload[field] ?? '') !== String(resource[field] ?? '')) {
+      const plain = (v) => (v && typeof v === 'object' ? JSON.stringify(v) : String(v ?? ''));
+      const dotted = Object.keys(updatePayload).some(key => key.startsWith(`${field}.`));
+      if (dotted || (updatePayload[field] !== undefined && plain(updatePayload[field]) !== plain(resource[field]))) {
         if (moduleName === 'Attendance' && field === 'status' && updatePayload.punchOut !== undefined) {
           continue;
         }

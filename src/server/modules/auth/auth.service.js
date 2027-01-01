@@ -9,6 +9,7 @@ import Employee from '../employees/employees.model.js';
 import Company from '../companies/company.model.js';
 import { UserSession, EmployeeLockout } from '../security/security.model.js';
 import env from '../../config/env.js';
+import { assertNotLocked, recordFailure, clearFailures } from '../../security/sessions.js';
 import logger from '../../config/logger.js';
 import mongoose from 'mongoose';
 
@@ -24,6 +25,19 @@ import mongoose from 'mongoose';
  * @returns {Promise<{user: Object, token: string}>} The user payload and valid session token.
  */
 export const login = async (email, password, options = {}) => {
+  const key = String(email || '').toLowerCase().trim();
+  await assertNotLocked(key);
+  try {
+    const result = await verifyLogin(email, password, options);
+    await clearFailures(key);
+    return result;
+  } catch (err) {
+    if (err.statusCode === 401) await recordFailure(key);
+    throw err;
+  }
+};
+
+const verifyLogin = async (email, password, options) => {
   const { companyCode, subdomain } = options;
 
   if (!email || !password) {
@@ -36,7 +50,6 @@ export const login = async (email, password, options = {}) => {
   // Normalize input email
   const resolvedEmail = email.toLowerCase().trim();
 
-  console.log(`[DEBUG login] Email received: "${email}" | Password length: ${password ? password.length : 0} | Resolved Email: "${resolvedEmail}" | Company Code: "${companyCode}" | Subdomain: "${subdomain}"`);
 
   if (mongoose.connection.readyState !== 1) {
     logger.error('AuthService::login [Error] Database is not connected');
@@ -79,7 +92,7 @@ export const login = async (email, password, options = {}) => {
       ? { email: resolvedEmail }
       : {
           $or: [
-            { email: new RegExp('^' + escapedPrefix + '(@|.*)', 'i') },
+            { email: new RegExp('^' + escapedPrefix + '@', 'i') },
             { name: new RegExp('^' + escapedPrefix + '($|\\s)', 'i') }
           ]
         }
@@ -99,7 +112,7 @@ export const login = async (email, password, options = {}) => {
           user = await Employee.findOne({
             $or: [
               { username: prefix },
-              { email: new RegExp('^' + escapedPrefix + '(@|.*)', 'i') },
+              { email: new RegExp('^' + escapedPrefix + '@', 'i') },
               { name: new RegExp('^' + escapedPrefix + '($|\\s)', 'i') }
             ]
           }).select('+password');
@@ -120,7 +133,7 @@ export const login = async (email, password, options = {}) => {
         user = await Employee.findOne({
           $or: [
             { username: prefix },
-            { email: new RegExp('^' + escapedPrefix + '(@|.*)', 'i') },
+            { email: new RegExp('^' + escapedPrefix + '@', 'i') },
             { name: new RegExp('^' + escapedPrefix + '($|\\s)', 'i') }
           ],
           companyId: resolvedCompany.id
@@ -208,8 +221,13 @@ export const login = async (email, password, options = {}) => {
     await Employee.updateOne({ id: user.id }, { $set: { lastLoginAt: new Date() } });
   }
 
+  // Names this login so logout can end it (refreshed tokens keep it)
+  const sessionId = `SES-${Date.now()}-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
+
   const token = jwt.sign(
     { 
+      sid: sessionId,
+      at: Date.now(),
       id: isCompanyAdmin ? (user.companyId || user.id) : user.id, 
       email: user.email, 
       role: isCompanyAdmin ? 'company_admin' : user.roleId, 
@@ -233,7 +251,6 @@ export const login = async (email, password, options = {}) => {
 
   // --- Record active session in security.UserSession ---
   try {
-    const sessionId = `SES-${Date.now()}-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
     const ip = options.ip || '—';
     const ua = options.userAgent || '';
 

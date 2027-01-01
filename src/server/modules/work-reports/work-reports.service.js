@@ -9,6 +9,7 @@ import { emitEntitySync } from '../../services/sync.service.js';
 import Project from '../projects/projects.model.js';
 import Task from '../tasks/tasks.model.js';
 import { isCurrentWeekDate, EMPLOYEE_EDITABLE_STATUSES, LOCKED_STATUSES } from './work-reports.validation.js';
+import { isSelfService, forbidden } from '../../security/roles.js';
 
 export const findAll = async (query) => {
   logger.info('Executing WorkReportsService::findAll query');
@@ -166,6 +167,12 @@ const revertTasksToInProgress = async (completedTaskIds, status, currentUser) =>
 export const createRecord = async (data, currentUser) => {
   logger.info('Executing WorkReportsService::createRecord by user: ' + currentUser?.id);
 
+  if (currentUser && isSelfService(currentUser.role)) {
+    data.employeeId = currentUser.id;
+    data.employeeName = currentUser.name;
+    if (data.status && !['Draft', 'Submitted'].includes(data.status)) data.status = 'Submitted';
+  }
+
   // 1. Validate date is within current week
   if (data.date && !isCurrentWeekDate(data.date)) {
     const error = new Error(`Report date "${data.date}" is outside the allowed current working week.`);
@@ -247,6 +254,15 @@ export const updateRecord = async (id, data, currentUser) => {
   // Determine if this is an employee edit vs a manager status change
   const isStatusChange = data.status && data.status !== existing.status;
   const isEmployeeEdit = currentUser?.id === existing.employeeId;
+
+  const admin = ['super_admin', 'company_admin'].includes(currentUser?.role);
+  const reviews = ['Approved', 'Rejected', 'Needs Revision', 'Changes Requested'].includes(data.status);
+  if (currentUser && isStatusChange && reviews && isEmployeeEdit && !admin) {
+    throw forbidden('You cannot review your own report.');
+  }
+  if (currentUser && isSelfService(currentUser.role) && !isEmployeeEdit && !currentUser.teamEmployeeIds?.includes(existing.employeeId)) {
+    throw forbidden();
+  }
 
   // Employee editing rules
   if (isEmployeeEdit && !isStatusChange) {

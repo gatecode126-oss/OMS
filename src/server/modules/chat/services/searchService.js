@@ -3,6 +3,7 @@
  * @description Service logic for global chat search across conversations, messages, files, and contacts.
  */
 
+import { escapeRegex } from '../../../utils/escapeRegex.js';
 import Conversation from '../conversation.repository.js';
 import Message from '../message.repository.js';
 import Employee from '../../employees/employees.model.js';
@@ -65,9 +66,9 @@ export const performGlobalSearch = async ({ query, category = 'all', userId, pag
     results.conversations = await Conversation.find({
       id: { $in: myConvIds },
       $or: [
-        { name: { $regex: q, $options: 'i' } },
-        { description: { $regex: q, $options: 'i' } },
-        { 'participants.name': { $regex: q, $options: 'i' } }
+        { name: { $regex: escapeRegex(q), $options: 'i' } },
+        { description: { $regex: escapeRegex(q), $options: 'i' } },
+        { 'participants.name': { $regex: escapeRegex(q), $options: 'i' } }
       ]
     })
     .sort({ lastActivityAt: -1 })
@@ -86,9 +87,9 @@ export const performGlobalSearch = async ({ query, category = 'all', userId, pag
       $and: [
         {
           $or: [
-            { content: { $regex: q, $options: 'i' } },
-            { senderName: { $regex: q, $options: 'i' } },
-            { 'replyTo.content': { $regex: q, $options: 'i' } }
+            { content: { $regex: escapeRegex(q), $options: 'i' } },
+            { senderName: { $regex: escapeRegex(q), $options: 'i' } },
+            { 'replyTo.content': { $regex: escapeRegex(q), $options: 'i' } }
           ]
         }
       ]
@@ -137,9 +138,9 @@ export const performGlobalSearch = async ({ query, category = 'all', userId, pag
       $and: [
         {
           $or: [
-            { 'media.fileName': { $regex: q, $options: 'i' } },
-            { 'media.mimeType': { $regex: q, $options: 'i' } },
-            { senderName: { $regex: q, $options: 'i' } }
+            { 'media.fileName': { $regex: escapeRegex(q), $options: 'i' } },
+            { 'media.mimeType': { $regex: escapeRegex(q), $options: 'i' } },
+            { senderName: { $regex: escapeRegex(q), $options: 'i' } }
           ]
         }
       ]
@@ -170,10 +171,10 @@ export const performGlobalSearch = async ({ query, category = 'all', userId, pag
       status: { $ne: 'Inactive' },
       id: { $ne: userId },
       $or: [
-        { name: { $regex: q, $options: 'i' } },
-        { email: { $regex: q, $options: 'i' } },
-        { designation: { $regex: q, $options: 'i' } },
-        { department: { $regex: q, $options: 'i' } }
+        { name: { $regex: escapeRegex(q), $options: 'i' } },
+        { email: { $regex: escapeRegex(q), $options: 'i' } },
+        { designation: { $regex: escapeRegex(q), $options: 'i' } },
+        { department: { $regex: escapeRegex(q), $options: 'i' } }
       ]
     })
     .skip(skipNum)
@@ -196,12 +197,14 @@ const getContentSnippet = (content, query) => {
 const getHighlightedContent = (content, query) => {
   if (!content) return '';
   const regex = new RegExp(`(${escapeRegex(query)})`, 'gi');
-  return content.replace(regex, '<mark class="search-highlight">$1</mark>');
+  // Split on the raw text, escape every piece, then wrap the matches
+  return content.split(regex)
+    .map((part, i) => (i % 2 ? `<mark class="search-highlight">${escapeHtml(part)}</mark>` : escapeHtml(part)))
+    .join('');
 };
 
-const escapeRegex = (str) => {
-  return str.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-};
+const escapeHtml = (str) => str.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }[c]));
+
 
 export const stripMarkdown = (text) => {
   if (!text) return '';

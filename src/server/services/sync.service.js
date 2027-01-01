@@ -6,6 +6,11 @@
 import { getIO } from '../config/socket.js';
 import logger from '../config/logger.js';
 
+const NEVER_BROADCAST = new Set(['password', 'bankAccountNumber', 'bankIfscCode', 'bankUpiId', 'panNumber', 'aadhaarNumber', 'monthlySalary', 'salaryAmount', 'pfUan']);
+const scrub = (data) => (data && typeof data === 'object'
+  ? JSON.parse(JSON.stringify(data, (key, value) => (NEVER_BROADCAST.has(key) ? undefined : value)))
+  : data);
+
 /**
  * Emit an entity sync event to connected socket clients.
  * @param {string} companyId - The tenant identifier.
@@ -18,7 +23,7 @@ import logger from '../config/logger.js';
 export const emitEntitySync = (companyId, { module, action, data, recipientId = null }) => {
   try {
     const io = getIO();
-    const payload = { module, action, data };
+    const payload = { module, action, data: scrub(data) };
 
     if (recipientId) {
       // Direct room targeted to the recipient

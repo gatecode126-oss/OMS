@@ -6,14 +6,22 @@
 import service from './settings.service.js';
 import { successResponse } from '../../utils/response.js';
 import { asyncHandler } from '../../utils/asyncHandler.js';
+import { isSelfService } from '../../security/roles.js';
+
+const present = (record, viewer) => {
+  if (Array.isArray(record)) return record.map(r => present(r, viewer));
+  if (!record || !isSelfService(viewer.role)) return record;
+  const { smtpConfig, smsConfig, ...safe } = record.toObject ? record.toObject() : record;
+  return safe;
+};
 
 export const getAll = asyncHandler(async (req, res) => {
-  const data = await service.findAll(req.query);
+  const data = present(await service.findAll(req.query), req.user);
   return successResponse(res, data, 'Records fetched successfully');
 });
 
 export const getById = asyncHandler(async (req, res) => {
-  const data = await service.findById(req.params.id);
+  const data = present(await service.findById(req.params.id), req.user);
   return successResponse(res, data, 'Record fetched successfully');
 });
 

@@ -1221,6 +1221,7 @@ export const AppProvider = ({ children }) => {
       if (t) {
         fetch((window.API_URL || 'http://localhost:5000') + '/api/v1/auth/logout', {
           method: 'POST',
+          keepalive: true, // the redirect below must not cancel it
           headers: { 'Authorization': `Bearer ${t}` }
         }).catch(() => {});
       }

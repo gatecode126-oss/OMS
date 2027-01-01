@@ -3,9 +3,11 @@
  * @description Controllers for Attendance module.
  */
 
+import { assertOwnRecord } from '../../security/roles.js';
 import service from './attendance.service.js';
 import { successResponse } from '../../utils/response.js';
 import { asyncHandler } from '../../utils/asyncHandler.js';
+import { isSelfService } from '../../security/roles.js';
 
 export const getAll = asyncHandler(async (req, res) => {
   const data = await service.findAll(req.query);
@@ -14,6 +16,7 @@ export const getAll = asyncHandler(async (req, res) => {
 
 export const getById = asyncHandler(async (req, res) => {
   const data = await service.findById(req.params.id);
+  assertOwnRecord(req.user, data);
   return successResponse(res, data, 'Record fetched successfully');
 });
 
@@ -60,6 +63,11 @@ export const qrPunch = asyncHandler(async (req, res) => {
   // Tenant boundary verification
   if (req.user && req.user.role !== 'super_admin' && req.user.companyId !== companyId) {
     return res.status(403).json({ success: false, message: 'Access denied: Tenant mismatch' });
+  }
+
+  // Scanning someone else's code is the reception kiosk's job
+  if (req.user && isSelfService(req.user.role) && employeeId !== req.user.id) {
+    return res.status(403).json({ success: false, message: 'Access denied: You can only punch for yourself.' });
   }
 
   const result = await service.qrPunch(employeeId, companyId);

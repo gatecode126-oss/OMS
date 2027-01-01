@@ -178,14 +178,6 @@ const Payroll = () => {
     fetchAttendance();
     fetchPayrollQueries();
     fetchPayrollData();
-    // One-time migration: wipe legacy dummy-calculated TDS/PF/PT from all saved payment records
-    if (token) {
-      fetch((window.API_URL || 'http://localhost:5000') + '/api/v1/payroll/payments/fix-deductions', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify({ fields: ['tds', 'pf', 'pt', 'esi'] })
-      }).then(() => fetchPayrollData()).catch(() => {});
-    }
   }, []);
 
   React.useEffect(() => {

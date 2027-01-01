@@ -9,6 +9,8 @@ import { asyncHandler } from '../../utils/asyncHandler.js';
 import jwt from 'jsonwebtoken';
 import env from '../../config/env.js';
 import { runWithTenant } from '../../utils/tenantContext.js';
+import { isStorageUrl, inlineSafe } from '../../security/files.js';
+import { isRevoked } from '../../security/sessions.js';
 
 export const getAll = asyncHandler(async (req, res) => {
   const data = await service.findAll(req.query, req.user);
@@ -74,8 +76,17 @@ export const incrementDownloads = asyncHandler(async (req, res) => {
   return successResponse(res, data, 'Downloads count incremented successfully');
 });
 
+// img/iframe tags cannot send headers, so the URL carries a ticket for one file instead of the login token
+export const fileTicket = asyncHandler(async (req, res) => {
+  await service.findById(req.params.id, req.user); // throws without read access
+  const { sid, at } = jwt.decode(req.headers.authorization.split(' ')[1]);
+  const { id, role, name, department, companyId } = req.user;
+  const token = jwt.sign({ use: 'file', doc: req.params.id, id, role, name, department, companyId, sid, at }, env.jwtSecret, { expiresIn: '5m' });
+  return successResponse(res, { token }, 'File link issued');
+});
+
 export const serveFile = asyncHandler(async (req, res) => {
-  // Accept token from query param (for img/iframe src) OR Authorization header (for fetch)
+  // A file ticket in the query (img/iframe src), or the Authorization header (fetch)
   let token = req.query.token;
   if (!token) {
     const authHeader = req.headers.authorization;
@@ -105,6 +116,13 @@ export const serveFile = asyncHandler(async (req, res) => {
   } catch {
     return res.status(401).json({ status: 'fail', message: 'Invalid or expired token.' });
   }
+  const ticketOk = decoded.use === 'file' && decoded.doc === req.params.id;
+  if (req.query.token ? !ticketOk : decoded.use) {
+    return res.status(401).json({ status: 'fail', message: 'Invalid or expired token.' });
+  }
+  if (await isRevoked(decoded)) {
+    return res.status(401).json({ status: 'fail', message: 'This session has ended.' });
+  }
 
   const companyId = decoded.companyId || 'COMP-DEFAULT';
   const docId = req.params.id;
@@ -117,9 +135,13 @@ export const serveFile = asyncHandler(async (req, res) => {
     return res.status(404).json({ status: 'fail', message: 'File not found' });
   }
 
+  if (!isStorageUrl(document.fileUrl)) {
+    return res.status(400).json({ status: 'fail', message: 'This file is not in company storage.' });
+  }
+
   let response;
   try {
-    response = await fetch(document.fileUrl);
+    response = await fetch(document.fileUrl, { redirect: 'error' });
   } catch (err) {
     return res.status(502).json({ status: 'fail', message: 'Failed to reach file storage provider' });
   }
@@ -130,6 +152,7 @@ export const serveFile = asyncHandler(async (req, res) => {
 
   const contentType = response.headers.get('content-type') || 'application/octet-stream';
   res.setHeader('Content-Type', contentType);
+  res.setHeader('X-Content-Type-Options', 'nosniff');
 
   res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
   res.removeHeader('X-Frame-Options');
@@ -142,7 +165,7 @@ export const serveFile = asyncHandler(async (req, res) => {
     // Increment download count
     await runWithTenant(companyId, () => service.incrementDownloads(docId));
   } else {
-    res.setHeader('Content-Disposition', 'inline');
+    res.setHeader('Content-Disposition', inlineSafe(contentType) ? 'inline' : 'attachment');
   }
 
   const arrayBuffer = await response.arrayBuffer();
@@ -164,20 +187,22 @@ export const exportReport = asyncHandler(async (req, res) => {
     const headerRow = ['ID', 'Name', 'Scope', 'Project', 'Department', 'Category', 'Visibility', 'Type', 'Size', 'Version', 'Status', 'Uploaded By', 'Upload Date', 'Downloads'];
     const rows = [headerRow.join(sep)];
 
+    // A name starting with = + - @ would run as a formula in a spreadsheet
+    const cell = (v) => (/^[=+\-@\t\r]/.test(String(v ?? '')) ? `'${v}` : String(v ?? '')).replace(/"/g, '""');
     data.forEach(d => {
       rows.push([
         d.id,
-        `"${d.name}"`,
+        `"${cell(d.name)}"`,
         d.documentScope,
-        `"${d.projectName || ''}"`,
-        `"${d.departmentName || ''}"`,
-        `"${d.category}"`,
+        `"${cell(d.projectName)}"`,
+        `"${cell(d.departmentName)}"`,
+        `"${cell(d.category)}"`,
         `"${d.visibility}"`,
         d.type,
         d.size,
         d.version,
         d.status,
-        `"${d.uploadedBy}"`,
+        `"${cell(d.uploadedBy)}"`,
         d.uploadDate,
         d.downloads || 0
       ].join(sep));
@@ -265,5 +290,6 @@ export default {
   getPublicData,
   incrementDownloads,
   serveFile,
+  fileTicket,
   exportReport
 };

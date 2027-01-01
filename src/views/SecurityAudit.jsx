@@ -1666,74 +1666,11 @@ const SecurityAudit = () => {
           {/* MFA and Login Restrictions */}
           <div className="flex-column gap-6">
             
-            {/* MFA Settings */}
-            <form onSubmit={(e) => handleSaveSecuritySettings(e, 'MFA Policies')} className="card config-card">
+            {/* MFA: the server has no second factor yet, so there is nothing to configure */}
+            <div className="card config-card">
               <h3 className="config-section-title"><Fingerprint size={18} /> Multi-Factor Authentication</h3>
-              
-              <div className="form-field">
-                <label>Enable MFA</label>
-                <select value={mfaPolicy.enableMfa} onChange={(e) => setMfaPolicy(p => ({ ...p, enableMfa: e.target.value }))}>
-                  <option value="Required">Required (All users must use MFA)</option>
-                  <option value="Optional">Optional (Users can choose)</option>
-                  <option value="Disabled">Disabled</option>
-                </select>
-              </div>
-
-              <div className="form-grid-2">
-                <div className="toggle-field">
-                  <span className="toggle-title text-sm">Email OTP Verification</span>
-                  <button type="button" className={`switch-btn ${mfaPolicy.emailOtp ? 'active' : ''}`} onClick={() => setMfaPolicy(p => ({ ...p, emailOtp: !p.emailOtp }))}>
-                    <div className="switch-thumb"></div>
-                  </button>
-                </div>
-
-                <div className="toggle-field">
-                  <span className="toggle-title text-sm">SMS OTP Verification</span>
-                  <button type="button" className={`switch-btn ${mfaPolicy.smsOtp ? 'active' : ''}`} onClick={() => setMfaPolicy(p => ({ ...p, smsOtp: !p.smsOtp }))}>
-                    <div className="switch-thumb"></div>
-                  </button>
-                </div>
-              </div>
-
-              <div className="form-grid-2">
-                <div className="toggle-field">
-                  <span className="toggle-title text-sm">Authenticator App (TOTP)</span>
-                  <button type="button" className={`switch-btn ${mfaPolicy.authenticatorApp ? 'active' : ''}`} onClick={() => setMfaPolicy(p => ({ ...p, authenticatorApp: !p.authenticatorApp }))}>
-                    <div className="switch-thumb"></div>
-                  </button>
-                </div>
-
-                <div className="toggle-field">
-                  <span className="toggle-title text-sm">Backup Recovery Codes</span>
-                  <button type="button" className={`switch-btn ${mfaPolicy.backupCodes ? 'active' : ''}`} onClick={() => setMfaPolicy(p => ({ ...p, backupCodes: !p.backupCodes }))}>
-                    <div className="switch-thumb"></div>
-                  </button>
-                </div>
-              </div>
-
-              {mfaPolicy.authenticatorApp && (
-                <div className="qr-container">
-                  <div className="qr-placeholder">
-                    {/* Simulated SVG QR Code */}
-                    <svg width="70" height="70" viewBox="0 0 100 100">
-                      <rect width="100" height="100" fill="#fff" />
-                      <rect x="10" y="10" width="20" height="20" fill="#000" />
-                      <rect x="70" y="10" width="20" height="20" fill="#000" />
-                      <rect x="10" y="70" width="20" height="20" fill="#000" />
-                      <rect x="40" y="40" width="20" height="20" fill="#000" />
-                      <rect x="40" y="20" width="10" height="10" fill="#000" />
-                      <rect x="70" y="70" width="20" height="20" fill="#000" />
-                    </svg>
-                  </div>
-                  <div className="flex-column gap-1">
-                    <span className="font-semibold text-xs text-primary">Authenticator Seed:</span>
-                    <code className="text-xs text-secondary">SAAS-SOC-SECRET-2026</code>
-                  </div>
-                </div>
-              )}
-
-              <Button variant="primary" type="submit">Save MFA Configuration</Button>
-            </form>
+              <p className="text-sm text-secondary">Not available yet. Sign-in uses email and password, with a 15 minute lock after 5 wrong attempts.</p>
+            </div>
 
             {/* Login Restrictions */}
             <form onSubmit={(e) => handleSaveSecuritySettings(e, 'Login Access Lockouts')} className="card config-card">

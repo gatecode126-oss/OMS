@@ -17,9 +17,8 @@ const validateParticipantOrAdminAccess = (conv, context, operation = 'read') => 
   if (context.isSuperAdmin || context.isCompanyAdmin) return;
 
   const isParticipant = conv.participants.some(p => p.employeeId === context.userId);
-  const isBranchMatch = context.branch && conv.branch === context.branch;
-
-  if (!isParticipant && !isBranchMatch) {
+  // Same branch is not membership: only participants (and admins) open a conversation
+  if (!isParticipant) {
     const err = new Error(`Access denied: You are not a participant in conversation ${conv.id}.`);
     err.statusCode = 403;
     throw err;

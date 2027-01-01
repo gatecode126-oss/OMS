@@ -5,6 +5,7 @@
  *   via runWithTenant() to ensure cross-tenant isolation.
  */
 
+import { escapeRegex } from '../../utils/escapeRegex.js';
 import mongoose from 'mongoose';
 import Conversation from './conversation.repository.js';
 import Message from './message.repository.js';
@@ -915,7 +916,7 @@ export const searchMessages = async (
     const messages = await Message.find(
       {
         conversationId,
-        content: { $regex: query, $options: "i" },
+        content: { $regex: escapeRegex(query), $options: "i" },
         isDeleted: false,
         $nor: [{ "deletedFor.employeeId": employeeId }],
       },

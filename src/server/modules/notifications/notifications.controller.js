@@ -17,6 +17,14 @@ import { successResponse } from '../../utils/response.js';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 import { getIO } from '../../config/socket.js';
 import logger from '../../config/logger.js';
+import { forbidden } from '../../security/roles.js';
+
+const BROADCASTERS = ['admin', 'super_admin', 'company_admin'];
+const mine = async (req) => {
+  const record = await service.findById(req.params.id);
+  if (record && record.userId !== req.user.id) throw forbidden();
+  return record;
+};
 
 // ── LIST ──────────────────────────────────────────────────────────────────────
 
@@ -114,12 +122,13 @@ export const broadcastAnnouncement = asyncHandler(async (req, res) => {
 // ── GENERIC CRUD (backwards compat) ──────────────────────────────────────────
 
 export const getById = asyncHandler(async (req, res) => {
-  const data = await service.findById(req.params.id);
+  const data = await mine(req);
   return successResponse(res, data, 'Record fetched successfully');
 });
 
 export const create = asyncHandler(async (req, res) => {
   if (req.body.broadcast) {
+    if (!BROADCASTERS.includes(req.user.role)) throw forbidden();
     const data = await service.broadcastAnnouncement(
       req.user.companyId,
       req.user.id,
@@ -134,6 +143,7 @@ export const create = asyncHandler(async (req, res) => {
 });
 
 export const update = asyncHandler(async (req, res) => {
+  await mine(req);
   const data = await service.updateRecord(req.params.id, req.body, req.user);
   return successResponse(res, data, 'Record updated successfully');
 });

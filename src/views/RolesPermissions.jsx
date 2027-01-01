@@ -507,7 +507,7 @@ const RolesPermissions = () => {
 
   // Seed security features list
   const [securityFeatures, setSecurityFeatures] = useState([
-    { id: 'SEC-1', title: 'Two-Factor Authentication', desc: 'Enforces one-time passcodes via authenticator app.', status: 'Active (Enforced)', icon: Lock, variant: 'success' },
+    { id: 'SEC-1', title: 'Two-Factor Authentication', desc: 'One-time passcodes are not supported yet.', status: 'Not available', icon: Lock, variant: 'warning' },
     { id: 'SEC-2', title: 'Idle Session Timeout', desc: 'Logs out inactive users after 15 minutes of inactivity.', status: '15 Minutes', icon: Clock, variant: 'warning' },
     { id: 'SEC-3', title: 'IP Address Whitelisting', desc: 'Allows Super Admin access only from certified office gateways.', status: 'Configured (3 IPs)', icon: Shield, variant: 'info' },
     { id: 'SEC-4', title: 'Audit Log Retention', desc: 'Defines archiving duration for system actions logs.', status: '90 Days Retention', icon: Database, variant: 'primary' }

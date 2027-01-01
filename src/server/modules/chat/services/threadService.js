@@ -15,6 +15,13 @@ import { getIO } from '../../../config/socket.js';
 import logger from '../../../config/logger.js';
 import { detectMarkdown } from '../chat.service.js';
 
+/** Throws unless the user is in the conversation the thread belongs to. */
+export const assertThreadMember = (threadId, employeeId, companyId) => runWithTenant(companyId, async () => {
+  const thread = await Thread.findById(threadId).lean();
+  const conv = thread && await Conversation.findOne({ id: thread.conversationId, 'participants.employeeId': employeeId });
+  if (!conv) throw new Error('Access denied');
+});
+
 /**
  * Helper to fetch employee details (names, avatars) for a list of employeeIds
  */
@@ -405,6 +412,7 @@ export const sendThreadReply = async (threadId, senderId, senderName, senderAvat
  * Follow a thread.
  */
 export const followThread = async (threadId, employeeId, companyId) => {
+  await assertThreadMember(threadId, employeeId, companyId);
   return runWithTenant(companyId, async () => {
     const thread = await Thread.findById(threadId);
     if (!thread) {
@@ -477,6 +485,7 @@ export const markThreadAsRead = async (threadId, employeeId, companyId) => {
  * Reopen, Resolve, or Close a thread.
  */
 export const updateThreadStatus = async (threadId, status, employeeId, companyId) => {
+  await assertThreadMember(threadId, employeeId, companyId);
   return runWithTenant(companyId, async () => {
     const thread = await Thread.findById(threadId);
     if (!thread) {

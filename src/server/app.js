@@ -107,8 +107,8 @@ app.use('/api', generalLimiter);
 app.use('/api/v1/auth', authLimiter);
 
 // ─── REQUEST PARSING ─────────────────────────────────────────────────────────
-app.use(express.json({ limit: '500mb' }));
-app.use(express.urlencoded({ extended: true, limit: '500mb' }));
+app.use(express.json({ limit: '25mb' }));
+app.use(express.urlencoded({ extended: true, limit: '25mb' }));
 app.use(sanitizeInputMiddleware);
 
 // ─── REQUEST LOGGING ─────────────────────────────────────────────────────────
@@ -144,7 +144,7 @@ app.get('/api/presence/:userId', authenticate, async (req, res, next) => {
 
 app.get('/api/presence/company/:companyId', authenticate, async (req, res, next) => {
   try {
-    const result = await presenceService.getCompanyOnlineUsers(req.params.companyId);
+    const result = await presenceService.getCompanyOnlineUsers(req.user.role === 'super_admin' ? req.params.companyId : req.user.companyId);
     return res.status(200).json(result);
   } catch (err) {
     next(err);

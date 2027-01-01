@@ -3,7 +3,9 @@
  * @description Data Access layer for Employees module using Mongoose model.
  */
 
+import { assertEmailFree } from '../../utils/tenantRegistry.js';
 import bcrypt from 'bcryptjs';
+import { assertStrongPassword, revokeUser } from '../../security/sessions.js';
 import Employee from './employees.model.js';
 import Admin from '../admin/admin.model.js';
 import Company from '../companies/company.model.js';
@@ -16,6 +18,7 @@ import { CacheKeys, TTL, cacheGetOrSet, cacheDel } from '../../services/cache.se
 import { resolveSecurityContext } from '../../security/scopeEngine.js';
 import { validateRepositoryAccess, getQueryLogging } from '../../security/repositoryContract.js';
 import { EmployeeQueryBuilder } from './employees.queryBuilder.js';
+import { forbidden } from '../../security/roles.js';
 
 /**
  * Sync real-time employee counts back into Branch and Department stored fields.
@@ -172,6 +175,8 @@ export const save = async (data) => {
     });
   }
 
+  assertStrongPassword(data.password);
+  await assertEmailFree(data.email, data.companyId || context?.companyId);
   const processedData = await processEmployeeAssets(data);
   const isHrRole = processedData.roleId?.toLowerCase().includes('hr') || processedData.role?.toLowerCase().includes('hr');
   if (isHrRole) {
@@ -195,7 +200,7 @@ export const save = async (data) => {
 
   if (getQueryLogging()) {
     logger.info(`[DEBUGLOG] EmployeesRepository::save:
-    - Input: ${JSON.stringify(data)}
+    - Input fields: ${Object.keys(data).join(', ')}
     - Security Context: ${JSON.stringify(context || {})}
     - Decision: APPROVED`);
   }
@@ -213,7 +218,18 @@ export const update = async (id, data) => {
   const context = resolveSecurityContext();
 
   // Fetch the existing employee record to validate scope
+  if (Object.keys(data).some(key => key.startsWith('$'))) {
+    const err = new Error('Update operators are not allowed.');
+    err.statusCode = 400;
+    throw err;
+  }
+
   const oldEmployee = await Employee.findOne({ id }).lean();
+
+  // Admin and Company accounts have no employee scope check, so only their owner or a super admin may write them
+  if (!oldEmployee && context && !context.isSuperAdmin && id !== context.userId) {
+    throw forbidden();
+  }
 
   if (oldEmployee) {
     if (context) {
@@ -236,6 +252,10 @@ export const update = async (id, data) => {
     }
   }
 
+  if (oldEmployee && data.email && data.email.toLowerCase().trim() !== oldEmployee.email?.toLowerCase()) {
+    await assertEmailFree(data.email, oldEmployee.companyId);
+  }
+
   const updateData = await processEmployeeAssets(data);
   const isHrRole = updateData.roleId?.toLowerCase().includes('hr') || updateData.role?.toLowerCase().includes('hr') || (oldEmployee && (oldEmployee.roleId?.toLowerCase().includes('hr') || oldEmployee.role?.toLowerCase().includes('hr')));
   if (isHrRole) {
@@ -246,6 +266,7 @@ export const update = async (id, data) => {
   if (updateData.password === '••••••••' || !updateData.password) {
     delete updateData.password;
   } else {
+    assertStrongPassword(updateData.password);
     // If it's a new password, hash it!
     const salt = await bcrypt.genSalt(10);
     updateData.password = await bcrypt.hash(updateData.password, salt);
@@ -295,6 +316,9 @@ export const update = async (id, data) => {
       updated.companyId = updated.id;
     }
   }
+
+  // A new password ends the sessions opened with the old one
+  if (updated && updateData.password) await revokeUser(updated.companyId, updated.id);
 
   // Cascade a name change to every collection holding a copy of the name
   if (updated && oldEmployee && updateData.name !== undefined && (oldEmployee.name || '').trim() !== (updated.name || '').trim()) {

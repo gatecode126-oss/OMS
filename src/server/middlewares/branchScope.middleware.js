@@ -41,10 +41,11 @@ export const branchScopeMiddleware = async (req, res, next) => {
     const branchEmployeeNames = branchEmployees.map(e => e.name);
 
     const path = req.path;
+    const route = path.toLowerCase(); // Express routes ignore case, so must this
     const method = req.method;
 
     // Apply strict filtering and write boundaries per module
-    if (path.startsWith('/employees')) {
+    if (route.startsWith('/employees')) {
       // List employees
       if (method === 'GET' && !path.includes('/', 11)) {
         req.query.branch = userBranch;
@@ -66,7 +67,7 @@ export const branchScopeMiddleware = async (req, res, next) => {
       }
     } 
     
-    else if (path.startsWith('/attendance')) {
+    else if (route.startsWith('/attendance')) {
       // List attendance
       if (method === 'GET' && !path.includes('/', 12)) {
         req.query.branch = userBranch;
@@ -89,7 +90,7 @@ export const branchScopeMiddleware = async (req, res, next) => {
       }
     } 
     
-    else if (path.startsWith('/leaves')) {
+    else if (route.startsWith('/leaves')) {
       // List leaves
       if (method === 'GET' && !path.includes('/', 8)) {
         if (req.query.employeeId) {
@@ -114,7 +115,7 @@ export const branchScopeMiddleware = async (req, res, next) => {
       }
     }
     
-    else if (path.startsWith('/work-reports')) {
+    else if (route.startsWith('/work-reports')) {
       // List work reports
       if (method === 'GET' && !path.includes('/', 14)) {
         if (req.query.employeeId) {
@@ -139,14 +140,14 @@ export const branchScopeMiddleware = async (req, res, next) => {
       }
     }
     
-    else if (path.startsWith('/activity-logs')) {
+    else if (route.startsWith('/activity-logs')) {
       // List activity logs
       if (method === 'GET') {
         req.query.newValue = { $in: branchEmployeeNames };
       }
     }
     
-    else if (path.startsWith('/teams')) {
+    else if (route.startsWith('/teams')) {
       // List teams
       if (method === 'GET' && !path.includes('/', 7)) {
         req.query.branch = userBranch;
@@ -169,7 +170,7 @@ export const branchScopeMiddleware = async (req, res, next) => {
       }
     }
     
-    else if (path.startsWith('/departments')) {
+    else if (route.startsWith('/departments')) {
       // List departments
       if (method === 'GET' && !path.includes('/', 13)) {
         req.query.branch = userBranch;
@@ -192,7 +193,7 @@ export const branchScopeMiddleware = async (req, res, next) => {
       }
     }
     
-    else if (path.startsWith('/branches')) {
+    else if (route.startsWith('/branches')) {
       // List branches: only return their own branch
       if (method === 'GET' && !path.includes('/', 10)) {
         req.query.name = userBranch;
@@ -210,7 +211,7 @@ export const branchScopeMiddleware = async (req, res, next) => {
       }
     }
     
-    else if (path.startsWith('/tasks')) {
+    else if (route.startsWith('/tasks')) {
       // List tasks
       if (method === 'GET' && !path.includes('/', 7)) {
         if (req.query.assigneeId) {

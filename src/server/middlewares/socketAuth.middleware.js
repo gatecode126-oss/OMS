@@ -24,6 +24,7 @@ import { getTenantConnection } from '../utils/multidbConnection.js';
  */
 export const verifySocketToken = async (token) => {
   const decoded = jwt.verify(token, env.jwtSecret);
+  if (decoded.use) throw new Error('Invalid token');
   let user = null;
   let companyId = null;
 

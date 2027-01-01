@@ -27,7 +27,7 @@ export const errorMiddleware = (err, req, res, next) => {
   });
 
   try {
-    const logMsg = `\n[${new Date().toISOString()}] ${req.method} ${req.originalUrl}\nError: ${err.message}\nStack: ${err.stack}\nBody: ${JSON.stringify(req.body)}\n`;
+    const logMsg = `\n[${new Date().toISOString()}] ${req.method} ${req.originalUrl}\nError: ${err.message}\nStack: ${err.stack}\n`;
     // Non-blocking write — never stall the event loop while answering a request
     fs.promises.appendFile(ERROR_TRACE_PATH, logMsg).catch((logErr) => {
       logger.error('Failed to write error to trace log: ' + logErr.message);

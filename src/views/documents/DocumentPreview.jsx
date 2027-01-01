@@ -1,24 +1,24 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Modal from '../../components/common/Modal';
 import Button from '../../components/common/Button';
+import { documentFileUrl } from '../../utils/documentUrl';
 import { Download, X, Eye } from 'lucide-react';
 
 const DocumentPreview = ({ doc, isOpen, onClose, onDownloadDoc }) => {
+  // Stored files need a short-lived link; inline data is shown as it is
+  const inline = doc?.fileUrl?.startsWith('data:') ? doc.fileUrl : null;
+  const [signed, setSigned] = useState(null);
+  useEffect(() => {
+    setSigned(null);
+    if (!isOpen || !doc?.fileUrl || inline) return undefined;
+    let current = true;
+    documentFileUrl(doc.id).then(url => current && setSigned(url)).catch(() => {});
+    return () => { current = false; };
+  }, [isOpen, doc?.id, doc?.fileUrl, inline]);
+
   if (!doc) return null;
 
-  // Build a backend-proxied URL for a document
-  const getProxyUrl = (download = false) => {
-    if (!doc?.fileUrl) return null;
-    if (doc.fileUrl.startsWith('data:')) return doc.fileUrl;
-    
-    const token = localStorage.getItem('saas_token') || sessionStorage.getItem('saas_token') || '';
-    const base = (window.API_URL || '') + '/api/v1';
-    const params = new URLSearchParams({ token });
-    if (download) params.set('download', 'true');
-    return `${base}/documents/${doc.id}/file?${params.toString()}`;
-  };
-
-  const fileUrl = getProxyUrl();
+  const fileUrl = inline || signed;
   const isImage = doc.type === 'PNG' || doc.type === 'JPG' || doc.type === 'JPEG' || (doc.fileUrl && /\.(png|jpg|jpeg|gif|webp)$/i.test(doc.fileUrl));
   const isPdf = doc.type === 'PDF' || (doc.fileUrl && /\.pdf$/i.test(doc.fileUrl));
 

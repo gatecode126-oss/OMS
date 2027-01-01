@@ -6,9 +6,13 @@
 import service from './work-reports.service.js';
 import { successResponse } from '../../utils/response.js';
 import { asyncHandler } from '../../utils/asyncHandler.js';
+import { isSelfService } from '../../security/roles.js';
 
 export const getAll = asyncHandler(async (req, res) => {
-  const data = await service.findAll(req.query);
+  const found = await service.findAll(req.query);
+  // Employees read their own reports; team leaders also their team's
+  const visible = req.user.role === 'team_leader' ? req.user.teamEmployeeIds : [req.user.id];
+  const data = isSelfService(req.user.role) && Array.isArray(found) ? found.filter(r => visible.includes(r.employeeId)) : found;
   return successResponse(res, data, 'Records fetched successfully');
 });
 
