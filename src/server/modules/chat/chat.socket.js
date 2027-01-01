@@ -23,6 +23,7 @@ import { uploadToImageKit } from "../../utils/imagekit.js";
 import Call from "./call.model.js";
 import { generateCompanyUniqueId } from "../../utils/idGenerator.js";
 import * as pushNotificationService from "../notifications/pushNotificationService.js";
+import { assertThreadMember } from "./services/threadService.js";
 import presenceService from "./services/presence.service.js";
 import typingService from "./services/typing.service.js";
 import * as readReceiptService from "./services/readReceipt.service.js";
@@ -890,6 +891,7 @@ export const registerChatSocketHandlers = (io) => {
     // ── EVENT: JOIN SPECIFIC THREAD ────────────────────────────────────────
     socket.on("join_thread", async ({ threadId }) => {
       try {
+        await assertThreadMember(threadId, userId, companyId);
         socket.join(`thread:${threadId}`);
         socket.emit("joined_thread", { threadId });
         logger.info(`[Chat] ${name} joined thread room: thread:${threadId}`);
@@ -2004,7 +2006,7 @@ export const registerChatSocketHandlers = (io) => {
         await runTrackedWrite(() =>
           runWithTenant(companyId, async () => {
             const callRecord = await Call.findOneAndUpdate(
-              { id: callId, status: "ringing" },
+              { id: callId, status: "ringing", calleeId: userId },
               { status: "active", startedAt: new Date() },
               { new: true },
             );
@@ -2049,7 +2051,7 @@ export const registerChatSocketHandlers = (io) => {
         await runTrackedWrite(() =>
           runWithTenant(companyId, async () => {
             const callRecord = await Call.findOneAndUpdate(
-              { id: callId, status: "ringing" },
+              { id: callId, status: "ringing", $or: [{ callerId: userId }, { calleeId: userId }] },
               { status: "rejected", endedAt: new Date() },
               { new: true },
             );
@@ -2096,7 +2098,7 @@ export const registerChatSocketHandlers = (io) => {
         await runTrackedWrite(() =>
           runWithTenant(companyId, async () => {
             const callRecord = await Call.findOne({ id: callId });
-            if (!callRecord) return;
+            if (!callRecord || ![callRecord.callerId, callRecord.calleeId].includes(userId)) return;
 
             const otherPartyId =
               callRecord.callerId === userId
@@ -2174,29 +2176,30 @@ export const registerChatSocketHandlers = (io) => {
       }
     });
 
-    socket.on("call:signal:offer", ({ callId, signal, targetUserId }) => {
-      io.to(`user:${targetUserId}`).emit("call:signal:offer", {
-        callId,
-        signal,
-        senderId: userId,
-      });
-    });
+    // Signals go only between the two parties of a call. One lookup per call and peer:
+    // awaiting the same promise keeps offer and ICE candidates in the order they came.
+    const peers = new Map();
+    const relay = async (event, callId, targetUserId, payload) => {
+      const key = `${callId}:${targetUserId}`;
+      if (!peers.has(key)) {
+        peers.set(key, runWithTenant(companyId, () => Call.findOne({ id: callId }).lean())
+          .then((call) => !!call && [call.callerId, call.calleeId].includes(userId)
+            && [call.callerId, call.calleeId].includes(targetUserId))
+          .catch(() => false));
+      }
+      if (await peers.get(key)) {
+        io.to(`user:${targetUserId}`).emit(event, { callId, ...payload, senderId: userId });
+      }
+    };
 
-    socket.on("call:signal:answer", ({ callId, signal, targetUserId }) => {
-      io.to(`user:${targetUserId}`).emit("call:signal:answer", {
-        callId,
-        signal,
-        senderId: userId,
-      });
-    });
+    socket.on("call:signal:offer", ({ callId, signal, targetUserId }) =>
+      relay("call:signal:offer", callId, targetUserId, { signal }));
 
-    socket.on("call:signal:ice", ({ callId, candidate, targetUserId }) => {
-      io.to(`user:${targetUserId}`).emit("call:signal:ice", {
-        callId,
-        candidate,
-        senderId: userId,
-      });
-    });
+    socket.on("call:signal:answer", ({ callId, signal, targetUserId }) =>
+      relay("call:signal:answer", callId, targetUserId, { signal }));
+
+    socket.on("call:signal:ice", ({ callId, candidate, targetUserId }) =>
+      relay("call:signal:ice", callId, targetUserId, { candidate }));
 
     // ── EVENT: DISCONNECT ───────────────────────────────────────────────────
     socket.on("disconnect", async (reason) => {

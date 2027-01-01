@@ -275,6 +275,16 @@ const run = async () => {
     assert.strictEqual(res.status, 409, res.body.message);
   });
 
+  await check('no reading colleague attendance, payroll summary or a chat you are not in', async () => {
+    await db.collection('attendance').insertOne({ id: 'ATT-2', employeeId: 'EMP-2', companyId: CO, date: '2027-01-02', branch: 'Main', department: 'Eng' });
+    await denied(null, 'GET', '/attendance/ATT-2');
+    await denied(null, 'GET', '/attendance/payroll-summary?month=2027-01');
+    await db.collection('conversations').insertOne({ id: 'CONV-1', companyId: CO, type: 'group', branch: 'Main', participants: [{ employeeId: 'EMP-2' }, { employeeId: 'TL-1' }] });
+    await denied(null, 'GET', '/chat/conversations/CONV-1/shared-content');
+    const { assertThreadMember } = await import('../../src/server/modules/chat/services/threadService.js');
+    await assert.rejects(assertThreadMember('000000000000000000000000', 'EMP-1', CO));
+  });
+
   server.close();
   const failed = results.filter(ok => !ok).length;
   console.log(`\n${results.length - failed}/${results.length} passed`);

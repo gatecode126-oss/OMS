@@ -7,7 +7,7 @@ import express from 'express';
 import controller from './attendance.controller.js';
 import validation from './attendance.validation.js';
 import { validateRequest } from '../../middlewares/validation.middleware.js';
-import { authenticate, restrictTo } from '../../middlewares/auth.middleware.js';
+import { authenticate, staffOr, restrictTo } from '../../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
@@ -25,7 +25,7 @@ router.route('/')
 
 router.get('/today', controller.getToday);
 router.get('/summary', controller.getSummary);
-router.get('/payroll-summary', controller.getPayrollSummary);
+router.get('/payroll-summary', staffOr('PayrollPayment', 'read'), controller.getPayrollSummary);
 
 router.route('/:id')
   .get(controller.getById)

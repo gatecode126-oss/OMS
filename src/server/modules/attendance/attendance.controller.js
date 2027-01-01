@@ -3,6 +3,7 @@
  * @description Controllers for Attendance module.
  */
 
+import { assertOwnRecord } from '../../security/roles.js';
 import service from './attendance.service.js';
 import { successResponse } from '../../utils/response.js';
 import { asyncHandler } from '../../utils/asyncHandler.js';
@@ -15,6 +16,7 @@ export const getAll = asyncHandler(async (req, res) => {
 
 export const getById = asyncHandler(async (req, res) => {
   const data = await service.findById(req.params.id);
+  assertOwnRecord(req.user, data);
   return successResponse(res, data, 'Record fetched successfully');
 });
 

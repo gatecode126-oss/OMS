@@ -8,3 +8,10 @@ export const forbidden = (message = 'Access forbidden. You do not possess the re
   err.statusCode = 403;
   return err;
 };
+
+/** Self-service roles may open only their own records; a team leader also their team's. */
+export const assertOwnRecord = (user, record) => {
+  if (!record || !isSelfService(user.role) || record.employeeId === user.id) return;
+  if (user.role === 'team_leader' && user.teamEmployeeIds?.includes(record.employeeId)) return;
+  throw forbidden();
+};

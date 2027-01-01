@@ -504,7 +504,7 @@ export const rejectCall = asyncHandler(async (req, res) => {
   const { id: employeeId, companyId } = req.user;
 
   const callRecord = await Call.findOneAndUpdate(
-    { id: callId, status: 'ringing' },
+    { id: callId, status: 'ringing', $or: [{ callerId: employeeId }, { calleeId: employeeId }] },
     { status: 'rejected', endedAt: new Date() },
     { new: true }
   );
@@ -1204,6 +1204,7 @@ export const getSharedContentSummary = asyncHandler(async (req, res) => {
   const { id: conversationId } = req.params;
   const { companyId } = req.user;
 
+  await Conversation.findOne({ id: conversationId }); // members only
   const summary = await chatService.getSharedContentSummary(conversationId, companyId);
   return successResponse(res, summary, 'Shared content summary fetched');
 });
