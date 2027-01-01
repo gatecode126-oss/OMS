@@ -4,6 +4,7 @@
  *   Delegates all business logic to chat.service.js.
  */
 
+import { escapeRegex } from '../../utils/escapeRegex.js';
 import * as chatService from './chat.service.js';
 import { asyncHandler } from '../../utils/asyncHandler.js';
 import { successResponse } from '../../utils/response.js';
@@ -429,9 +430,9 @@ export const searchEmployees = asyncHandler(async (req, res) => {
 
   if (q?.trim()) {
     query.$or = [
-      { name:        { $regex: q.trim(), $options: 'i' } },
-      { email:       { $regex: q.trim(), $options: 'i' } },
-      { designation: { $regex: q.trim(), $options: 'i' } }
+      { name:        { $regex: escapeRegex(q.trim()), $options: 'i' } },
+      { email:       { $regex: escapeRegex(q.trim()), $options: 'i' } },
+      { designation: { $regex: escapeRegex(q.trim()), $options: 'i' } }
     ];
   }
 
@@ -572,9 +573,10 @@ export const getImageKitAuth = asyncHandler(async (req, res) => {
     });
   }
 
-  const token = req.query.token || crypto.randomBytes(16).toString('hex');
+  // Never signed from client values: that would let a caller pick how long a signature lives
+  const token = crypto.randomBytes(16).toString('hex');
   // Expire in 30 minutes (1800 seconds) to absorb clock skew and stay safely under ImageKit's 1-hour limit
-  const expire = req.query.expire || Math.floor(Date.now() / 1000) + 1800;
+  const expire = Math.floor(Date.now() / 1000) + 1800;
 
   const signature = crypto
     .createHmac('sha1', privateKey)

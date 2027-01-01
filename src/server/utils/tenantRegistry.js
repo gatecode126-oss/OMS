@@ -52,6 +52,15 @@ export const registerTenantUser = async (email, companyId, role) => {
   }
 };
 
+/** An email belongs to one company: refuse to move another company's login mapping. */
+export const assertEmailFree = async (email, companyId) => {
+  if (!email) return;
+  const entry = await TenantRegistry.findOne({ email: email.toLowerCase().trim() }).lean();
+  if (entry && entry.companyId !== companyId) {
+    throw Object.assign(new Error('This email address is already in use.'), { statusCode: 409, status: 'fail' });
+  }
+};
+
 /**
  * Unregisters an email mapping from the global registry.
  */

@@ -80,6 +80,16 @@ const nextConfig = {
   async headers() {
     return [
       {
+        source: '/((?!api/).*)',
+        headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000' }
+        ]
+      },
+      {
         // Previously configured in vercel.json — the service worker must never be cached
         source: '/service-worker.js',
         headers: [

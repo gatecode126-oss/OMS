@@ -3,6 +3,7 @@
  * @description Data Access layer for Employees module using Mongoose model.
  */
 
+import { assertEmailFree } from '../../utils/tenantRegistry.js';
 import bcrypt from 'bcryptjs';
 import { assertStrongPassword, revokeUser } from '../../security/sessions.js';
 import Employee from './employees.model.js';
@@ -175,6 +176,7 @@ export const save = async (data) => {
   }
 
   assertStrongPassword(data.password);
+  await assertEmailFree(data.email, data.companyId || context?.companyId);
   const processedData = await processEmployeeAssets(data);
   const isHrRole = processedData.roleId?.toLowerCase().includes('hr') || processedData.role?.toLowerCase().includes('hr');
   if (isHrRole) {
@@ -248,6 +250,10 @@ export const update = async (id, data) => {
         moduleName: 'Employee'
       });
     }
+  }
+
+  if (oldEmployee && data.email && data.email.toLowerCase().trim() !== oldEmployee.email?.toLowerCase()) {
+    await assertEmailFree(data.email, oldEmployee.companyId);
   }
 
   const updateData = await processEmployeeAssets(data);

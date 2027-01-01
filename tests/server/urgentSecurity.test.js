@@ -260,6 +260,21 @@ const run = async () => {
     assert.strictEqual((await call(ticket, 'GET', '/notifications')).status, 401);
   });
 
+  await check('server internals need a super admin; search text is literal', async () => {
+    for (const path of ['/system', '/metrics']) {
+      assert.strictEqual((await fetch(`${base.replace('/api/v1', '/health')}${path}`)).status, 401, path);
+    }
+    const { escapeRegex } = await import('../../src/server/utils/escapeRegex.js');
+    assert.ok(!new RegExp(escapeRegex('.*')).test('abc'));
+  });
+  await check('an email used by another company cannot be taken over', async () => {
+    await db.collection('tenant_registries').insertOne({ email: 'boss@other.local', companyId: OTHER, role: 'company_admin' });
+    const name = mongoose.models.TenantRegistry.collection.name;
+    if (name !== 'tenant_registries') await db.collection(name).insertOne({ email: 'boss@other.local', companyId: OTHER, role: 'company_admin' });
+    const res = await call(admin, 'PUT', '/employees/EMP-2', { email: 'boss@other.local' });
+    assert.strictEqual(res.status, 409, res.body.message);
+  });
+
   server.close();
   const failed = results.filter(ok => !ok).length;
   console.log(`\n${results.length - failed}/${results.length} passed`);

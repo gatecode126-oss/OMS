@@ -3,6 +3,7 @@
  * @description Document advanced search, filter, and indexing service.
  */
 
+import { escapeRegex } from '../../utils/escapeRegex.js';
 import logger from '../../config/logger.js';
 import Document from './document.model.js';
 import { checkDocumentAccess } from './permission.service.js';
@@ -20,7 +21,7 @@ export const searchDocuments = async (filters = {}, currentUser) => {
 
   // 1. Text Search matching name, tags, or description
   if (filters.search) {
-    const searchRegex = new RegExp(filters.search, 'i');
+    const searchRegex = new RegExp(escapeRegex(filters.search), 'i');
     query.$or = [
       { name: searchRegex },
       { description: searchRegex },
@@ -54,7 +55,7 @@ export const searchDocuments = async (filters = {}, currentUser) => {
     query.type = filters.type.toUpperCase();
   }
   if (filters.uploadedBy) {
-    query.uploadedBy = new RegExp(filters.uploadedBy, 'i');
+    query.uploadedBy = new RegExp(escapeRegex(filters.uploadedBy), 'i');
   }
   if (filters.version) {
     query.version = filters.version;
