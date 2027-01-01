@@ -559,3 +559,18 @@
 @media (max-width: 640px) {
   .topbar-right { gap: 8px; }
 }
+
+/* Bell: matches the other header icons, flat badge */
+.topbar-right .notif-bell-btn { width: 44px; height: 44px; padding: 0; color: var(--text-primary); }
+.topbar-right .notif-bell-btn:hover { background: var(--bg-elevated); transform: none; }
+.topbar-right .notif-badge { top: 5px; right: 5px; min-width: 16px; height: 16px; font-size: 0.62rem; background: var(--color-danger); box-shadow: none; animation: none; }
+
+/* Small screens: search, theme, bell and profile sit in one pill */
+@media (max-width: 1024px) {
+  .topbar-right { gap: 2px; padding: 4px; border-radius: 999px; background: var(--bg-card); box-shadow: 0 6px 14px rgba(23, 24, 29, 0.08); }
+  .topbar-right .topbar-search-trigger,
+  .topbar-right .topbar-icon-btn,
+  .topbar-right .notif-bell-btn { width: 40px; height: 40px; justify-content: center; }
+  .topbar-right .topbar-search-trigger .search-icon { width: 20px; height: 20px; color: var(--text-primary); }
+  .topbar-right .topbar-profile-btn { height: 40px; margin-left: 4px; padding: 0 10px 0 2px; background: var(--bg-elevated); box-shadow: none; }
+}
