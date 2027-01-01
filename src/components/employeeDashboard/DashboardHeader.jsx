@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import LiveClock from '../common/LiveClock';
 
 const DashboardHeader = ({ currentUser }) => {
   if (!currentUser) return null;
@@ -15,15 +16,6 @@ const DashboardHeader = ({ currentUser }) => {
     else timeOfDay = 'Evening';
 
     return `Good ${timeOfDay} • Happy ${dayName}`;
-  }, []);
-
-  const formattedDate = useMemo(() => {
-    return new Date().toLocaleDateString('en-US', { 
-      weekday: 'long', 
-      month: 'short', 
-      day: 'numeric', 
-      year: 'numeric' 
-    });
   }, []);
 
   return (
@@ -64,23 +56,7 @@ const DashboardHeader = ({ currentUser }) => {
           </div>
         </div>
         
-        {/* Date Display Pill */}
-        <div style={{
-          background: 'rgba(127, 127, 140, 0.02)',
-          border: '1px solid var(--border-color, rgba(127, 127, 140, 0.06))',
-          padding: '8px 16px',
-          borderRadius: '30px',
-          fontSize: '0.82rem',
-          color: 'var(--text-secondary)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          alignSelf: 'flex-start',
-          marginTop: '6px'
-        }} className="date-pill">
-          <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: 'var(--color-primary, #3D5BD9)' }}></span>
-          <span>{formattedDate}</span>
-        </div>
+        <LiveClock />
       </div>
     </div>
   );

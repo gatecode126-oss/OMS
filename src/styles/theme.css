@@ -223,3 +223,18 @@ input, select, textarea { border-color: transparent; color: var(--text-primary);
   .app-shell-layout .app-shell-content .grid-2-col { grid-template-columns: minmax(0, 1fr) !important; }
 }
 .app-shell-layout .app-shell-content .docs-header { flex-wrap: wrap; gap: 16px; }
+
+/* Dashboard clock (matches the app's home card) */
+.live-clock { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 18px 18px 18px 24px; border-radius: 28px; background: linear-gradient(135deg, #5670E0, #3348AE); color: #fff; box-shadow: 0 12px 24px rgba(51, 72, 174, 0.28); }
+.app-shell-layout .app-shell-content .live-clock * { color: #fff; }
+.live-clock-date { font-size: 0.85rem; white-space: nowrap; }
+.live-clock-time { font-size: 2.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.app-shell-layout .app-shell-content .live-clock-time span { margin-left: 8px; font-size: 1.125rem; letter-spacing: 0; color: #F2D675; }
+.live-clock-dial { flex: none; width: 100px; height: 100px; display: grid; place-items: center; border-radius: 22px; background: #17181D; }
+@media (max-width: 640px) { .live-clock { width: 100%; gap: 12px; } }
+
+/* Dark theme contrast */
+.app-shell-layout .app-shell-content .recharts-legend-item-text { color: var(--text-secondary) !important; }
+:root:not(.light-theme) .app-shell-layout .app-shell-content :is(.badge-info, .settings-nav-item.active, .settings-nav-item.active span) { color: #AFC0F8; }
+:root:not(.light-theme) .app-shell-layout .app-shell-content .btn-outline { color: var(--text-primary); }
+.app-shell-layout .app-shell-content .status-tab-badge.bg-var-warning { color: #17181D; }
