@@ -3,6 +3,7 @@
  * @description Master router that mounts all frontend-justified modular domains.
  */
 import express from "express";
+import { auditTrail } from "../security/auditTrail.js";
 // Modular Router Imports
 import authRouter from "../modules/auth/auth.routes.js";
 import employeesRouter from "../modules/employees/employees.routes.js";
@@ -37,6 +38,7 @@ import kpiEvaluationCyclesRouter from "../modules/kpi/kpi-evaluation-cycles/kpi-
 import kpiEmployeeEvaluationsRouter from "../modules/kpi/kpi-employee-evaluations/kpi-employee-evaluation.routes.js";
 
 const router = express.Router();
+router.use(auditTrail);
 
 // ─── ROUTE MOUNT POINTS ──────────────────────────────────────────────────────
 router.use("/auth", authRouter);

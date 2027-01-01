@@ -5,12 +5,16 @@
 
 import express from 'express';
 import controller from './security.controller.js';
+import { readAuditTrail } from '../../security/auditTrail.js';
 import { authenticate, checkPermission } from '../../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
 // Authenticate all routes
 router.use(authenticate);
+
+// Who changed what (read only: there is no route that edits it)
+router.get('/audit-trail', checkPermission('Security', 'read'), readAuditTrail);
 
 // IP Whitelist
 router.route('/whitelist')

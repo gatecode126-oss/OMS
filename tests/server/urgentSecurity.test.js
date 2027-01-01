@@ -285,6 +285,18 @@ const run = async () => {
     await assert.rejects(assertThreadMember('000000000000000000000000', 'EMP-1', CO));
   });
 
+  await check('writes and logins are recorded, and the record cannot be changed', async () => {
+    await call(null, 'POST', '/auth/login', { email: 'nobody@test.local', password: 'Wrong-pass-9' });
+    const res = await call(admin, 'GET', '/security/audit-trail?limit=500');
+    assert.ok(res.body.data.some(e => e.method === 'PUT' && e.path === '/api/v1/employees/EMP-4' && e.status === 200 && e.userId === CO));
+    const failed = await db.collection('audit_trail').findOne({ path: '/api/v1/auth/login', name: 'nobody@test.local' });
+    assert.strictEqual(failed.status, 401);
+    assert.ok(!JSON.stringify(failed).includes('Wrong-pass-9'));
+    await denied(null, 'GET', '/security/audit-trail');
+    const { AuditEntry } = await import('../../src/server/security/auditTrail.js');
+    await assert.rejects(AuditEntry.deleteMany({}).exec());
+  });
+
   server.close();
   const failed = results.filter(ok => !ok).length;
   console.log(`\n${results.length - failed}/${results.length} passed`);
