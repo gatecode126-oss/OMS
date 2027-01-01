@@ -32,7 +32,11 @@ const getLocalDateString = (date = new Date()) => {
 };
 
 // Shared by this form and the dashboard slider
-export const usePunch = (todayRecord = {}, currentUser = {}) => {
+// Records made by the mobile app or the server store '--:--' for "not punched out yet"
+export const openPunch = (r) => (r.punchOut === '--:--' ? { ...r, punchOut: null } : r);
+
+export const usePunch = (rawRecord = {}, currentUser = {}) => {
+  const todayRecord = openPunch(rawRecord);
   const { addAttendanceRecord, updateAttendanceRecord, addToast, attendanceRules } = useApp();
   const [saving, setSaving] = useState(false);
 
@@ -119,9 +123,10 @@ export const usePunch = (todayRecord = {}, currentUser = {}) => {
 const MarkAttendanceModal = ({
   isOpen,
   onClose,
-  todayRecord = {},
+  todayRecord: rawRecord = {},
   currentUser = {}
 }) => {
+  const todayRecord = openPunch(rawRecord);
   const { punch, saving } = usePunch(todayRecord, currentUser);
   const [action, setAction] = useState('in');
   const [location, setLocation] = useState('WFO');

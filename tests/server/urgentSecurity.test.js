@@ -138,10 +138,11 @@ const run = async () => {
     assert.strictEqual(rec.workMode, 'WFH');
     assert.ok(!rec.totalHours, 'hours came from the client');
     const again = await call(emp, 'POST', '/attendance', forged);
-    assert.strictEqual(again.body.data.punchOut, '--:--');
+    assert.strictEqual(rec.punchOut, null, 'web reads any punchOut value as already punched out');
+    assert.strictEqual(again.body.data.punchOut, null);
     const out = await call(emp, 'PUT', `/attendance/${rec.id}`, { notes: 'Shift completed.' });
     assert.ok(out.status < 300, out.body.message);
-    assert.notStrictEqual(out.body.data.punchOut, '--:--');
+    assert.match(out.body.data.punchOut, /^\d{1,2}:\d{2}/);
     const late = await call(emp, 'PUT', `/attendance/${rec.id}`, { punchOut: '11:59 PM', totalHours: 15, notes: 'n' });
     assert.strictEqual(late.body.data.punchOut, out.body.data.punchOut);
     assert.strictEqual(late.body.data.totalHours, out.body.data.totalHours);
@@ -173,8 +174,13 @@ const run = async () => {
     assert.ok(!JSON.stringify(res.body).includes('mail-secret'));
     assert.ok(JSON.stringify((await call(admin, 'GET', '/settings')).body).includes('mail-secret'));
   });
-  await check('activity logs are not readable or editable by employees', async () => {
-    await denied(null, 'GET', '/activity-logs');
+  await check('employees see only their own activity logs and cannot edit any', async () => {
+    await call(admin, 'POST', '/activity-logs', { id: 'LOG-ADMIN', timestamp: 'now', actionType: 'x' });
+    await call(emp, 'POST', '/activity-logs', { id: 'LOG-EMP', timestamp: 'now', actionType: 'x', actor: 'someone else' });
+    const res = await call(emp, 'GET', '/activity-logs?actor[$ne]=nobody');
+    assert.strictEqual(res.status, 200);
+    assert.deepStrictEqual(res.body.data.map(l => l.id), ['LOG-EMP']);
+    await denied(null, 'GET', '/activity-logs/LOG-ADMIN');
     await denied(null, 'PUT', '/activity-logs/x', { actor: 'x' });
   });
   await check('payroll dispute cannot quote a colleague payslip', async () => {

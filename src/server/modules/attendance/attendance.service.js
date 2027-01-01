@@ -97,6 +97,7 @@ export const createRecord = async (data, currentUser) => {
     const started = await repository.update(existing.id, {
       ...pick(data, SELF_PUNCH_IN_FIELDS),
       punchIn: currentTimeStr,
+      ...(data?.punchOut === null && { punchOut: null }),
       status: await punchInStatus(currentUser.companyId, currentTimeStr)
     });
     return started;
@@ -114,7 +115,11 @@ export const createRecord = async (data, currentUser) => {
     source: 'Mobile App',
     ...(self ? pick(data, SELF_PUNCH_IN_FIELDS) : data)
   };
-  if (self) enrichedData.status = await punchInStatus(currentUser?.companyId, currentTimeStr);
+  if (self) {
+    enrichedData.status = await punchInStatus(currentUser?.companyId, currentTimeStr);
+    // The web sends null for "not punched out yet"; keep what it sent
+    if (data?.punchOut === null) enrichedData.punchOut = null;
+  }
 
   const record = await repository.save(enrichedData);
   if (record) {

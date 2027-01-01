@@ -20,7 +20,7 @@ router.get('/public', controller.getPublicData);
 router.use(authenticate);
 
 router.route('/')
-  .get(staffOr('ActivityLog', 'read'), controller.getAll)
+  .get(controller.getAll)
   .post(signActor, validateRequest(validation.create), controller.create);
 
 router.route('/:id')
