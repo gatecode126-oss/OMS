@@ -196,7 +196,7 @@ export const save = async (data) => {
 
   if (getQueryLogging()) {
     logger.info(`[DEBUGLOG] EmployeesRepository::save:
-    - Input: ${JSON.stringify(data)}
+    - Input fields: ${Object.keys(data).join(', ')}
     - Security Context: ${JSON.stringify(context || {})}
     - Decision: APPROVED`);
   }

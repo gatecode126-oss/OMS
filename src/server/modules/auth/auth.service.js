@@ -36,7 +36,6 @@ export const login = async (email, password, options = {}) => {
   // Normalize input email
   const resolvedEmail = email.toLowerCase().trim();
 
-  console.log(`[DEBUG login] Email received: "${email}" | Password length: ${password ? password.length : 0} | Resolved Email: "${resolvedEmail}" | Company Code: "${companyCode}" | Subdomain: "${subdomain}"`);
 
   if (mongoose.connection.readyState !== 1) {
     logger.error('AuthService::login [Error] Database is not connected');

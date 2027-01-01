@@ -33,7 +33,7 @@ export const initSocket = async (httpServer) => {
     pingTimeout: 30000,
     pingInterval: 20000,
     transports: ['websocket', 'polling'],
-    maxHttpBufferSize: 1e9, // 1 GB (allows transferring large files/archives)
+    maxHttpBufferSize: 1e7, // 10 MB; files go to storage over HTTP, not through the socket
     // The HTTP server is shared with Next.js: leave non-Socket.IO upgrade requests
     // (e.g. Next.js dev HMR websocket) alone instead of destroying them.
     destroyUpgrade: false

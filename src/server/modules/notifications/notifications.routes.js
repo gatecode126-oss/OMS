@@ -55,7 +55,7 @@ router.get('/unread-count', controller.getUnreadCount);
 router.patch('/read-all', controller.markAllRead);
 
 // ── BROADCAST (admin only) ────────────────────────────────────────────────────
-router.post('/broadcast', restrictTo('admin', 'super_admin'), controller.broadcastAnnouncement);
+router.post('/broadcast', restrictTo('admin', 'super_admin', 'company_admin'), controller.broadcastAnnouncement);
 
 // ── COLLECTION ────────────────────────────────────────────────────────────────
 router.route('/')

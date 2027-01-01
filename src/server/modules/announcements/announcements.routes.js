@@ -5,7 +5,7 @@
 
 import express from 'express';
 import controller from './announcements.controller.js';
-import { authenticate } from '../../middlewares/auth.middleware.js';
+import { authenticate, staffOr } from '../../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
@@ -14,23 +14,23 @@ router.use(authenticate);
 // Emergency Alert Endpoint
 router.route('/emergency')
   .get(controller.getEmergency)
-  .post(controller.updateEmergency);
+  .post(staffOr('Announcement', 'create'), controller.updateEmergency);
 
 // Tracking Logs and Audit Logs endpoints
 router.route('/tracking')
-  .get(controller.getTracking);
+  .get(staffOr('Announcement', 'update'), controller.getTracking);
 
 router.route('/audit-logs')
-  .get(controller.getAudit);
+  .get(staffOr('Announcement', 'update'), controller.getAudit);
 
 // Core Announcement CRUD Endpoints
 router.route('/')
   .get(controller.getAll)
-  .post(controller.create);
+  .post(staffOr('Announcement', 'create'), controller.create);
 
 router.route('/:id')
-  .put(controller.update)
-  .delete(controller.remove);
+  .put(staffOr('Announcement', 'update'), controller.update)
+  .delete(staffOr('Announcement', 'delete'), controller.remove);
 
 // View action logging
 router.route('/:id/view')

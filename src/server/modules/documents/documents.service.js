@@ -17,6 +17,7 @@ import { checkDocumentAccess } from './permission.service.js';
 import { uploadNewVersion, replaceExisting } from './version.service.js';
 import { getFolderStructure } from './folder.service.js';
 import { searchDocuments } from './search.service.js';
+import { assertSafeUpload } from '../../security/files.js';
 
 // Helpers
 const logDocActivity = async (actionType, fieldChanged, oldValue, newValue, currentUser, companyId) => {
@@ -130,6 +131,7 @@ export const findById = async (id, currentUser) => {
 };
 
 export const createRecord = async (data, currentUser) => {
+  assertSafeUpload(data);
   logger.info('Executing DocumentsService::createRecord by user: ' + currentUser?.id);
   const companyId = currentUser?.companyId || 'COMP-DEFAULT';
 
@@ -301,7 +303,8 @@ export const uploadVersion = async (id, versionData, currentUser) => {
     throw error;
   }
 
-  const hasAccess = await checkDocumentAccess(doc, currentUser, 'create');
+  assertSafeUpload({ name: doc.name, fileUrl: versionData.fileUrl });
+  const hasAccess = await checkDocumentAccess(doc, currentUser, 'update');
   if (!hasAccess) {
     const error = new Error('You do not have permission to upload versions for this document.');
     error.statusCode = 403;

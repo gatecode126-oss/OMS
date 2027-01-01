@@ -5,7 +5,7 @@
 
 import express from 'express';
 import controller from './kpi-evaluation-cycle.controller.js';
-import { authenticate } from '../../../middlewares/auth.middleware.js';
+import { authenticate, staffOr } from '../../../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
@@ -13,18 +13,18 @@ router.use(authenticate);
 
 router.route('/')
   .get(controller.getCycles)
-  .post(controller.postCycle);
+  .post(staffOr('KpiEvaluationCycle', 'create'), controller.postCycle);
 
 router.route('/:id')
   .get(controller.getCycleById);
 
 router.route('/:id/submit')
-  .post(controller.postSubmit);
+  .post(staffOr('KpiEvaluationCycle', 'update'), controller.postSubmit);
 
 router.route('/:id/approve')
-  .post(controller.postApprove);
+  .post(staffOr('KpiEvaluationCycle', 'update'), controller.postApprove);
 
 router.route('/:id/lock')
-  .post(controller.postLock);
+  .post(staffOr('KpiEvaluationCycle', 'update'), controller.postLock);
 
 export default router;

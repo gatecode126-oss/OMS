@@ -69,7 +69,7 @@ export const createDispute = async (payload, currentUser) => {
   }
 
   const Payment = mongoose.model('PayrollPayment');
-  const payment = await Payment.findOne({ id: payload.payrollId, companyId }).lean();
+  const payment = await Payment.findOne({ id: payload.payrollId, companyId, employeeId: currentUser.id }).lean();
   if (!payment) {
     throw new Error('Associated payroll payment record not found.');
   }

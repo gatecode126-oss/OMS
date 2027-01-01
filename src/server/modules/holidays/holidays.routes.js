@@ -5,7 +5,7 @@
 
 import express from 'express';
 import controller from './holidays.controller.js';
-import { authenticate } from '../../middlewares/auth.middleware.js';
+import { authenticate, staffOr } from '../../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
@@ -13,9 +13,9 @@ router.use(authenticate);
 
 router.route('/')
   .get(controller.getAll)
-  .post(controller.create);
+  .post(staffOr('Settings', 'create'), controller.create);
 
 router.route('/:id')
-  .delete(controller.remove);
+  .delete(staffOr('Settings', 'delete'), controller.remove);
 
 export default router;

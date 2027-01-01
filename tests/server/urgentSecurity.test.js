@@ -151,6 +151,58 @@ const run = async () => {
     assert.strictEqual(res.status, 403);
   });
 
+  await db.collection('system_settings').insertOne({ key: 'global', companyId: CO, smtpConfig: { password: 'mail-secret' } });
+  await db.collection('payroll_payments').insertOne({ id: 'PAY-9', employeeId: 'EMP-2', companyId: CO, month: 'March', year: 2027, netSalary: 1 });
+  await db.collection('work_reports').insertOne({ id: 'WR-1', employeeId: 'EMP-2', employeeName: 'EMP-2', companyId: CO, date: '2027-01-01', status: 'Submitted' });
+  await db.collection('notifications').insertOne({ id: 'N-1', userId: 'EMP-2', companyId: CO, title: 't', message: 'private', type: 'system' });
+  const denied = async (label, method, path, body) => {
+    const res = await call(emp, method, path, body);
+    assert.strictEqual(res.status, 403, `${label || method + ' ' + path} gave ${res.status}`);
+  };
+
+  await check('employee cannot write org structure, settings, HR or KPI admin data', async () => {
+    for (const path of ['/branches', '/departments', '/teams', '/workflows', '/settings', '/holidays', '/announcements', '/announcements/emergency', '/appraisal-reviews', '/performance/goals', '/performance/pips', '/kpi-templates', '/kpi-evaluation-cycles']) {
+      const probe = await call(admin, 'GET', path);
+      if (probe.status === 404 && path.startsWith('/kpi')) continue;
+      await denied(null, 'POST', path, { name: 'x' });
+    }
+  });
+  await check('mail secrets are not sent to employees', async () => {
+    const res = await call(emp, 'GET', '/settings');
+    assert.strictEqual(res.status, 200);
+    assert.ok(!JSON.stringify(res.body).includes('mail-secret'));
+    assert.ok(JSON.stringify((await call(admin, 'GET', '/settings')).body).includes('mail-secret'));
+  });
+  await check('activity logs are not readable or editable by employees', async () => {
+    await denied(null, 'GET', '/activity-logs');
+    await denied(null, 'PUT', '/activity-logs/x', { actor: 'x' });
+  });
+  await check('payroll dispute cannot quote a colleague payslip', async () => {
+    const res = await call(emp, 'POST', '/payroll-queries', { payrollId: 'PAY-9', category: 'Salary', subject: 's', description: 'd' });
+    assert.ok(res.status >= 400, `gave ${res.status}`);
+  });
+  await check('work reports: no editing or reading a colleague report', async () => {
+    await denied(null, 'PUT', '/work-reports/WR-1', { status: 'Approved' });
+    const list = await call(emp, 'GET', '/work-reports');
+    assert.ok(list.body.data.every(r => r.employeeId === 'EMP-1'));
+  });
+  await check('notifications of others stay private; no employee broadcast', async () => {
+    await denied(null, 'GET', '/notifications/N-1');
+    await denied(null, 'PUT', '/notifications/N-1', { message: 'changed' });
+    await denied('broadcast flag', 'POST', '/notifications', { broadcast: true, title: 't', message: 'm' });
+  });
+  await check('dangerous uploads are refused', async () => {
+    for (const name of ['.env', 'prod.env', 'id_rsa.pem', 'page.html']) {
+      const res = await call(emp, 'POST', '/documents', { name, type: name.split('.').pop(), fileUrl: 'data:text/plain;base64,eA==', category: 'Other', scope: 'Employee' });
+      assert.strictEqual(res.status, 400, `${name} gave ${res.status}`);
+    }
+  });
+  await check('file proxy only fetches company storage', async () => {
+    const { isStorageUrl } = await import('../../src/server/security/files.js');
+    for (const url of ['http://169.254.169.254/latest', 'https://evil.example/x', 'http://localhost:5000/api']) assert.strictEqual(isStorageUrl(url), false, url);
+    assert.strictEqual(isStorageUrl(`${env.imagekitUrlEndpoint}/a.pdf`), true);
+  });
+
   server.close();
   const failed = results.filter(ok => !ok).length;
   console.log(`\n${results.length - failed}/${results.length} passed`);

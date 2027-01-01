@@ -196,8 +196,13 @@ const getContentSnippet = (content, query) => {
 const getHighlightedContent = (content, query) => {
   if (!content) return '';
   const regex = new RegExp(`(${escapeRegex(query)})`, 'gi');
-  return content.replace(regex, '<mark class="search-highlight">$1</mark>');
+  // Split on the raw text, escape every piece, then wrap the matches
+  return content.split(regex)
+    .map((part, i) => (i % 2 ? `<mark class="search-highlight">${escapeHtml(part)}</mark>` : escapeHtml(part)))
+    .join('');
 };
+
+const escapeHtml = (str) => str.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }[c]));
 
 const escapeRegex = (str) => {
   return str.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');

@@ -9,6 +9,7 @@ import { asyncHandler } from '../../utils/asyncHandler.js';
 import jwt from 'jsonwebtoken';
 import env from '../../config/env.js';
 import { runWithTenant } from '../../utils/tenantContext.js';
+import { isStorageUrl, inlineSafe } from '../../security/files.js';
 
 export const getAll = asyncHandler(async (req, res) => {
   const data = await service.findAll(req.query, req.user);
@@ -117,9 +118,13 @@ export const serveFile = asyncHandler(async (req, res) => {
     return res.status(404).json({ status: 'fail', message: 'File not found' });
   }
 
+  if (!isStorageUrl(document.fileUrl)) {
+    return res.status(400).json({ status: 'fail', message: 'This file is not in company storage.' });
+  }
+
   let response;
   try {
-    response = await fetch(document.fileUrl);
+    response = await fetch(document.fileUrl, { redirect: 'error' });
   } catch (err) {
     return res.status(502).json({ status: 'fail', message: 'Failed to reach file storage provider' });
   }
@@ -130,6 +135,7 @@ export const serveFile = asyncHandler(async (req, res) => {
 
   const contentType = response.headers.get('content-type') || 'application/octet-stream';
   res.setHeader('Content-Type', contentType);
+  res.setHeader('X-Content-Type-Options', 'nosniff');
 
   res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
   res.removeHeader('X-Frame-Options');
@@ -142,7 +148,7 @@ export const serveFile = asyncHandler(async (req, res) => {
     // Increment download count
     await runWithTenant(companyId, () => service.incrementDownloads(docId));
   } else {
-    res.setHeader('Content-Disposition', 'inline');
+    res.setHeader('Content-Disposition', inlineSafe(contentType) ? 'inline' : 'attachment');
   }
 
   const arrayBuffer = await response.arrayBuffer();
