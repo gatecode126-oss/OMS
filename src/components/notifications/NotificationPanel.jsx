@@ -87,7 +87,7 @@ const getNotificationGroup = (dateStr) => {
 };
 
 // ── COMPONENT ─────────────────────────────────────────────────────────────────
-const NotificationPanel = ({ notifications, onMarkAllRead, onClose, onOpenDrawer }) => {
+const NotificationPanel = ({ notifications, onMarkAllRead, onClose, onOpenDrawer, tabs, alt }) => {
   const navigate = useNavigate();
   const { markNotificationRead } = useApp();
 
@@ -152,10 +152,12 @@ const NotificationPanel = ({ notifications, onMarkAllRead, onClose, onOpenDrawer
 
   return (
     <div className="notif-panel" role="dialog" aria-label="Recent Notifications">
+      {tabs}
+      {alt || <>
       {/* Header */}
       <div className="notif-panel-header">
         <span className="notif-panel-title">
-          <Bell size={15} style={{ color: 'var(--color-primary, #d946ef)' }} />
+          <Bell size={15} style={{ color: 'var(--color-primary, #3D5BD9)' }} />
           Notifications
         </span>
         {hasUnread && (
@@ -180,7 +182,7 @@ const NotificationPanel = ({ notifications, onMarkAllRead, onClose, onOpenDrawer
                   textTransform: 'uppercase',
                   color: 'var(--text-muted, #94a3b8)',
                   backgroundColor: 'rgba(148, 163, 184, 0.06)',
-                  borderBottom: '1px solid rgba(255, 255, 255, 0.04)',
+                  borderBottom: '1px solid rgba(127, 127, 140, 0.04)',
                   letterSpacing: '0.05em'
                 }}>
                   {sectionName}
@@ -239,6 +241,7 @@ const NotificationPanel = ({ notifications, onMarkAllRead, onClose, onOpenDrawer
           <ArrowRight size={13} style={{ verticalAlign: 'middle' }} />
         </button>
       </div>
+      </>}
     </div>
   );
 };

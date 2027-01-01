@@ -85,7 +85,7 @@ const DailyWorkReportWidget = ({
         </div>
 
         {/* Counts summary row */}
-        <div className="summary-cards-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
+        <div className="mini-stat-row">
           <div className="mini-stat-card">
             <span className="text-xs text-text-muted block">Pending Reviews</span>
             <span className="bold-text text-sm block mt-1 text-warning">{pendingReportsCount}</span>

@@ -66,7 +66,7 @@ const LeaveBalanceWidget = ({
           onClick={() => navigate('/leaves')}
           style={{ 
             fontSize: '0.75rem', 
-            color: 'var(--color-primary, #d946ef)', 
+            color: 'var(--color-primary, #3D5BD9)', 
             fontWeight: '600',
             background: 'none',
             border: 'none',
@@ -84,7 +84,7 @@ const LeaveBalanceWidget = ({
         <div className="overflow-x-auto">
           <table className="dash-mini-table">
             <thead>
-              <tr style={{ borderBottom: '1px solid var(--border-color, rgba(255, 255, 255, 0.08))' }}>
+              <tr style={{ borderBottom: '1px solid var(--border-color, rgba(127, 127, 140, 0.08))' }}>
                 <th style={{ padding: '8px 10px', fontSize: '0.72rem' }}>Leave Type</th>
                 <th style={{ padding: '8px 10px', fontSize: '0.72rem', textAlign: 'center' }}>Available</th>
                 <th style={{ padding: '8px 10px', fontSize: '0.72rem', textAlign: 'center' }}>Used</th>
@@ -93,7 +93,7 @@ const LeaveBalanceWidget = ({
             </thead>
             <tbody>
               {leaveData.map((leave, idx) => (
-                <tr key={idx} style={{ borderBottom: '1px solid var(--border-color, rgba(255, 255, 255, 0.05))' }}>
+                <tr key={idx} style={{ borderBottom: '1px solid var(--border-color, rgba(127, 127, 140, 0.05))' }}>
                   <td style={{ padding: '10px 10px', fontWeight: 600, color: 'var(--text-primary)' }}>{leave.type}</td>
                   <td style={{ padding: '10px 10px', textAlign: 'center', color: 'var(--text-secondary)' }}>{leave.available}</td>
                   <td style={{ padding: '10px 10px', textAlign: 'center', color: 'var(--text-secondary)' }}>{leave.used}</td>
@@ -107,7 +107,7 @@ const LeaveBalanceWidget = ({
         </div>
 
         {/* Leave Status counts with tinted cards */}
-        <div className="summary-cards-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginTop: '4px' }}>
+        <div className="mini-stat-row" style={{ marginTop: '4px' }}>
           <div className="mini-stat-card" style={{ 
             background: 'rgba(245, 158, 11, 0.04)', 
             boxShadow: 'none',
@@ -159,7 +159,7 @@ const LeaveBalanceWidget = ({
             style={{ 
               border: 'none', 
               cursor: 'pointer', 
-              background: 'var(--color-primary, #d946ef)', 
+              background: 'var(--color-primary, #3D5BD9)', 
               color: '#ffffff',
               fontWeight: '700',
               padding: '10px 14px'
@@ -169,7 +169,7 @@ const LeaveBalanceWidget = ({
               e.currentTarget.style.transform = 'translateY(-1px)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'var(--color-primary, #d946ef)';
+              e.currentTarget.style.background = 'var(--color-primary, #3D5BD9)';
               e.currentTarget.style.transform = 'none';
             }}
           >
@@ -180,8 +180,8 @@ const LeaveBalanceWidget = ({
             className="flex-1 padding-2 text-xs bold-text rounded flex-center gap-2 transition-all"
             style={{ 
               cursor: 'pointer',
-              background: 'var(--bg-elevated, rgba(255, 255, 255, 0.02))',
-              border: '1px solid var(--border-color, rgba(255, 255, 255, 0.08))',
+              background: 'var(--bg-elevated, rgba(127, 127, 140, 0.02))',
+              border: '1px solid var(--border-color, rgba(127, 127, 140, 0.08))',
               color: 'var(--text-primary)',
               fontWeight: '600',
               padding: '10px 14px'

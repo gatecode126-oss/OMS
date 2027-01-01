@@ -870,7 +870,7 @@ const ChatWindow = ({ currentUser, onBack }) => {
         <div className="chat-blocked-banner" style={{
           padding: '20px',
           textAlign: 'center',
-          backgroundColor: 'var(--bg-card, #1e293b)',
+          backgroundColor: 'var(--bg-card, var(--bg-elevated))',
           borderTop: '1px solid var(--border-color, #e2e8f0)',
           color: 'var(--text-muted, #94a3b8)',
           fontSize: '14px',

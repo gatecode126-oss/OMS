@@ -5,7 +5,6 @@ import {
   CheckCircle,
   Briefcase,
   FileText,
-  Calendar,
   ArrowUpRight
 } from 'lucide-react';
 
@@ -15,7 +14,6 @@ const TopSummaryCards = ({
   todayTasks = [],
   activeProjectsCount = 0,
   dwrStatus = 'Pending',
-  leaveBalance = 0,
   performance = {}
 }) => {
   const navigate = useNavigate();
@@ -56,15 +54,6 @@ const TopSummaryCards = ({
       icon: FileText,
       color: 'text-warning',
       path: '/work-reports'
-    },
-    {
-      id: 'leave',
-      label: 'Leave Balance',
-      value: `${leaveBalance} Days`,
-      detail: 'Available leaves',
-      icon: Calendar,
-      color: 'text-purple',
-      path: '/leaves'
     }
   ];
 
@@ -126,7 +115,7 @@ const TopSummaryCards = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                background: 'rgba(255, 255, 255, 0.03)'
+                background: 'rgba(127, 127, 140, 0.03)'
               }}>
                 <ArrowUpRight size={14} />
               </div>
@@ -141,7 +130,7 @@ const TopSummaryCards = ({
               </div>
             </div>
 
-            <div className="flex-row justify-between w-full align-center" style={{ borderTop: '1px solid rgba(255,255,255,0.03)', paddingTop: '8px', marginTop: '4px' }}>
+            <div className="flex-row justify-between w-full align-center" style={{ borderTop: '1px solid rgba(127, 127, 140, 0.03)', paddingTop: '8px', marginTop: '4px' }}>
               <span className="text-xs text-text-muted" style={{ fontSize: '0.72rem' }}>
                 {card.id === 'attendance' ? `Punch In: ${card.detail}` : card.detail}
               </span>

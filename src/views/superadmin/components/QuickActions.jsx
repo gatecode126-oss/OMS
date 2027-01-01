@@ -136,8 +136,8 @@ const QuickActions = ({ addToast, onExport }) => {
               onChange={e => setNotifForm(prev => ({ ...prev, message: e.target.value }))}
               style={{ 
                 minHeight: '100px', 
-                backgroundColor: 'rgba(17, 24, 39, 0.6)', 
-                border: '1px solid rgba(255, 255, 255, 0.07)', 
+                backgroundColor: 'var(--bg-card)', 
+                border: '1px solid rgba(127, 127, 140, 0.07)', 
                 borderRadius: 'var(--radius-md)',
                 color: 'var(--text-white)',
                 padding: '10px 14px'

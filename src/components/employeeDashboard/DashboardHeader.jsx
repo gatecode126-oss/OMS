@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import LiveClock from '../common/LiveClock';
 
 const DashboardHeader = ({ currentUser }) => {
   if (!currentUser) return null;
@@ -17,19 +18,10 @@ const DashboardHeader = ({ currentUser }) => {
     return `Good ${timeOfDay} • Happy ${dayName}`;
   }, []);
 
-  const formattedDate = useMemo(() => {
-    return new Date().toLocaleDateString('en-US', { 
-      weekday: 'long', 
-      month: 'short', 
-      day: 'numeric', 
-      year: 'numeric' 
-    });
-  }, []);
-
   return (
-    <div className="flex-column gap-4 w-full mb-3">
+    <div className="emp-header w-full">
       {/* 1. Page Greeting (Modern Multi-line Typography Dashboard Header) */}
-      <div className="flex-row justify-between align-start flex-wrap gap-4 mt-2 mb-1">
+      <div className="flex-row justify-between align-center flex-wrap gap-4">
         <div className="flex-column gap-1">
           {/* Top category/greeting tag */}
           <span style={{ 
@@ -37,7 +29,7 @@ const DashboardHeader = ({ currentUser }) => {
             fontWeight: '700', 
             textTransform: 'uppercase', 
             letterSpacing: '1.2px', 
-            color: 'var(--color-primary, #d946ef)' 
+            color: 'var(--color-primary, #3D5BD9)' 
           }}>
             {timeOfDayGreeting}
           </span>
@@ -48,7 +40,7 @@ const DashboardHeader = ({ currentUser }) => {
             fontWeight: '850',
             letterSpacing: '-1.2px',
             lineHeight: '1.1',
-            background: 'linear-gradient(135deg, var(--text-primary) 30%, var(--color-primary, #d946ef) 100%)', 
+            background: 'linear-gradient(135deg, var(--text-primary) 30%, var(--color-primary, #3D5BD9) 100%)', 
             WebkitBackgroundClip: 'text', 
             WebkitTextFillColor: 'transparent', 
             margin: '4px 0' 
@@ -64,23 +56,7 @@ const DashboardHeader = ({ currentUser }) => {
           </div>
         </div>
         
-        {/* Date Display Pill */}
-        <div style={{
-          background: 'rgba(255, 255, 255, 0.02)',
-          border: '1px solid var(--border-color, rgba(255, 255, 255, 0.06))',
-          padding: '8px 16px',
-          borderRadius: '30px',
-          fontSize: '0.82rem',
-          color: 'var(--text-secondary)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          alignSelf: 'flex-start',
-          marginTop: '6px'
-        }} className="date-pill">
-          <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: 'var(--color-primary, #d946ef)' }}></span>
-          <span>{formattedDate}</span>
-        </div>
+        <LiveClock />
       </div>
     </div>
   );

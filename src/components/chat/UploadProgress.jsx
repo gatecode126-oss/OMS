@@ -98,9 +98,9 @@ export const UploadProgress = ({ item, onCancel, onRetry, onRemove }) => {
       alignItems: 'center',
       gap: '12px',
       padding: '12px 16px',
-      background: 'rgba(30, 41, 59, 0.7)',
+      background: 'var(--bg-card)',
       backdropFilter: 'blur(12px)',
-      border: '1px solid rgba(255, 255, 255, 0.08)',
+      border: '1px solid rgba(127, 127, 140, 0.08)',
       borderRadius: '16px',
       width: '100%',
       maxWidth: '520px',
@@ -146,7 +146,7 @@ export const UploadProgress = ({ item, onCancel, onRetry, onRemove }) => {
         alignItems: 'center',
         justifyContent: 'center',
         fontSize: '22px',
-        border: '1px solid rgba(255, 255, 255, 0.1)',
+        border: '1px solid rgba(127, 127, 140, 0.1)',
         overflow: 'hidden',
         flexShrink: 0
       }}>
@@ -166,7 +166,7 @@ export const UploadProgress = ({ item, onCancel, onRetry, onRemove }) => {
         {/* Row 1: File Name and Action buttons */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
           <span style={{
-            color: '#f8fafc',
+            color: 'var(--text-primary)',
             fontWeight: '600',
             fontSize: '13px',
             overflow: 'hidden',
@@ -184,7 +184,7 @@ export const UploadProgress = ({ item, onCancel, onRetry, onRemove }) => {
         <div style={{
           width: '100%',
           height: '6px',
-          background: 'rgba(255, 255, 255, 0.1)',
+          background: 'rgba(127, 127, 140, 0.1)',
           borderRadius: '3px',
           overflow: 'hidden',
           position: 'relative'

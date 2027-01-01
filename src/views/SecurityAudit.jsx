@@ -1257,7 +1257,7 @@ const SecurityAudit = () => {
       <div className="security-audit-header">
         <div className="flex gap-2 mb1">
           <h2>Security Settings &amp; Audit Logs</h2>
-          <span className="security-badge">🔒 Security Operations Center (SOC)</span>
+          <span className="security-badge">Security Operations Center (SOC)</span>
         </div>
         <p className="text-secondary font-small">
           Monitor system security, manage access policies, track user activities, detect suspicious behavior, enforce compliance standards, and maintain a complete audit trail of all actions performed within the ERP system.
@@ -2529,7 +2529,7 @@ const SecurityAudit = () => {
                 </div>
               </div>
 
-              <div className="flex-column gap-2 p-3 mt-2" style={{ background: 'rgba(255, 255, 255, 0.015)', border: '1px solid var(--border-color)', borderRadius: 6 }}>
+              <div className="flex-column gap-2 p-3 mt-2" style={{ background: 'rgba(127, 127, 140, 0.015)', border: '1px solid var(--border-color)', borderRadius: 6 }}>
                 <span className="text-muted text-xs font-semibold uppercase">Recent Activities</span>
                 <ul className="flex-column gap-1 text-xs" style={{ paddingLeft: 16 }}>
                   <li>Logged in via portal gateway (Success)</li>
@@ -2693,7 +2693,7 @@ const SecurityAudit = () => {
                 </div>
               </div>
 
-              <div className="grid-2-col gap-4 p-3" style={{ background: 'rgba(255, 255, 255, 0.015)', border: '1px solid var(--border-color)', borderRadius: 6 }}>
+              <div className="grid-2-col gap-4 p-3" style={{ background: 'rgba(127, 127, 140, 0.015)', border: '1px solid var(--border-color)', borderRadius: 6 }}>
                 <div className="flex-column">
                   <span className="text-muted text-xs font-semibold uppercase">Value (Before Change)</span>
                   <span className="font-mono text-xs text-secondary mt-1">{selectedAuditLog.oldVal}</span>

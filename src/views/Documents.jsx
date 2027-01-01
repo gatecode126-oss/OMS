@@ -261,7 +261,7 @@ const Documents = () => {
       </div>
 
       {/* Main Navigation Sub-tabs */}
-      <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid var(--border-color-dark)', paddingBottom: '8px' }}>
+      <div className="docs-tabs">
         <button 
           className={`notif-filter-btn ${activeTab === 'dashboard' ? 'active' : ''}`}
           onClick={() => { setActiveTab('dashboard'); setSelectedDocForDetails(null); }}
@@ -338,7 +338,7 @@ const Documents = () => {
 
           {/* Expandable Advanced Filters Drawer */}
           {showFilters && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', borderTop: '1px solid rgba(255,255,255,0.03)', paddingTop: '16px', width: '100%' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', borderTop: '1px solid rgba(127, 127, 140, 0.03)', paddingTop: '16px', width: '100%' }}>
               <div className="form-group flex-column gap-1">
                 <label style={{ fontSize: '0.78rem' }}>Format Type</label>
                 <select value={filterFormat} onChange={e => setFilterFormat(e.target.value)} style={{ fontSize: '0.8rem' }}>

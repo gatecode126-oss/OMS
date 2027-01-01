@@ -108,13 +108,13 @@ const WorkModeBadge = ({ mode }) => {
 // ─── Premium Status Badge ─────────────────────────────────────────────────────
 const WpStatusBadge = ({ status }) => {
   const s = (status || '').toLowerCase();
-  if (s === 'absent') return <span className="wp-status-pill wp-s-absent">❌ Absent</span>;
-  if (s === 'late') return <span className="wp-status-pill wp-s-late">🕐 Late</span>;
-  if (s === 'half day' || s === 'half-day') return <span className="wp-status-pill wp-s-halfday">🌗 Half Day</span>;
-  if (s.includes('leave')) return <span className="wp-status-pill wp-s-leave">🌴 On Leave</span>;
-  if (s === 'work from home' || s === 'wfh') return <span className="wp-status-pill wp-s-wfh">🏠 WFH</span>;
+  if (s === 'absent') return <span className="wp-status-pill wp-s-absent">Absent</span>;
+  if (s === 'late') return <span className="wp-status-pill wp-s-late">Late</span>;
+  if (s === 'half day' || s === 'half-day') return <span className="wp-status-pill wp-s-halfday">Half Day</span>;
+  if (s.includes('leave')) return <span className="wp-status-pill wp-s-leave">On Leave</span>;
+  if (s === 'work from home' || s === 'wfh') return <span className="wp-status-pill wp-s-wfh">WFH</span>;
   if (s === 'overtime') return <span className="wp-status-pill wp-s-ot">⏰ Overtime</span>;
-  return <span className="wp-status-pill wp-s-present">✅ Present</span>;
+  return <span className="wp-status-pill wp-s-present">Present</span>;
 };
 
 // ─── Online Status Dot ────────────────────────────────────────────────────────
@@ -944,18 +944,18 @@ const WebPortalAttendance = () => {
 
               <select value={wpStatus} onChange={e => setWpStatus(e.target.value)} className="wp-filter-select">
                 <option value="">Status</option>
-                <option value="Present">✅ Present</option>
-                <option value="Absent">❌ Absent</option>
-                <option value="Late">🕐 Late</option>
-                <option value="On Leave">🌴 On Leave</option>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+                <option value="Late">Late</option>
+                <option value="On Leave">On Leave</option>
                 <option value="Overtime">⏰ Overtime</option>
               </select>
 
               <select value={wpWorkMode} onChange={e => setWpWorkMode(e.target.value)} className="wp-filter-select">
                 <option value="">Mode</option>
-                <option value="WFO">🏢 WFO</option>
-                <option value="WFH">🏠 WFH</option>
-                <option value="Hybrid">🔄 Hybrid</option>
+                <option value="WFO">WFO</option>
+                <option value="WFH">WFH</option>
+                <option value="Hybrid">Hybrid</option>
               </select>
 
               {activeFilters > 0 && (
@@ -1208,11 +1208,11 @@ const WebPortalAttendance = () => {
                               className="wp-status-select"
                             >
                               <option value="">Select Status</option>
-                              <option value="Present">✅ Present</option>
-                              <option value="Late">🕐 Late</option>
-                              <option value="Absent">❌ Absent</option>
-                              <option value="Half Day">🌗 Half Day</option>
-                              <option value="On Leave">🌴 On Leave</option>
+                              <option value="Present">Present</option>
+                              <option value="Late">Late</option>
+                              <option value="Absent">Absent</option>
+                              <option value="Half Day">Half Day</option>
+                              <option value="On Leave">On Leave</option>
                               <option value="Overtime">⏰ Overtime</option>
                             </select>
                           </div>
@@ -1546,11 +1546,11 @@ const WebPortalAttendance = () => {
             <div className="wp-form-field">
               <label>Status</label>
               <select value={quickFormData.status} onChange={e => setQuickFormData(prev => ({ ...prev, status: e.target.value }))}>
-                <option value="Present">✅ Present</option>
-                <option value="Late">🕐 Late</option>
-                <option value="Absent">❌ Absent</option>
-                <option value="Half Day">🌗 Half Day</option>
-                <option value="On Leave">🌴 On Leave</option>
+                <option value="Present">Present</option>
+                <option value="Late">Late</option>
+                <option value="Absent">Absent</option>
+                <option value="Half Day">Half Day</option>
+                <option value="On Leave">On Leave</option>
                 <option value="Overtime">⏰ Overtime</option>
               </select>
             </div>
@@ -1624,11 +1624,11 @@ const WebPortalAttendance = () => {
           <div className="wp-edit-field">
             <label>Status</label>
             <select value={editFormData.status} onChange={e => setEditFormData(prev => ({ ...prev, status: e.target.value }))}>
-              <option value="Present">✅ Present</option>
-              <option value="Late">🕐 Late</option>
-              <option value="Absent">❌ Absent</option>
-              <option value="Half Day">🌗 Half Day</option>
-              <option value="On Leave">🌴 On Leave</option>
+              <option value="Present">Present</option>
+              <option value="Late">Late</option>
+              <option value="Absent">Absent</option>
+              <option value="Half Day">Half Day</option>
+              <option value="On Leave">On Leave</option>
               <option value="Overtime">⏰ Overtime</option>
             </select>
           </div>
@@ -1658,11 +1658,11 @@ const WebPortalAttendance = () => {
           <div className="wp-edit-field">
             <label>Select Status</label>
             <select value={bulkStatus} onChange={e => setBulkStatus(e.target.value)}>
-              <option value="Present">✅ Present</option>
-              <option value="Late">🕐 Late</option>
-              <option value="Absent">❌ Absent</option>
-              <option value="Half Day">🌗 Half Day</option>
-              <option value="On Leave">🌴 On Leave</option>
+              <option value="Present">Present</option>
+              <option value="Late">Late</option>
+              <option value="Absent">Absent</option>
+              <option value="Half Day">Half Day</option>
+              <option value="On Leave">On Leave</option>
               <option value="Overtime">⏰ Overtime</option>
             </select>
           </div>

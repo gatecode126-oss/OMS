@@ -106,8 +106,8 @@
   border-radius: var(--radius-md);
   background-color: var(--accent-light);
   color: var(--accent-color);
-  box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 6px rgba(127, 127, 140, 0.03);
+  border: 1px solid rgba(127, 127, 140, 0.05);
   transition: all 0.25s ease;
 }
 
@@ -217,7 +217,7 @@
   gap: var(--spacing-2);
   margin-top: var(--spacing-4);
   padding-top: var(--spacing-3);
-  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  border-top: 1px dashed rgba(127, 127, 140, 0.08);
   z-index: 1;
 }
 
@@ -242,7 +242,7 @@
 
 .sub-metric-val.sub-primary {
   color: var(--color-primary);
-  text-shadow: 0 0 8px rgba(217, 70, 239, 0.15);
+  text-shadow: 0 0 8px rgba(61, 91, 217, 0.15);
 }
 
 .sub-metric-val.sub-success {

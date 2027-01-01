@@ -351,7 +351,7 @@ export const AppProvider = ({ children }) => {
 
   // Theme states
   const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('saas_theme') || 'dark';
+    const saved = localStorage.getItem('saas_theme') || 'light';
     let resolved = saved;
     if (saved === 'auto') {
       resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -409,7 +409,7 @@ export const AppProvider = ({ children }) => {
 
   // Accent color state
   const [accentColor, setAccentColorState] = useState(() => {
-    return localStorage.getItem('saas_accent') || '#d946ef';
+    return localStorage.getItem('saas_accent') || '#3D5BD9';
   });
 
   const setAccentColor = (color) => {
@@ -4230,6 +4230,7 @@ export const AppProvider = ({ children }) => {
   };
 
   const addAttendanceRecord = async (newRecord) => {
+    let saved = false;
     try {
       const response = await fetch((window.API_URL || 'http://localhost:5000') + '/api/v1/attendance', {
         method: 'POST',
@@ -4241,6 +4242,7 @@ export const AppProvider = ({ children }) => {
       });
       const result = await response.json();
       if (result.status === 'success') {
+        saved = true;
         setAttendance(prev => [result.data, ...prev]);
         addActivityLog(`Logged attendance record for ${result.data.employeeName}`, 'Attendance', 'success');
         addToast('success', 'Attendance record logged successfully.');
@@ -4270,9 +4272,11 @@ export const AppProvider = ({ children }) => {
       console.error('Error logging attendance:', err);
       addToast('error', 'Network error while logging attendance');
     }
+    return saved;
   };
 
   const updateAttendanceRecord = async (id, updatedData) => {
+    let saved = false;
     try {
       const response = await fetch(`${window.API_URL || "http://localhost:5000"}/api/v1/attendance/${id}`, {
         method: 'PUT',
@@ -4284,6 +4288,7 @@ export const AppProvider = ({ children }) => {
       });
       const result = await response.json();
       if (result.status === 'success') {
+        saved = true;
         setAttendance(prev =>
           prev.map(a => (a.id === id ? result.data : a))
         );
@@ -4306,6 +4311,7 @@ export const AppProvider = ({ children }) => {
       console.error('Error updating attendance:', err);
       addToast('error', 'Network error while updating attendance');
     }
+    return saved;
   };
 
   // Tasks Handlers

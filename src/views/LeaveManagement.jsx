@@ -28,16 +28,9 @@ import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   PieChart as RechartsPieChart, Pie, Cell, BarChart as RechartsBarChart, Bar, Legend
 } from 'recharts';
-import {
-  MdOutlineDateRange, MdHourglassEmpty, MdCheckCircle, MdCancel, MdAdd, MdRefresh,
-  MdBeachAccess, MdLocalHospital, MdDateRange, MdChildCare, MdPeople, MdAssignment
-} from 'react-icons/md';
-import {
-  FiBriefcase, FiCalendar, FiClock, FiCheckSquare, FiAlertCircle, FiSettings, FiPlus, FiArrowRight
-} from 'react-icons/fi';
-import {
-  BsCalendarCheck, BsCalendarEvent, BsFileText, BsUmbrella
-} from 'react-icons/bs';
+import { CalendarRange as MdOutlineDateRange, Hourglass as MdHourglassEmpty, CircleCheck as MdCheckCircle, CircleX as MdCancel, Plus as MdAdd, RefreshCw as MdRefresh, Umbrella as MdBeachAccess, HeartPulse as MdLocalHospital, CalendarRange as MdDateRange, Baby as MdChildCare, Users as MdPeople, ClipboardList as MdAssignment } from 'lucide-react';
+import { Briefcase as FiBriefcase, Calendar as FiCalendar, Clock as FiClock, SquareCheck as FiCheckSquare, CircleAlert as FiAlertCircle, Settings as FiSettings, Plus as FiPlus, ArrowRight as FiArrowRight } from 'lucide-react';
+import { CalendarCheck as BsCalendarCheck, CalendarDays as BsCalendarEvent, FileText as BsFileText, Umbrella as BsUmbrella } from 'lucide-react';
 
 const LeaveManagement = () => {
   const isLoading = usePageLoading(600);
@@ -1255,31 +1248,10 @@ const LeaveManagement = () => {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem', paddingBottom: '3rem' }}>
 
         {/* ── Page Header ── */}
-        <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '16px',
-          background: 'var(--bg-card)',
-          padding: '20px 24px',
-          borderRadius: 'var(--radius-xl)',
-          border: '1px solid var(--border-color)',
-          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.03)'
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{
-              width: '48px', height: '48px', borderRadius: '14px',
-              background: 'linear-gradient(135deg, var(--color-success, #10b981), #059669)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-              boxShadow: '0 4px 14px rgba(16, 185, 129, 0.2)'
-            }}>
-              <BsUmbrella size={22} style={{ color: '#fff' }} />
-            </div>
-            <div>
-              <h2 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '-0.02em' }}>My Leaves</h2>
-              <p style={{ margin: '4px 0 0', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>Track your balance, requests &amp; upcoming time off</p>
-            </div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+          <div>
+            <h1>My Leaves</h1>
+            <p style={{ margin: '4px 0 0', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>Track your balance, requests &amp; upcoming time off</p>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             {showPerspectiveDropdown && (
@@ -1316,17 +1288,16 @@ const LeaveManagement = () => {
               }}
               style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                width: '40px', height: '40px',
-                background: 'var(--bg-elevated)',
+                width: '44px', height: '44px',
+                background: 'var(--bg-card)',
                 color: 'var(--text-secondary)',
-                border: '1px solid var(--border-color)',
-                borderRadius: 'var(--radius-md)',
+                border: 'none',
+                borderRadius: '50%',
                 cursor: 'pointer',
                 transition: 'all 0.2s',
               }}
               title="Refresh Data"
-              onMouseEnter={e => { e.currentTarget.style.background = 'var(--bg-hover)'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'var(--bg-elevated)'; }}
+              aria-label="Refresh Data"
             >
               <MdRefresh size={18} />
             </button>
@@ -1334,19 +1305,11 @@ const LeaveManagement = () => {
               onClick={() => setApplyPanelOpen(o => !o)}
               style={{
                 display: 'flex', alignItems: 'center', gap: '8px',
-                padding: '0 22px', height: '40px',
-                background: 'linear-gradient(135deg, var(--color-success, #10b981), #059669)',
-                color: '#fff',
-                border: 'none',
-                borderRadius: 'var(--radius-md)',
-                cursor: 'pointer',
-                fontWeight: 700,
-                fontSize: '0.88rem',
-                boxShadow: '0 4px 12px rgba(16, 185, 129, 0.15)',
-                transition: 'all 0.2s',
+                padding: '0 24px', height: '44px',
+                background: 'var(--color-primary)', color: '#fff',
+                border: 'none', borderRadius: '999px',
+                cursor: 'pointer', fontWeight: 700, fontSize: '0.9rem',
               }}
-              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 6px 16px rgba(16, 185, 129, 0.25)'; }}
-              onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(16, 185, 129, 0.15)'; }}
             >
               <FiPlus size={16} />
               Apply for Leave
@@ -1367,7 +1330,7 @@ const LeaveManagement = () => {
         </div>
 
         {/* ── Quick Stats Row ── */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
+        <div className="stat-tiles" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
           {[
             {
               label: 'Available Balance',
@@ -2140,7 +2103,7 @@ const LeaveManagement = () => {
                     <span className="text-xs text-muted mt-2">Max Carry Forward: {item.maxCarry} days</span>
                   )}
                   {item.genderRestriction !== 'All' && (
-                    <span className="text-xs text-primary mt-1">🎯 {item.genderRestriction} only</span>
+                    <span className="text-xs text-primary mt-1">{item.genderRestriction} only</span>
                   )}
                 </div>
               ))}
@@ -2557,9 +2520,9 @@ const LeaveManagement = () => {
                           {policy.genderRestriction === 'All' ? (
                             <Badge variant="neutral">All</Badge>
                           ) : policy.genderRestriction === 'Female' ? (
-                            <Badge variant="purple">👩 Female Only</Badge>
+                            <Badge variant="purple">Female Only</Badge>
                           ) : (
-                            <Badge variant="blue">👨 Male Only</Badge>
+                            <Badge variant="blue">Male Only</Badge>
                           )}
                         </td>
                         <td>

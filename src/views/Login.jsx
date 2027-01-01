@@ -3,7 +3,7 @@ import './Login.css';
 import { useNavigate } from '@/lib/router';
 import { useApp } from '../context/AppContext';
 import Button from '../components/common/Button';
-import { Sparkles, Key, Mail, Eye, EyeOff, ShieldCheck, Smartphone, CheckCircle, ArrowLeft, AlertCircle } from 'lucide-react';
+import { Key, Mail, Eye, EyeOff, ShieldCheck, Smartphone, CheckCircle, ArrowLeft, AlertCircle, Fingerprint, Lock, ArrowRight } from 'lucide-react';
 
 // Default OTP for forgot password flow
 const VALID_OTP = '1234';
@@ -45,6 +45,18 @@ const Login = () => {
   const [otpError, setOtpError] = useState('');
   const [pwError, setPwError] = useState('');
   const [otpSent, setOtpSent] = useState(false);
+
+  // How far the form is filled drives the ring and the button
+  const emailOk = /^\S+@\S+\.\S+$/.test(email.trim());
+  const progress = (emailOk ? 50 : 0) + (password ? 50 : 0);
+  const state = loading ? 'is-loading' : signInError ? 'is-error' : progress === 100 ? 'is-ready' : '';
+  const OrbIcon = !password ? Fingerprint : showPassword ? Eye : Lock;
+
+  // Background shapes drift with the pointer; CSS variables, so no re-render
+  const drift = (e) => {
+    e.currentTarget.style.setProperty('--mx', (e.clientX / window.innerWidth - 0.5).toFixed(3));
+    e.currentTarget.style.setProperty('--my', (e.clientY / window.innerHeight - 0.5).toFixed(3));
+  };
 
   // ─── Sign In ───────────────────────────────────────────────────────
   const handleSubmit = (e) => {
@@ -179,21 +191,26 @@ const Login = () => {
   };
 
   return (
-    <div className="login-wrapper flex-center">
-      <div className="login-card card animate-slide-up">
-
-        {/* Branding header block */}
-        <div className="login-brand">
-          <div className="brand-logo-icon">
-            <Sparkles size={22} className="text-primary" />
+    <div className="login-wrapper flex-center" onPointerMove={drift}>
+      <div className="login-shapes" aria-hidden="true"><i /><i /><i /><i /></div>
+      <div className="login-shell animate-slide-up">
+        <div className={`login-card ${state}`}>
+          <div className="login-brand"><span className="login-logo">G</span>Gatecode OMS</div>
+          <div className="login-orb" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+              <circle className="orb-track" cx="50" cy="50" r="45" />
+              <circle className="orb-fill" cx="50" cy="50" r="45" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - progress} />
+            </svg>
+            <OrbIcon size={34} />
           </div>
-          <h2>GateCode OMS</h2>
-          <p>Workforce Management Administration Panel</p>
-        </div>
 
         {/* ── SIGN IN FORM ── */}
         {authMode === 'signin' && (
           <form onSubmit={handleSubmit} className="login-form">
+            <div className="login-heading">
+              <h1 className="login-title">Welcome back</h1>
+              <p>Log in to mark attendance and manage your work.</p>
+            </div>
             {/* Force Logout Warning Banner */}
             {forceLogoutReason && (
               <div style={{
@@ -209,7 +226,7 @@ const Login = () => {
               </div>
             )}
             {signInError && (
-              <div className="login-error-alert animate-shake">
+              <div className="login-error-alert animate-shake" role="alert">
                 <AlertCircle size={16} className="text-danger flex-shrink-0" />
                 <span>{signInError}</span>
               </div>
@@ -225,7 +242,8 @@ const Login = () => {
                   required
                   value={email}
                   onChange={(e) => { setEmail(e.target.value); setSignInError(''); }}
-                  placeholder="admin@saas.com"
+                  placeholder="name@company.com"
+                  autoComplete="username"
                   className="form-control login-control"
                 />
               </div>
@@ -241,7 +259,8 @@ const Login = () => {
                   required
                   value={password}
                   onChange={(e) => { setPassword(e.target.value); setSignInError(''); }}
-                  placeholder="Enter password"
+                  placeholder="Your password"
+                  autoComplete="current-password"
                   className="form-control login-control"
                 />
                 <button
@@ -249,13 +268,14 @@ const Login = () => {
                   className="password-toggle-btn"
                   onClick={() => setShowPassword(!showPassword)}
                 >
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  {showPassword ? 'Hide' : 'Show'}
                 </button>
               </div>
             </div>
 
             <Button variant="primary" type="submit" loading={loading} className="login-submit-btn">
-              Sign In to Dashboard
+              Log in
+              <ArrowRight size={18} className="login-arrow" aria-hidden="true" />
             </Button>
           </form>
         )}
@@ -446,9 +466,11 @@ const Login = () => {
           </div>
         )}
 
+        </div>
+
         <div className="login-footer-notice">
-          <ShieldCheck size={14} className="text-success" />
-          <span>Secured with AES-256 and multi-factor compliance triggers.</span>
+          <span>Login problem? Contact your HR or admin.</span>
+          <span><ShieldCheck size={14} /> Secured with AES-256 and multi-factor compliance triggers.</span>
         </div>
       </div>
     </div>

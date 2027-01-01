@@ -900,22 +900,22 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--spacing-3) var(--spacing-4);
-  background: rgba(255, 255, 255, 0.015);
+  background: rgba(127, 127, 140, 0.015);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   transition: all 0.2s ease;
 }
 
 .payslip-period-item:hover {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(217, 70, 239, 0.25);
+  background: rgba(127, 127, 140, 0.04);
+  border-color: rgba(61, 91, 217, 0.25);
   transform: translateX(2px);
 }
 
 .payslip-period-item.active {
-  background: rgba(217, 70, 239, 0.08);
+  background: rgba(61, 91, 217, 0.08);
   border-color: var(--color-primary);
-  box-shadow: 0 0 10px rgba(217, 70, 239, 0.15);
+  box-shadow: 0 0 10px rgba(61, 91, 217, 0.15);
 }
 
 .period-month {
@@ -971,7 +971,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: var(--spacing-4);
-  background: rgba(255, 255, 255, 0.015);
+  background: rgba(127, 127, 140, 0.015);
   border: 1px solid var(--border-color);
   padding: var(--spacing-4);
   border-radius: var(--radius-lg);
@@ -1012,8 +1012,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(217, 70, 239, 0.04);
-  border: 1.5px solid rgba(217, 70, 239, 0.2) !important;
+  background: rgba(61, 91, 217, 0.04);
+  border: 1.5px solid rgba(61, 91, 217, 0.2) !important;
   padding: var(--spacing-4) var(--spacing-5);
   margin-top: var(--spacing-2);
 }
@@ -1047,7 +1047,7 @@
 .loan-card-item:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: rgba(217, 70, 239, 0.25);
+  border-color: rgba(61, 91, 217, 0.25);
 }
 
 .loan-card-header-row {
@@ -1095,7 +1095,7 @@
 
 .loan-request-widget {
   background: var(--bg-card);
-  border: 1.5px dashed rgba(217, 70, 239, 0.25);
+  border: 1.5px dashed rgba(61, 91, 217, 0.25);
   border-radius: var(--radius-lg);
   padding: var(--spacing-5);
   display: flex;
@@ -1171,8 +1171,8 @@
 
 .timeline-step-item.step-active {
   border-color: var(--color-primary);
-  background: rgba(217, 70, 239, 0.02);
-  box-shadow: 0 0 12px rgba(217, 70, 239, 0.05);
+  background: rgba(61, 91, 217, 0.02);
+  box-shadow: 0 0 12px rgba(61, 91, 217, 0.05);
 }
 
 .timeline-step-node {
@@ -1191,7 +1191,7 @@
 .timeline-step-item.step-active .timeline-step-node {
   border-color: var(--color-primary);
   background: var(--color-primary);
-  box-shadow: 0 0 0 4px rgba(217, 70, 239, 0.2);
+  box-shadow: 0 0 0 4px rgba(61, 91, 217, 0.2);
 }
 
 .timeline-step-item.step-passed .timeline-step-node {
@@ -1309,7 +1309,7 @@
 .premium-kpi-card:hover {
   transform: translateY(-2.5px);
   box-shadow: var(--shadow-md), 0 8px 30px rgba(0, 0, 0, 0.12);
-  border-color: rgba(217, 70, 239, 0.35);
+  border-color: rgba(61, 91, 217, 0.35);
 }
 
 .premium-kpi-info {
@@ -1351,10 +1351,10 @@
 }
 
 .badge-glow-primary {
-  background: rgba(217, 70, 239, 0.1);
+  background: rgba(61, 91, 217, 0.1);
   color: var(--color-primary);
-  border: 1px solid rgba(217, 70, 239, 0.25);
-  box-shadow: 0 0 10px rgba(217, 70, 239, 0.05);
+  border: 1px solid rgba(61, 91, 217, 0.25);
+  box-shadow: 0 0 10px rgba(61, 91, 217, 0.05);
 }
 
 .badge-glow-info {
@@ -1411,8 +1411,8 @@
 
 .queries-message-bubble.msg-self {
   align-self: flex-end;
-  background: rgba(217, 70, 239, 0.08);
-  border: 1px solid rgba(217, 70, 239, 0.2);
+  background: rgba(61, 91, 217, 0.08);
+  border: 1px solid rgba(61, 91, 217, 0.2);
   border-bottom-right-radius: 2px;
 }
 
@@ -1438,7 +1438,7 @@
 .filter-tab-btn.active {
   background: var(--color-primary) !important;
   color: white !important;
-  box-shadow: 0 4px 12px rgba(217, 70, 239, 0.25);
+  box-shadow: 0 4px 12px rgba(61, 91, 217, 0.25);
 }
 
 .queries-detail-meta-pane {

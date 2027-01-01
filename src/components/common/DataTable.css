@@ -20,7 +20,7 @@ table {
 }
 
 thead {
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: rgba(127, 127, 140, 0.02);
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -41,7 +41,7 @@ th {
 }
 
 .sortable-header:hover {
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: rgba(127, 127, 140, 0.04);
   color: var(--text-primary);
 }
 
@@ -79,7 +79,7 @@ tr {
 }
 
 tbody tr:hover {
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: rgba(127, 127, 140, 0.02);
 }
 
 .no-data-cell {
@@ -127,7 +127,7 @@ tbody tr:hover {
 }
 
 .pagination-btn:hover:not(:disabled) {
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: rgba(127, 127, 140, 0.04);
   color: var(--text-primary);
   border-color: var(--color-slate-500);
 }
@@ -157,7 +157,7 @@ tbody tr:hover {
 }
 
 .page-number-btn:hover {
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: rgba(127, 127, 140, 0.04);
   color: var(--text-primary);
 }
 

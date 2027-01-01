@@ -575,7 +575,7 @@
 
 .settings-data-table tr:hover td {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.01);
+  background: rgba(127, 127, 140, 0.01);
 }
 
 .settings-data-table.font-small td {

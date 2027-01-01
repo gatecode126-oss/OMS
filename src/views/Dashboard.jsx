@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext';
 import usePageLoading from '../hooks/usePageLoading';
 import CompanyDashboard from './CompanyDashboard';
 import EmployeeDashboard from './EmployeeDashboard';
+import LiveClock from '../components/common/LiveClock';
 
 const Dashboard = () => {
   const { currentUserRole, currentUser, hasPermission } = useApp();
@@ -78,13 +79,16 @@ const Dashboard = () => {
 
   return (
     <div style={{ width: '100%' }}>
+      {/* Company view: view mode on the left, clock on the right. Self view has its own clock. */}
+      <div className="dashboard-top-row">
       {showPerspectiveDropdown && (
         <div 
-          className="flex-row justify-end align-center w-full mb-3"
+          className="flex-row align-center"
           style={{
             padding: '12px 24px',
             background: 'var(--bg-card)',
-            borderBottom: '1px solid var(--border-color)',
+            borderRadius: '24px',
+            boxShadow: 'var(--shadow-md)',
             display: 'flex',
             justifyContent: 'flex-end',
             alignItems: 'center',
@@ -114,6 +118,8 @@ const Dashboard = () => {
           </select>
         </div>
       )}
+      {perspective !== 'self' && <LiveClock />}
+      </div>
 
       {perspective === 'self' ? <EmployeeDashboard /> : <CompanyDashboard />}
     </div>

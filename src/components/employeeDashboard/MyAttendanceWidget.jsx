@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from '@/lib/router';
-import { Clock } from 'lucide-react';
+import { PunchRow } from './PunchSlider';
 import { encodeEmployeeId } from '../../utils/hashId';
 
 const MyAttendanceWidget = ({
@@ -128,7 +128,7 @@ const MyAttendanceWidget = ({
           onClick={() => navigate('/attendance')}
           style={{ 
             fontSize: '0.75rem', 
-            color: 'var(--color-primary, #d946ef)', 
+            color: 'var(--color-primary, #3D5BD9)', 
             fontWeight: '600',
             background: 'none',
             border: 'none',
@@ -162,7 +162,7 @@ const MyAttendanceWidget = ({
         </div>
 
         {/* Numeric stats with tinted professional styling */}
-        <div className="summary-cards-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
+        <div className="mini-stat-row">
           <div className="mini-stat-card" style={{ 
             background: 'rgba(59, 130, 246, 0.04)', 
             boxShadow: 'none',
@@ -202,57 +202,12 @@ const MyAttendanceWidget = ({
             border: '1px solid var(--color-primary-light, rgba(217, 70, 239, 0.15))'
           }}>
             <span className="text-xs text-text-muted block font-semibold" style={{ fontSize: '0.72rem' }}>Monthly Rate</span>
-            <span className="bold-text text-sm block mt-1" style={{ color: 'var(--color-primary, #d946ef)', fontWeight: '700' }}>{attendancePercentage}%</span>
+            <span className="bold-text text-sm block mt-1" style={{ color: 'var(--color-primary, #3D5BD9)', fontWeight: '700' }}>{attendancePercentage}%</span>
           </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex-row gap-3 mt-1 flex-wrap">
-          <button
-            onClick={onOpenPunchModal}
-            className="flex-1 padding-2 text-xs bold-text rounded flex-center gap-2 transition-all"
-            style={{ 
-              border: 'none', 
-              cursor: 'pointer', 
-              background: 'var(--color-primary, #d946ef)', 
-              color: '#ffffff',
-              fontWeight: '700',
-              padding: '10px 14px'
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = 'var(--color-primary-hover, #e879f9)';
-              e.currentTarget.style.transform = 'translateY(-1px)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'var(--color-primary, #d946ef)';
-              e.currentTarget.style.transform = 'none';
-            }}
-          >
-            <Clock size={14} /> Mark Attendance
-          </button>
-          <button
-            onClick={() => navigate('/attendance')}
-            className="flex-1 padding-2 text-xs bold-text rounded flex-center gap-2 transition-all"
-            style={{ 
-              cursor: 'pointer',
-              background: 'var(--bg-elevated, rgba(255, 255, 255, 0.02))',
-              border: '1px solid var(--border-color, rgba(255, 255, 255, 0.08))',
-              color: 'var(--text-primary)',
-              fontWeight: '600',
-              padding: '10px 14px'
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-              e.currentTarget.style.color = 'var(--color-primary)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'var(--bg-elevated, rgba(255, 255, 255, 0.02))';
-              e.currentTarget.style.color = 'var(--text-primary)';
-            }}
-          >
-            View History
-          </button>
-        </div>
+        {/* Slide to punch */}
+        <PunchRow record={attendanceRecord} user={currentUser} onKeyboard={onOpenPunchModal} />
       </div>
     </div>
   );

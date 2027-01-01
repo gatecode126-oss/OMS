@@ -882,7 +882,7 @@ const Performance = () => {
                     <Legend iconSize={8} wrapperStyle={{ fontSize: '0.72rem' }} />
                     <Area type="monotone" name="Overall Index" dataKey="overall" stroke="var(--color-primary)" strokeWidth={2.5} fillOpacity={1} fill="url(#colorOverall)" />
                     {(departments || []).map((d, index) => {
-                      const colors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#d946ef'];
+                      const colors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#3D5BD9'];
                       const strokeColor = d.color || colors[index % colors.length];
                       return (
                         <Line
@@ -983,7 +983,7 @@ const Performance = () => {
                       <td>{p.manager}</td>
                       <td>
                         <div className="flex-center gap-2 justify-start">
-                          <div className="progress-bar-mini" style={{ width: '80px', height: '6px', background: 'rgba(255,255,255,0.05)', borderRadius: '3px' }}>
+                          <div className="progress-bar-mini" style={{ width: '80px', height: '6px', background: 'rgba(127, 127, 140, 0.05)', borderRadius: '3px' }}>
                             <div style={{ width: `${p.progress}%`, height: '100%', background: 'var(--color-primary)', borderRadius: '3px' }} />
                           </div>
                           <span>{p.progress}%</span>
@@ -1151,7 +1151,7 @@ const Performance = () => {
                       </td>
                       <td>
                         <div className="flex-center gap-2 justify-start">
-                          <div className="progress-bar-mini" style={{ width: '60px', height: '6px', background: 'rgba(255,255,255,0.05)', borderRadius: '3px' }}>
+                          <div className="progress-bar-mini" style={{ width: '60px', height: '6px', background: 'rgba(127, 127, 140, 0.05)', borderRadius: '3px' }}>
                             <div
                               style={{
                                 width: `${emp.kpiScore}%`,
@@ -1370,7 +1370,7 @@ const Performance = () => {
                     <Badge variant={getRatingBadgeVariant(r.rating)}>{r.rating}</Badge>
                   </div>
                   <p className="review-notes-txt">"{r.notes}"</p>
-                  {r.recommendations && <p className="review-rec-txt">💡 Recommendation: <em>{r.recommendations}</em></p>}
+                  {r.recommendations && <p className="review-rec-txt">Recommendation: <em>{r.recommendations}</em></p>}
                   <div className="flex-row justify-between align-center" style={{ borderTop: '1px dashed var(--border-color)', paddingTop: 6, marginTop: 4 }}>
                     <span className="table-sub-text">Reviewer: <strong>{r.reviewer}</strong></span>
                     <span className="table-sub-text">{r.date}</span>

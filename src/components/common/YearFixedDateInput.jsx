@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { BsCalendar2Date } from 'react-icons/bs';
+import { Calendar as BsCalendar2Date } from 'lucide-react';
 
 const YearFixedDateInput = ({
   value,
@@ -75,7 +75,7 @@ const YearFixedDateInput = ({
         }}
       >
         <span style={{ fontWeight: isPlaceholder ? 500 : 600 }}>{formattedDisplay}</span>
-        <BsCalendar2Date size={15} style={{ opacity: 0.9, color: '#ffffff', flexShrink: 0 }} />
+        <BsCalendar2Date size={15} style={{ opacity: 0.6, flexShrink: 0 }} />
       </div>
 
       <input

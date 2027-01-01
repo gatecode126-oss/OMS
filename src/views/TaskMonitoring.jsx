@@ -54,7 +54,7 @@ const MultiSelectDropdown = ({ options, selectedValues, onChange, placeholder })
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          background: 'var(--bg-elevated, #1e293b)',
+          background: 'var(--bg-elevated, var(--bg-elevated))',
           border: '1px solid var(--border-color, #334155)',
           borderRadius: '6px',
           color: selectedValues.length > 0 ? 'var(--text-primary, #f8fafc)' : 'var(--text-muted, #64748b)',
@@ -80,7 +80,7 @@ const MultiSelectDropdown = ({ options, selectedValues, onChange, placeholder })
             top: 'calc(100% + 4px)',
             left: 0,
             right: 0,
-            background: 'var(--bg-elevated, #1e293b)',
+            background: 'var(--bg-elevated, var(--bg-elevated))',
             border: '1px solid var(--border-color, #334155)',
             borderRadius: '6px',
             boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.15)',
@@ -1231,7 +1231,7 @@ const TaskMonitoring = () => {
         <div className="card stat-metric-card border-left-purple">
           <span className="card-lbl-gray">Completion Rate</span>
           <div className="card-value-display text-purple">{stats.completionRate}%</div>
-          <div className="progress-bar-mini" style={{ width: '100%', height: '4px', background: 'rgba(255,255,255,0.05)', borderRadius: '2px', marginTop: '6px' }}>
+          <div className="progress-bar-mini" style={{ width: '100%', height: '4px', background: 'rgba(127, 127, 140, 0.05)', borderRadius: '2px', marginTop: '6px' }}>
             <div style={{ width: `${stats.completionRate}%`, height: '100%', background: 'var(--color-purple)', borderRadius: '2px' }} />
           </div>
         </div>
@@ -1327,7 +1327,7 @@ const TaskMonitoring = () => {
           <div className="flex-center gap-2">
             {activeView === 'list' && (
               <button className="toggle-cols-btn" onClick={() => setGanttViewEnabled(prev => !prev)}>
-                <span>{ganttViewEnabled ? '📊 Show Metrics Table' : '🗓️ Show Timeline (Gantt)'}</span>
+                <span>{ganttViewEnabled ? 'Show Metrics Table' : 'Show Timeline (Gantt)'}</span>
               </button>
             )}
             <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Filtered: <strong>{filteredTasks.length}</strong> tasks</span>
@@ -1458,7 +1458,7 @@ const TaskMonitoring = () => {
                             className="task-progress-slider"
                           />
                         </div>
-                        <div className="progress-bar-mini" style={{ width: '100%', height: '6px', background: 'rgba(255,255,255,0.05)', borderRadius: '3px' }}>
+                        <div className="progress-bar-mini" style={{ width: '100%', height: '6px', background: 'rgba(127, 127, 140, 0.05)', borderRadius: '3px' }}>
                           <div style={{ width: `${task.progress || 0}%`, height: '100%', background: 'var(--color-primary)', borderRadius: '3px' }} />
                         </div>
                       </div>
@@ -1539,7 +1539,7 @@ const TaskMonitoring = () => {
                           </td>
                           <td>
                             <div className="flex-center gap-2 justify-start">
-                              <div className="progress-bar-mini" style={{ width: '80px', height: '6px', background: 'rgba(255,255,255,0.05)', borderRadius: '3px' }}>
+                              <div className="progress-bar-mini" style={{ width: '80px', height: '6px', background: 'rgba(127, 127, 140, 0.05)', borderRadius: '3px' }}>
                                 <div style={{ width: `${emp.productivity}%`, height: '100%', background: 'var(--color-success)', borderRadius: '3px' }} />
                               </div>
                               <span style={{ fontSize: '0.78rem' }}>{emp.productivity}%</span>
@@ -1558,7 +1558,7 @@ const TaskMonitoring = () => {
                         </tr>
                         {expandedEmployeeId === emp.id && (
                           <tr>
-                            <td colSpan="8" style={{ background: 'rgba(255,255,255,0.01)', padding: '12px var(--spacing-5)' }}>
+                            <td colSpan="8" style={{ background: 'rgba(127, 127, 140, 0.01)', padding: '12px var(--spacing-5)' }}>
                               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
                                 <div>
                                   <span style={{ display: 'block', fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Daily Trend (Last 7 days)</span>
@@ -1626,7 +1626,7 @@ const TaskMonitoring = () => {
                         <td>{team.completedTasks}</td>
                         <td>
                           <div className="flex-center gap-2 justify-start">
-                            <div className="progress-bar-mini" style={{ width: '80px', height: '6px', background: 'rgba(255,255,255,0.05)', borderRadius: '3px' }}>
+                            <div className="progress-bar-mini" style={{ width: '80px', height: '6px', background: 'rgba(127, 127, 140, 0.05)', borderRadius: '3px' }}>
                               <div style={{ width: `${team.productivity}%`, height: '100%', background: 'var(--color-primary)', borderRadius: '3px' }} />
                             </div>
                             <span>{team.productivity}%</span>
@@ -1655,7 +1655,7 @@ const TaskMonitoring = () => {
                           <strong>{p.name}</strong>
                           <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Progress: {p.progress}% ({p.completed}/{p.total} tasks)</span>
                         </div>
-                        <div className="gantt-bar-track" style={{ width: '100%', height: '24px', background: 'rgba(255,255,255,0.03)', borderRadius: '12px', marginTop: '6px', position: 'relative', overflow: 'hidden' }}>
+                        <div className="gantt-bar-track" style={{ width: '100%', height: '24px', background: 'rgba(127, 127, 140, 0.03)', borderRadius: '12px', marginTop: '6px', position: 'relative', overflow: 'hidden' }}>
                           <div className="gantt-bar-fill flex-center text-white" style={{ width: `${p.progress}%`, height: '100%', background: 'linear-gradient(90deg, var(--color-primary-light), var(--color-primary))', borderRadius: '12px', fontSize: '0.7rem' }}>
                             {p.progress > 15 ? p.progress + '%' : ''}
                           </div>
@@ -1691,7 +1691,7 @@ const TaskMonitoring = () => {
                           </td>
                           <td>
                             <div className="flex-center gap-2 justify-start">
-                              <div className="progress-bar-mini" style={{ width: '100px', height: '8px', background: 'rgba(255,255,255,0.05)', borderRadius: '4px' }}>
+                              <div className="progress-bar-mini" style={{ width: '100px', height: '8px', background: 'rgba(127, 127, 140, 0.05)', borderRadius: '4px' }}>
                                 <div style={{ width: `${p.progress}%`, height: '100%', background: 'var(--color-purple)', borderRadius: '4px' }} />
                               </div>
                               <strong>{p.progress}%</strong>
@@ -1801,7 +1801,7 @@ const TaskMonitoring = () => {
                     ) : (
                       <tr>
                         <td colSpan="7" style={{ textAlign: 'center', padding: '20px', color: 'var(--text-muted)' }}>
-                          ✓ All task schedules are current! No overdue tasks flagged.
+                          All task schedules are current! No overdue tasks flagged.
                         </td>
                       </tr>
                     )}
@@ -1835,7 +1835,7 @@ const TaskMonitoring = () => {
                         <td><Badge variant="info">{d.pending}</Badge></td>
                         <td>
                           <div className="flex-center gap-2 justify-start">
-                            <div className="progress-bar-mini" style={{ width: '80px', height: '6px', background: 'rgba(255,255,255,0.05)', borderRadius: '3px' }}>
+                            <div className="progress-bar-mini" style={{ width: '80px', height: '6px', background: 'rgba(127, 127, 140, 0.05)', borderRadius: '3px' }}>
                               <div style={{ width: `${d.completionRate}%`, height: '100%', background: 'var(--color-purple)', borderRadius: '3px' }} />
                             </div>
                             <span>{d.completionRate}%</span>
@@ -2022,7 +2022,7 @@ const TaskMonitoring = () => {
                     <span className="info-lbl">Task Progress</span>
                     <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-primary)' }}>{selectedTask.progress || 0}%</span>
                   </div>
-                  <div className="progress-bar-mini" style={{ width: '100%', height: '8px', background: 'rgba(255,255,255,0.05)', borderRadius: '4px', marginTop: '8px' }}>
+                  <div className="progress-bar-mini" style={{ width: '100%', height: '8px', background: 'rgba(127, 127, 140, 0.05)', borderRadius: '4px', marginTop: '8px' }}>
                     <div style={{ width: `${selectedTask.progress}%`, height: '100%', background: 'var(--color-primary)', borderRadius: '4px' }} />
                   </div>
                   <div className="flex-row justify-between" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '6px' }}>
@@ -2037,7 +2037,7 @@ const TaskMonitoring = () => {
                 {/* ── Task Description ── */}
                 <div className="info-field">
                   <span className="info-lbl">Task Description</span>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '6px', background: 'rgba(255,255,255,0.015)', padding: '12px', borderRadius: '6px', border: '1px solid var(--border-color)', lineHeight: 1.5, whiteSpace: 'pre-line' }}>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '6px', background: 'rgba(127, 127, 140, 0.015)', padding: '12px', borderRadius: '6px', border: '1px solid var(--border-color)', lineHeight: 1.5, whiteSpace: 'pre-line' }}>
                     {selectedTask.description || 'No description provided.'}
                   </p>
                 </div>
@@ -2056,8 +2056,8 @@ const TaskMonitoring = () => {
                   <div className="attachments-list flex-column gap-2" style={{ marginTop: '8px' }}>
                     {selectedTask.attachments && selectedTask.attachments.length > 0 ? (
                       selectedTask.attachments.map(att => (
-                        <div key={att.id} className="attachment-file-row flex-row justify-between align-center" style={{ padding: '8px 12px', border: '1px solid var(--border-color)', borderRadius: '6px', fontSize: '0.8rem', background: 'rgba(255,255,255,0.01)' }}>
-                          <span style={{ color: 'var(--text-secondary)' }}>📎 {att.name} <small style={{ color: 'var(--text-muted)', marginLeft: '4px' }}>({att.size})</small></span>
+                        <div key={att.id} className="attachment-file-row flex-row justify-between align-center" style={{ padding: '8px 12px', border: '1px solid var(--border-color)', borderRadius: '6px', fontSize: '0.8rem', background: 'rgba(127, 127, 140, 0.01)' }}>
+                          <span style={{ color: 'var(--text-secondary)' }}>{att.name} <small style={{ color: 'var(--text-muted)', marginLeft: '4px' }}>({att.size})</small></span>
                           <div className="flex-row gap-2">
                             <button
                               onClick={() => {
@@ -2179,7 +2179,7 @@ const TaskMonitoring = () => {
                   <div className="comments-chat-wrapper flex-column gap-2" style={{ maxHeight: '240px', overflowY: 'auto', padding: '6px' }}>
                     {selectedTask.comments && selectedTask.comments.length > 0 ? (
                       selectedTask.comments.map(c => (
-                        <div key={c.id} className="comment-bubble flex-column" style={{ background: 'rgba(255,255,255,0.015)', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
+                        <div key={c.id} className="comment-bubble flex-column" style={{ background: 'rgba(127, 127, 140, 0.015)', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
                           <div className="flex-row justify-between align-center" style={{ fontSize: '0.75rem', fontWeight: 600 }}>
                             <span style={{ color: 'var(--color-primary)' }}>{c.sender} <small style={{ color: 'var(--text-muted)', fontWeight: 500 }}>({c.role})</small></span>
                             <span style={{ color: 'var(--text-muted)', fontSize: '0.68rem' }}>{c.time}</span>
@@ -2360,7 +2360,7 @@ const TaskMonitoring = () => {
               style={{
                 width: '100%',
                 padding: '8px 12px',
-                background: 'var(--bg-elevated, #1e293b)',
+                background: 'var(--bg-elevated, var(--bg-elevated))',
                 border: '1px solid var(--border-color, #334155)',
                 borderRadius: '6px',
                 color: 'var(--text-primary, #f8fafc)',

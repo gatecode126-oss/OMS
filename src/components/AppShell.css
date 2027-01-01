@@ -88,3 +88,11 @@
   margin-top: 3px;
   color: var(--text-secondary);
 }
+
+/* REDESIGN: 18px page gutter, 14px grid gap */
+.app-shell-content { padding: 4px 18px 92px 0; }
+.page-entry-container { gap: 14px; }
+.emergency-flash-banner { border: 0; border-radius: 24px; margin-left: 0 !important; margin-right: 18px !important; }
+@media (max-width: 1024px) {
+  .app-shell-content { padding: 4px 16px 92px; }
+}

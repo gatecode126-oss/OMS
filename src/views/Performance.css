@@ -97,13 +97,13 @@
 
 .perf-tab-btn:hover {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: rgba(127, 127, 140, 0.02);
 }
 
 .perf-tab-btn.active {
   color: var(--color-primary);
   border-bottom-color: var(--color-primary);
-  background-color: rgba(217, 70, 239, 0.04);
+  background-color: rgba(61, 91, 217, 0.04);
 }
 
 /* KPI Scorecards Stats Grid */
@@ -196,7 +196,7 @@
   color: var(--text-secondary);
   font-weight: 600;
   border-bottom: 1px solid var(--border-color);
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: rgba(127, 127, 140, 0.02);
 }
 
 .perf-data-table td {
@@ -207,7 +207,7 @@
 }
 
 .perf-data-table tr:hover td {
-  background-color: rgba(255, 255, 255, 0.015);
+  background-color: rgba(127, 127, 140, 0.015);
 }
 
 .perf-data-table tr.pip-alert-row td {
@@ -257,7 +257,7 @@
   height: 16px;
   border-radius: 50%;
   background: var(--color-primary);
-  box-shadow: 0 0 8px rgba(217, 70, 239, 0.5);
+  box-shadow: 0 0 8px rgba(61, 91, 217, 0.5);
   cursor: pointer;
   transition: transform 0.1s;
 }
@@ -503,7 +503,7 @@
   gap: var(--space-4);
   padding: var(--space-4) var(--space-5);
   border-bottom: 1px solid var(--border-color);
-  background-color: rgba(255, 255, 255, 0.01);
+  background-color: rgba(127, 127, 140, 0.01);
 }
 
 .reports-filters-group {
@@ -535,7 +535,7 @@
 }
 
 .reports-search-box:hover {
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(127, 127, 140, 0.15);
 }
 
 .reports-search-box:focus-within {
@@ -583,7 +583,7 @@ select.reports-select-filter {
 }
 
 .reports-select-filter:hover {
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(127, 127, 140, 0.15);
 }
 
 .reports-select-filter:focus {
@@ -603,7 +603,7 @@ select.reports-select-filter {
   align-items: center;
   padding: var(--space-4) var(--space-5);
   border-top: 1px solid var(--border-color);
-  background-color: rgba(255, 255, 255, 0.01);
+  background-color: rgba(127, 127, 140, 0.01);
 }
 
 .pagination-info-text {

@@ -3138,7 +3138,7 @@ const WorkReports = () => {
           </div>
 
           {/* Row 6: Tomorrow's Plan Strategy */}
-          <div style={{ padding: '8px', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', background: 'rgba(255,255,255,0.02)' }}>
+          <div style={{ padding: '8px', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', background: 'rgba(127, 127, 140, 0.02)' }}>
             <span className="reports-form-lbl" style={{ display: 'block', fontWeight: 700, marginBottom: '12px', fontSize: '0.85rem', color: 'var(--color-primary)' }}>
               Tomorrow Strategy Objectives Planning
             </span>

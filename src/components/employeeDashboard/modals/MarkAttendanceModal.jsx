@@ -24,13 +24,105 @@ const formatTime = (dateObj) => {
   return `${String(hours).padStart(2, '0')}:${minutes} ${ampm}`;
 };
 
+const getLocalDateString = (date = new Date()) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+// Shared by this form and the dashboard slider
+export const usePunch = (todayRecord = {}, currentUser = {}) => {
+  const { addAttendanceRecord, updateAttendanceRecord, addToast, attendanceRules } = useApp();
+  const [saving, setSaving] = useState(false);
+
+  const punch = async (action, location, notes) => {
+    const now = new Date();
+    const todayStr = getLocalDateString(now);
+    const formattedTimeStr = formatTime(now);
+
+    if (action === 'in') {
+      if (todayRecord.punchIn) {
+        addToast('warning', 'Already punched in for today!');
+        return false;
+      }
+
+      const newRecord = {
+        id: `ATT-MOCK-${Math.floor(Math.random() * 9000 + 1000)}`,
+        employeeId: currentUser.id,
+        employeeName: currentUser.name,
+        department: currentUser.department,
+        branch: currentUser.branch || '',
+        date: todayStr,
+        punchIn: formattedTimeStr,
+        punchOut: null,
+        totalHours: 0,
+        overtime: 0,
+        status: parseTimeToMinutes(formattedTimeStr) > parseTimeToMinutes(attendanceRules?.lateTimeThreshold || '09:15') ? 'Late' : 'Present',
+        workMode: location,
+        notes: notes
+      };
+
+      setSaving(true);
+      const ok = await addAttendanceRecord(newRecord);
+      setSaving(false);
+      if (!ok) return false; // the context already showed the server's message
+    } else if (action === 'out') {
+      if (!todayRecord.punchIn) {
+        addToast('error', 'Must punch in first!');
+        return false;
+      }
+      if (todayRecord.punchOut) {
+        addToast('warning', 'Already punched out for today!');
+        return false;
+      }
+
+      // Calculate total hours
+      const inMins = parseTimeToMinutes(todayRecord.punchIn);
+      const outMins = parseTimeToMinutes(formattedTimeStr);
+      let diffMins = outMins - inMins;
+      if (diffMins < 0) {
+        diffMins += 24 * 60;
+      }
+      const diffHrs = parseFloat((diffMins / 60).toFixed(2));
+      const dailyHours = parseFloat(attendanceRules?.dailyHours) || 8;
+      const halfDayHrs = parseFloat(attendanceRules?.halfDayHoursThreshold) || 8;
+      const overtime = parseFloat(Math.max(0, diffHrs - dailyHours).toFixed(2));
+
+      const toastHrs = Math.floor(diffMins / 60);
+      const toastMins = diffMins % 60;
+      const formattedDuration = `${toastHrs}h ${toastMins}m`;
+
+      setSaving(true);
+      const ok = await updateAttendanceRecord(todayRecord.id, {
+        ...todayRecord,
+        punchOut: formattedTimeStr,
+        totalHours: diffHrs,
+        overtime: overtime,
+        status: diffHrs >= halfDayHrs ? 'Present' : 'Half Day',
+        workMode: location,
+        notes: notes ?? todayRecord.notes
+      });
+      setSaving(false);
+      if (!ok) return false;
+      addToast('success', `Punched out successfully at ${formattedTimeStr}. Total working hours: ${formattedDuration}`);
+    } else {
+      addToast('info', `Logged ${action === 'break_start' ? 'Break Start' : 'Break End'} at ${formattedTimeStr}`);
+    }
+
+    return true;
+  };
+
+  return { punch, saving };
+};
+
 const MarkAttendanceModal = ({
   isOpen,
   onClose,
   todayRecord = {},
   currentUser = {}
 }) => {
-  const { addAttendanceRecord, updateAttendanceRecord, addToast, attendanceRules } = useApp();
+  const { punch, saving } = usePunch(todayRecord, currentUser);
   const [action, setAction] = useState('in');
   const [location, setLocation] = useState('WFO');
   const [notes, setNotes] = useState('');
@@ -57,84 +149,9 @@ const MarkAttendanceModal = ({
     }
   }, [todayRecord]);
 
-  const getLocalDateString = (date = new Date()) => {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
-  };
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
-    const todayStr = getLocalDateString(currentTime);
-    const formattedTimeStr = formatTime(currentTime);
-
-    if (action === 'in') {
-      if (todayRecord.punchIn) {
-        addToast('warning', 'Already punched in for today!');
-        return;
-      }
-
-      const newRecord = {
-        id: `ATT-MOCK-${Math.floor(Math.random() * 9000 + 1000)}`,
-        employeeId: currentUser.id,
-        employeeName: currentUser.name,
-        department: currentUser.department,
-        branch: currentUser.branch || '',
-        date: todayStr,
-        punchIn: formattedTimeStr,
-        punchOut: null,
-        totalHours: 0,
-        overtime: 0,
-        status: parseTimeToMinutes(formattedTimeStr) > parseTimeToMinutes(attendanceRules?.lateTimeThreshold || '09:15') ? 'Late' : 'Present',
-        workMode: location,
-        notes: notes
-      };
-
-      addAttendanceRecord(newRecord);
-      addToast('success', `Punched in successfully at ${formattedTimeStr}`);
-    } else if (action === 'out') {
-      if (!todayRecord.punchIn) {
-        addToast('error', 'Must punch in first!');
-        return;
-      }
-      if (todayRecord.punchOut) {
-        addToast('warning', 'Already punched out for today!');
-        return;
-      }
-
-      // Calculate total hours
-      const inMins = parseTimeToMinutes(todayRecord.punchIn);
-      const outMins = parseTimeToMinutes(formattedTimeStr);
-      let diffMins = outMins - inMins;
-      if (diffMins < 0) {
-        diffMins += 24 * 60;
-      }
-      const diffHrs = parseFloat((diffMins / 60).toFixed(2));
-      const dailyHours = parseFloat(attendanceRules?.dailyHours) || 8;
-      const halfDayHrs = parseFloat(attendanceRules?.halfDayHoursThreshold) || 8;
-      const overtime = parseFloat(Math.max(0, diffHrs - dailyHours).toFixed(2));
-
-      const toastHrs = Math.floor(diffMins / 60);
-      const toastMins = diffMins % 60;
-      const formattedDuration = `${toastHrs}h ${toastMins}m`;
-
-      updateAttendanceRecord(todayRecord.id, {
-        ...todayRecord,
-        punchOut: formattedTimeStr,
-        totalHours: diffHrs,
-        overtime: overtime,
-        status: diffHrs >= halfDayHrs ? 'Present' : 'Half Day',
-        workMode: location,
-        notes: notes
-      });
-      addToast('success', `Punched out successfully at ${formattedTimeStr}. Total working hours: ${formattedDuration}`);
-    } else {
-      addToast('info', `Logged ${action === 'break_start' ? 'Break Start' : 'Break End'} at ${formattedTimeStr}`);
-    }
-
-    onClose();
+    if (await punch(action, location, notes)) onClose();
   };
 
   return (
@@ -222,7 +239,7 @@ const MarkAttendanceModal = ({
           </button>
           <button
             type="submit"
-            disabled={!!todayRecord.punchIn && !!todayRecord.punchOut}
+            disabled={saving || (!!todayRecord.punchIn && !!todayRecord.punchOut)}
             className={`attendance-btn-submit ${(todayRecord.punchIn && todayRecord.punchOut) ? 'disabled' : ''}`}
             style={(todayRecord.punchIn && todayRecord.punchOut) ? {
               opacity: 0.5,
@@ -231,7 +248,7 @@ const MarkAttendanceModal = ({
               boxShadow: 'none'
             } : {}}
           >
-            Submit
+            {saving ? 'Saving…' : 'Submit'}
           </button>
         </div>
       </form>

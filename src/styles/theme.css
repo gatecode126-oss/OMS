@@ -1,0 +1,268 @@
+/* Redesign layer for elements shared by every page. Tokens live in index.css. */
+.app-shell-content h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.03em; }
+.app-shell-content h2 { letter-spacing: -0.02em; }
+.app-shell-content .card { border: 0; border-radius: var(--radius-xl); padding: 22px; }
+.app-shell-content .card:hover { box-shadow: var(--shadow-md); }
+.app-shell-content td,
+.app-shell-content .stat-value,
+.app-shell-content time { font-variant-numeric: tabular-nums; }
+
+label, .input-label { font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--text-primary); }
+thead th { font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text-secondary); }
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select { min-height: 44px; }
+input, select, textarea { border-color: transparent; color: var(--text-primary); }
+:root.light-theme input, :root.light-theme select, :root.light-theme textarea { color: var(--text-primary); }
+:root.light-theme input[type="date"]::-webkit-calendar-picker-indicator { filter: none; }
+
+:focus-visible:not(input, select, textarea) { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Pill buttons everywhere, whatever class name the page gave them */
+.app-shell-layout :is(.btn, [class*="btn-primary"], [class*="btn-secondary"], [class*="btn-danger"], [class*="primary-btn"], [class*="secondary-btn"]) {
+  border-radius: 999px;
+  font-weight: 600;
+}
+.app-shell-layout .btn-md { min-height: 44px; }
+.app-shell-layout .btn-secondary { background: var(--bg-card); color: var(--text-primary); border-color: transparent; box-shadow: var(--shadow-sm); }
+.app-shell-layout .btn-secondary:hover:not(:disabled) { background: var(--bg-elevated); border-color: transparent; }
+
+/* ==========================================================================
+   STAT TILES: solid colour, flat, big number (blue, ink, yellow, sky, green, white)
+   ========================================================================== */
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > * {
+  background: var(--tone-bg) !important;
+  color: var(--tone-ink) !important;
+  border: 0 !important;
+  border-radius: 28px !important;
+  box-shadow: none !important;
+  min-width: 0;
+  --text-primary: var(--tone-ink);
+  --text-secondary: var(--tone-ink);
+  --text-muted: var(--tone-ink);
+  transition: transform 0.2s ease;
+}
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > *::before, :is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > *::after { display: none !important; }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > *:hover { transform: translateY(-2px); }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > :nth-child(6n+1) { --tone-bg: #3D5BD9; --tone-ink: #FFFFFF; --tone-soft: rgba(255, 255, 255, 0.16); }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > :nth-child(6n+2) { --tone-bg: #14151B; --tone-ink: #FFFFFF; --tone-soft: rgba(255, 255, 255, 0.10); }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > :nth-child(6n+3) { --tone-bg: #F2D675; --tone-ink: #17181D; --tone-soft: rgba(23, 24, 29, 0.08); }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > :nth-child(6n+4) { --tone-bg: #C6DCF4; --tone-ink: #17181D; --tone-soft: rgba(255, 255, 255, 0.55); }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > :nth-child(6n+5) { --tone-bg: #7BCBA4; --tone-ink: #17181D; --tone-soft: rgba(255, 255, 255, 0.42); }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > :nth-child(6n) { --tone-bg: #FFFFFF; --tone-ink: #17181D; --tone-soft: #ECEDF0; }
+:root:not(.light-theme) :is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > :nth-child(6n) { --tone-bg: #17181D; --tone-ink: #F4F5F7; --tone-soft: #23242C; }
+:root:not(.light-theme) :is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > :nth-child(6n+2) { --tone-bg: #23242C; }
+
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > * :is(h1, h2, h3, h4, h5, span, p, div, strong, small, b, svg, text) { color: var(--tone-ink) !important; }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > * :is(h2, h3, [class*="value"], [class*="number"], [class*="count"]) { font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > * :is([class*="icon"], [class*="chip"], [class*="badge"], [class*="trend-chip"], [class*="sub-metric-block"], [class*="sub-metric-pill"], [class*="sub-metric-three"]):not(svg, [class*="icon-block"], [class*="sub-metric-block-icon"], [class*="sub-metric-block-text"], [class*="sub-metric-block-val"], [class*="sub-metric-block-lbl"], [class*="sub-metric-pill-"], [class*="sub-metric-three-block-"]) {
+  background: var(--tone-soft) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > * :is([class*="sub-metric-pill-"], [class*="sub-metric-three-block-"], [class*="sub-metric-block-"], [class*="sub-pill-icon"], [class*="sub-three-block-icon"]) { background: transparent !important; }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > * :is(.sub-metric-block, .sub-metric-pill, .sub-metric-three-block) { border-radius: 16px; min-width: 0; flex: 1 1 64px; }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > * :is(.sub-metrics-pills, .sub-metrics-three-blocks, .sub-metrics-employees) { flex-wrap: wrap; }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > * .stat-sparkline path[stroke] { stroke: var(--tone-ink); }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > * .stat-sparkline circle { fill: var(--tone-ink); stroke: transparent; }
+:is(.stats-row, .stat-tiles, .summary-cards-grid, .inactive-emp-stats-grid, .branches-summary, .dept-stats-row, .teams-top-cards, .pm-summary-grid, .pm-kpi-row, .leaders-stats-grid, .att-workmode-strip, .att-kpi-strip, .leaves-kpi-grid, [class*="summaryGrid"], .task-summary-grid, .reports-stats, .analytics-grid, .rp-stats-row, .settings-stats-grid, .security-stats-row, .kpi-metrics-grid) > * .stat-sparkline stop { stop-color: var(--tone-ink); }
+
+.stats-row > .stat-card { padding: 22px; }
+.stats-row > .stat-card .stat-value { font-size: 44px; line-height: 1.05; }
+.stats-row > .stat-card .stat-label { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 600; }
+.stats-row > .stat-card .trend-desc { opacity: 0.8; }
+
+/* ==========================================================================
+   RESPONSIVE: nothing may push a page wider than the screen
+   ========================================================================== */
+.app-shell-main, .app-shell-content, .page-entry-container, .page-entry-container > * { min-width: 0; max-width: 100%; }
+.app-shell-content :is([class*="grid"], [class*="row"], [class*="layout"], [class*="split"]) > *,
+.app-shell-content .card { min-width: 0; }
+.app-shell-content :is(img, canvas, video) { max-width: 100%; }
+/* wide tables scroll inside their own box */
+.app-shell-content :has(> table) { overflow-x: auto; }
+
+.stats-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) !important; }
+
+@media (max-width: 1280px) {
+  .app-shell-content :is(.charts-row, .dashboard-splits) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .app-shell-content h1 { font-size: 1.6rem; }
+  .app-shell-content .card { padding: 16px; }
+  .app-shell-content :is([class*="header"], [class*="toolbar"], [class*="actions"], [class*="filters"], [class*="tabs"]) { flex-wrap: wrap; }
+}
+
+.app-shell-content div:has(> .notif-filter-btn) { flex-wrap: wrap; }
+
+/* Period tabs and segmented controls: white pill track, ink active */
+.app-shell-content [class*="tabs"] :is(button.active, [class*="tab"].active) { background: var(--text-primary) !important; color: var(--bg-card) !important; border-radius: 999px; }
+.app-shell-content [class*="tabs"] button { border-radius: 999px; }
+
+.app-shell-content .teams-top-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); overflow: visible; }
+.app-shell-content .teams-top-cards > * { width: auto; }
+
+/* ==========================================================================
+   DROPDOWNS: themed list. Browsers without base-select keep their native one.
+   ========================================================================== */
+@supports (appearance: base-select) {
+  select:not([multiple], [size]), select:not([multiple], [size])::picker(select) { appearance: base-select; }
+  select:not([multiple], [size]) { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; line-height: 1.2; cursor: pointer; }
+  select::picker-icon {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-left: auto;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+  select:open::picker-icon { transform: translateY(2px) rotate(225deg); }
+
+  ::picker(select) {
+    margin-block: 6px;
+    padding: 6px;
+    min-width: anchor-size(width);
+    max-height: 320px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: var(--bg-card);
+    box-shadow: var(--shadow-xl);
+  }
+  select option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 14px;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  select option:hover, select option:focus-visible { background: var(--bg-elevated); outline: none; }
+  select option:checked { background: var(--text-primary); color: var(--bg-card); font-weight: 600; }
+  select option::checkmark { order: 1; }
+  select option:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+
+/* Shorter dashboard cards */
+.stats-row > .stat-card { padding: 16px 18px; min-height: 0; border-radius: 24px !important; }
+.stats-row > .stat-card .stat-header { margin-bottom: 0; }
+.stats-row > .stat-card .stat-icon-wrapper { width: 34px; height: 34px; border-radius: 12px; }
+.stats-row > .stat-card .stat-value { font-size: 32px; }
+.stats-row > .stat-card .stat-body { gap: 2px; }
+.stats-row > .stat-card .stat-footer { margin-top: 0; }
+.stats-row > .stat-card .stat-sparkline svg { height: 22px; }
+.stats-row > .stat-card :is(.stat-sub-metrics, .sub-metrics-employees, .sub-metrics-pills, .sub-metrics-three-blocks) { margin-top: 10px; padding-top: 10px; gap: 8px; }
+.stats-row > .stat-card :is(.sub-metric-block, .sub-metric-pill, .sub-metric-three-block) { padding: 5px 6px; border-radius: 14px; }
+/* the branch card stacked chip over gauge and made the whole row tall */
+.stats-row > .stat-card .gauge-layout { align-items: center; }
+.stats-row > .stat-card .gauge-right { flex-direction: row; align-items: center; gap: 8px; }
+.stats-row > .stat-card .gauge-right .stat-trend-chip { align-self: center !important; margin-bottom: 0 !important; }
+.stats-row > .stat-card .gauge-container { margin: 0; }
+.stats-row > .stat-card .gauge-layout { flex-direction: row; justify-content: space-between; margin: 0; }
+.stats-row > .stat-card .gauge-left { align-items: flex-start; text-align: left; min-width: 0; }
+.stats-row > .stat-card .gauge-svg { width: 84px; height: 44px; }
+
+/* Small metric boxes inside dashboard widgets */
+.mini-stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; }
+.app-shell-content .mini-stat-row > .mini-stat-card { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 6px; min-width: 0; padding: 12px 14px; text-align: left; border: 0; border-radius: 14px; }
+.app-shell-content .mini-stat-row > .mini-stat-card > span:last-child { margin: 0; font-size: 20px !important; line-height: 1.15; font-weight: 700; font-variant-numeric: tabular-nums; }
+.app-shell-content .mini-stat-row > .mini-stat-card > span:is(.text-warning, .text-success) { color: var(--text-primary) !important; }
+
+/* Inner pages: plain page header, white pill tab tracks */
+.app-shell-layout .app-shell-content :is(.docs-header, .reports-header, .att-page-header, .dept-header-section, .teams-page-header, .kpi-header-glass) { background: transparent !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none; border-radius: 0 !important; padding: 0 !important; }
+.app-shell-layout .app-shell-content :is(.docs-header, .reports-header, .att-page-header, .dept-header-section, .teams-page-header, .kpi-header-glass)::before, .app-shell-layout .app-shell-content :is(.docs-header, .reports-header, .att-page-header, .dept-header-section, .teams-page-header, .kpi-header-glass)::after { display: none; }
+.app-shell-layout .app-shell-content :is(h1, h2.ann-page-title, h2.cal-header-title, h2.title-bold, h2.syne-heading, :is(.docs-header, .reports-header, .att-page-header, .dept-header-section, .teams-page-header, .kpi-header-glass) h2) { font-size: 2.25rem !important; line-height: 1.15; letter-spacing: -0.03em; }
+.app-shell-layout .app-shell-content :is(.rp-tabs-list, .reports-tabs-bar, .att-section-tabs, .tabs-navigation-buttons, .dept-tabs-nav, .teams-page-tabs, .payroll-tabs-list, .notifications-tabs-list, .cal-view-switcher, .kpi-nav-tabs, .tab-buttons-group, .docs-tabs) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; width: fit-content; max-width: 100%; padding: 4px; background: var(--bg-card); border: 0; border-radius: 24px; box-shadow: 0 8px 20px rgba(23, 24, 29, 0.07); }
+.app-shell-layout .app-shell-content :is(.rp-tabs-list, .reports-tabs-bar, .att-section-tabs, .tabs-navigation-buttons, .dept-tabs-nav, .teams-page-tabs, .payroll-tabs-list, .notifications-tabs-list, .cal-view-switcher, .kpi-nav-tabs, .tab-buttons-group, .docs-tabs) > button { min-height: 40px; padding: 0 16px; border: 0 !important; border-radius: 999px !important; background: transparent; box-shadow: none; color: var(--text-secondary); }
+.app-shell-layout .app-shell-content :is(.rp-tabs-list, .reports-tabs-bar, .att-section-tabs, .tabs-navigation-buttons, .dept-tabs-nav, .teams-page-tabs, .payroll-tabs-list, .notifications-tabs-list, .cal-view-switcher, .kpi-nav-tabs, .tab-buttons-group, .docs-tabs) > button:is(.active, [class*="-active"]) { background: var(--text-primary) !important; color: var(--bg-card) !important; }
+.app-shell-layout .app-shell-content :is(.rp-tabs-list, .reports-tabs-bar, .att-section-tabs, .tabs-navigation-buttons, .dept-tabs-nav, .teams-page-tabs, .payroll-tabs-list, .notifications-tabs-list, .cal-view-switcher, .kpi-nav-tabs, .tab-buttons-group, .docs-tabs) > button:is(.active, [class*="-active"]) * { color: inherit !important; }
+.app-shell-layout .app-shell-content :is(.rp-tabs-list, .reports-tabs-bar, .att-section-tabs, .tabs-navigation-buttons, .dept-tabs-nav, .teams-page-tabs, .payroll-tabs-list, .notifications-tabs-list, .cal-view-switcher, .kpi-nav-tabs, .tab-buttons-group, .docs-tabs) > button::after { display: none; }
+@media (max-width: 640px) { .app-shell-layout .app-shell-content :is(h1, h2.ann-page-title, h2.cal-header-title, h2.title-bold, h2.syne-heading, :is(.docs-header, .reports-header, .att-page-header, .dept-header-section, .teams-page-header, .kpi-header-glass) h2) { font-size: 1.6rem !important; } }
+
+/* Dashboard widget buttons */
+.app-shell-content .dashboard-widget .widget-content button { border-radius: 999px; min-height: 42px; }
+.app-shell-layout .app-shell-content .card.tab-bar-card { background: transparent; border: 0; box-shadow: none; border-radius: 0; padding: 0; }
+
+/* Inner pages: filter bars */
+.app-shell-layout .app-shell-content :is(.filters-card, .filters-card-wrapper, .branches-filters, .dept-filters-grid, .teams-filters-box, .kpi-filters-glass, [class*="filterBar"]) { background: var(--bg-card); border: 0; border-radius: 24px; padding: 16px; box-shadow: 0 8px 20px rgba(23, 24, 29, 0.07); backdrop-filter: none; }
+.app-shell-layout .app-shell-content :is(.filters-card, .filters-card-wrapper, .branches-filters, .dept-filters-grid, .teams-filters-box, .kpi-filters-glass, [class*="filterBar"]) :is(select, input:not([type="checkbox"], [type="radio"])) { min-height: 46px; background-color: var(--bg-elevated) !important; border: 1px solid transparent !important; border-radius: 14px !important; box-shadow: none; }
+.app-shell-layout .app-shell-content :is(.filters-card, .filters-card-wrapper, .branches-filters, .dept-filters-grid, .teams-filters-box, .kpi-filters-glass, [class*="filterBar"]) button { min-height: 40px; border-radius: 999px !important; }
+
+/* Inner pages: tables */
+.app-shell-layout .app-shell-content :is(.table-wrapper-card, .dept-table-card, .teams-card, .kpi-section-glass, [class*="tableCard"]) { background: var(--bg-card); border: 0; border-radius: 24px; box-shadow: 0 8px 20px rgba(23, 24, 29, 0.07); backdrop-filter: none; }
+.app-shell-layout .app-shell-content table th { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--bg-elevated) !important; color: var(--text-secondary); font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.app-shell-layout .app-shell-content table td { border: 0 !important; border-bottom: 1px solid var(--bg-elevated) !important; }
+.app-shell-layout .app-shell-content table tbody tr:last-child td { border-bottom: 0 !important; }
+
+/* Status bars sit at the end of the page instead of floating over content */
+.app-shell-layout .app-shell-content :is(.teams-footer-bar, .tasks-footer, [class*="stickyFooter"]) { position: static !important; }
+
+@media (min-width: 641px) and (max-width: 1300px) { .app-shell-layout .app-shell-content .task-summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+
+/* Phone */
+.app-shell-layout .app-shell-content .cal-date-num--today { flex: none; width: 24px; height: 24px; padding: 0; }
+.app-shell-layout .app-shell-content .branches-filters .dept-search-wrap { background: var(--bg-elevated); border: 0; border-radius: 14px; }
+.app-shell-layout .app-shell-content .branches-filters .dept-search-wrap input { background: transparent !important; }
+@media (max-width: 640px) {
+  .app-shell-layout .app-shell-content .reports-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .app-shell-layout .app-shell-content .analytics-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .app-shell-layout .app-shell-content :is(.page-header-row, .reports-header, .docs-header, .cal-page-header, [class*="tableHeaderRow"]),
+  .app-shell-layout .app-shell-content :is(.page-header-row, .reports-header, .docs-header, .cal-page-header, [class*="tableHeaderRow"]) :is(div, .flex-center) { flex-wrap: wrap; max-width: 100%; }
+  .app-shell-layout .app-shell-content :is(.page-header-row, .reports-header, [class*="tableHeaderRow"]) select { min-width: 132px; }
+  .app-shell-layout .app-shell-content :is(.teams-table-exports, .branches-filter-group), .app-shell-layout .app-shell-content div:has(> .teams-table-exports) { flex-wrap: wrap; }
+}
+.topbar-search-trigger .search-icon { position: static; transform: none; }
+@media (max-width: 640px) {
+  .app-shell-layout .app-shell-content .doc-share-row { flex-direction: column !important; } .app-shell-layout .app-shell-content .doc-share-row > .card { box-sizing: border-box; min-width: 0; max-width: 100%; margin: 0; }
+  .app-shell-layout .app-shell-content .grid-2-col { grid-template-columns: minmax(0, 1fr) !important; }
+}
+.app-shell-layout .app-shell-content .docs-header { flex-wrap: wrap; gap: 16px; }
+
+/* Dashboard clock (matches the app's home card) */
+.live-clock { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 18px 18px 18px 24px; border-radius: 28px; background: linear-gradient(135deg, #5670E0, #3348AE); color: #fff; box-shadow: 0 12px 24px rgba(51, 72, 174, 0.28); }
+.app-shell-layout .app-shell-content .live-clock * { color: #fff; }
+.live-clock-date { font-size: 0.85rem; white-space: nowrap; }
+.live-clock-time { font-size: 2.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.app-shell-layout .app-shell-content .live-clock-time span { margin-left: 8px; font-size: 1.125rem; letter-spacing: 0; color: #F2D675; }
+.live-clock-dial { flex: none; width: 100px; height: 100px; display: grid; place-items: center; border-radius: 22px; background: #17181D; }
+@media (max-width: 640px) { .live-clock { width: 100%; gap: 12px; } }
+
+/* Dark theme contrast */
+.app-shell-layout .app-shell-content .recharts-legend-item-text { color: var(--text-secondary) !important; }
+:root:not(.light-theme) .app-shell-layout .app-shell-content :is(.badge-info, .settings-nav-item.active, .settings-nav-item.active span) { color: #AFC0F8; }
+:root:not(.light-theme) .app-shell-layout .app-shell-content .btn-outline { color: var(--text-primary); }
+.app-shell-layout .app-shell-content .status-tab-badge.bg-var-warning { color: #17181D; }
+.dashboard-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.dashboard-top-row > .live-clock { margin-left: auto; }
+
+/* Dashboard spacing: one 16px rhythm under the header */
+.app-shell-layout .app-shell-content .emp-dashboard-container { gap: 16px; padding-top: 8px; }
+.app-shell-layout .app-shell-content .emp-header h1 { margin: 2px 0 !important; }
+.dashboard-top-row:empty { display: none; }
+.app-shell-layout .app-shell-content .emp-dashboard-container :is(.summary-cards-grid, .columns-grid, .left-column, .right-column, .flex-column.gap-5) { gap: 16px; }
+.app-shell-layout .app-shell-content .emp-dashboard-container > * { margin-top: 0; }
+.app-shell-layout .app-shell-content .live-clock { gap: 24px; padding: 12px 12px 12px 22px; border-radius: 24px; }
+.app-shell-layout .app-shell-content .live-clock-time { font-size: 2.125rem; }
+.app-shell-layout .app-shell-content .live-clock-dial { width: 84px; height: 84px; border-radius: 18px; }
+.app-shell-layout .app-shell-content .live-clock-dial svg { width: 74px; height: 74px; }
+@media (max-width: 640px) { .app-shell-layout .app-shell-content .live-clock { gap: 12px; } }
+
+/* Slide to punch */
+.punch-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.punch-row > select { height: 56px; width: 110px; border: 0; border-radius: 999px; padding: 0 16px; background: var(--bg-elevated); color: var(--text-primary); font-weight: 600; }
+@media (max-width: 640px) { .punch-row > select { width: 100%; } }
+.punch-slider { position: relative; flex: 1 1 220px; height: 56px; border-radius: 999px; background: var(--bg-elevated); user-select: none; }
+.punch-slider-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 56px; font-size: 0.9rem; font-weight: 700; color: var(--text-primary); pointer-events: none; }
+.app-shell-layout .app-shell-content .punch-row .punch-slider-knob { position: absolute; top: 4px; left: 4px; width: 48px; height: 48px; min-height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #3D5BD9; color: #fff; cursor: grab; touch-action: none; }
+.app-shell-layout .app-shell-content .punch-row .punch-slider.is-out .punch-slider-knob { background: #BB4444; }
+.app-shell-layout .app-shell-content .punch-row .punch-slider.is-done .punch-slider-knob { background: #7BCBA4; color: #17181D; cursor: default; }

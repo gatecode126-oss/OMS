@@ -59,7 +59,7 @@
 
 .nav-tab-btn:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(127, 127, 140, 0.03);
 }
 
 .nav-tab-btn.active {
@@ -91,7 +91,7 @@
   height: 300px;
   gap: var(--space-3);
   color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(127, 127, 140, 0.02);
   border: 1px dashed var(--border-color);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
@@ -106,7 +106,7 @@
 }
 
 .metric-card-glass {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(127, 127, 140, 0.03);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
@@ -117,7 +117,7 @@
 .metric-card-glass:hover {
   border-color: var(--border-color-dark);
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(127, 127, 140, 0.05);
 }
 
 .card-top {
@@ -158,7 +158,7 @@
 }
 
 .kpi-section-glass {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(127, 127, 140, 0.02);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
@@ -182,14 +182,14 @@
   justify-content: space-between;
   align-items: center;
   padding: var(--space-3) var(--space-4);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(127, 127, 140, 0.02);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   transition: var(--transition-all);
 }
 
 .list-item-cycle:hover, .list-item-employee:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(127, 127, 140, 0.04);
 }
 
 .list-item-cycle h5, .list-item-employee h5 {
@@ -210,7 +210,7 @@
 
 .rating-text {
   font-size: 0.75rem;
-  background: rgba(255,255,255,0.05);
+  background: rgba(127, 127, 140, 0.05);
   padding: 2px 8px;
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
@@ -274,7 +274,7 @@
 
 /* Tables styling */
 .kpi-table-glass {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(127, 127, 140, 0.02);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -292,7 +292,7 @@
 }
 
 .kpi-table-glass th {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(127, 127, 140, 0.03);
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -316,7 +316,7 @@
 
 .version-badge-small {
   font-size: 0.65rem;
-  background: rgba(255,255,255,0.06);
+  background: rgba(127, 127, 140, 0.06);
   padding: 1px 4px;
   border-radius: 2px;
   margin-left: 4px;
@@ -342,7 +342,7 @@
 .progress-bar-container {
   width: 100px;
   height: 16px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(127, 127, 140, 0.05);
   border-radius: var(--radius-sm);
   overflow: hidden;
   position: relative;
@@ -366,7 +366,7 @@
 
 /* Forms styling */
 .kpi-form-glass {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(127, 127, 140, 0.02);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
@@ -421,7 +421,7 @@
   grid-template-columns: 2fr 1fr 1fr 1.5fr 2fr auto;
   gap: var(--space-3);
   align-items: end;
-  background: rgba(255, 255, 255, 0.01);
+  background: rgba(127, 127, 140, 0.01);
   padding: var(--space-3);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
@@ -441,7 +441,7 @@
 .validation-bar {
   margin-top: var(--space-5);
   padding: var(--space-3);
-  background: rgba(255,255,255,0.02);
+  background: rgba(127, 127, 140, 0.02);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   font-size: 0.875rem;
@@ -453,7 +453,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: var(--space-5);
-  background: rgba(255,255,255,0.02);
+  background: rgba(127, 127, 140, 0.02);
   border: 1px solid var(--border-color);
   padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-lg);
@@ -475,7 +475,7 @@
 }
 
 .spreadsheet-container-glass {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(127, 127, 140, 0.02);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   overflow-x: auto;
@@ -493,7 +493,7 @@
 }
 
 .spreadsheet-container-glass th {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(127, 127, 140, 0.03);
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -503,7 +503,7 @@
 .sticky-col {
   position: sticky;
   left: 0;
-  background: #111827; /* matches var(--bg-card) */
+  background: var(--bg-card); /* matches var(--bg-card) */
   z-index: 2;
   border-right: 1px solid var(--border-color-dark);
 }
@@ -516,12 +516,12 @@
 }
 
 .employee-cell-name:hover {
-  background: rgba(255,255,255,0.05) !important;
+  background: rgba(127, 127, 140, 0.05) !important;
 }
 
 .spreadsheet-input {
   width: 80px;
-  background: rgba(255,255,255,0.05);
+  background: rgba(127, 127, 140, 0.05);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   padding: 4px 8px;
@@ -572,7 +572,7 @@
   top: 0;
   bottom: 0;
   width: 420px;
-  background: rgba(17, 24, 39, 0.95);
+  background: var(--bg-card);
   backdrop-filter: blur(16px);
   border-left: 1px solid var(--border-color-dark);
   z-index: 101;
@@ -599,7 +599,7 @@
 }
 
 .drawer-attr-card {
-  background: rgba(255,255,255,0.02);
+  background: rgba(127, 127, 140, 0.02);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: var(--space-3);
@@ -614,7 +614,7 @@
 
 .type-tag {
   font-size: 0.65rem;
-  background: rgba(255,255,255,0.06);
+  background: rgba(127, 127, 140, 0.06);
   padding: 1px 6px;
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
@@ -681,7 +681,7 @@
 }
 
 .my-kpi-card-glass {
-  background: rgba(255,255,255,0.03);
+  background: rgba(127, 127, 140, 0.03);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
@@ -750,7 +750,7 @@
 
 .score-visual-track {
   height: 10px;
-  background: rgba(255,255,255,0.05);
+  background: rgba(127, 127, 140, 0.05);
   border-radius: var(--radius-full);
   overflow: hidden;
 }
@@ -769,7 +769,7 @@
 }
 
 .kpi-chart-card-glass {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(127, 127, 140, 0.02);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
@@ -833,7 +833,7 @@
 }
 
 .perspective-select {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(127, 127, 140, 0.05);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 6px 12px;
@@ -851,13 +851,13 @@
 }
 
 .perspective-select option {
-  background: #111827;
+  background: var(--bg-card);
   color: #fff;
 }
 
 /* ===== EXPORT MODAL ===== */
 .btn-outline-export {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(127, 127, 140, 0.04);
   border: 1px solid rgba(219, 39, 119, 0.35);
   color: #db2777;
   padding: 8px 16px;
@@ -890,7 +890,7 @@
 }
 
 .export-modal-container {
-  background: rgba(17, 24, 39, 0.92);
+  background: var(--bg-card);
   backdrop-filter: blur(24px);
   border: 1px solid rgba(219, 39, 119, 0.2);
   border-radius: var(--radius-xl, 16px);
@@ -901,7 +901,7 @@
   box-shadow:
     0 24px 64px rgba(0, 0, 0, 0.5),
     0 0 48px rgba(219, 39, 119, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    inset 0 1px 0 rgba(127, 127, 140, 0.05);
   animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -915,7 +915,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 20px 24px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(127, 127, 140, 0.06);
 }
 
 .export-modal-title {
@@ -988,8 +988,8 @@
 }
 
 .format-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(127, 127, 140, 0.03);
+  border: 1px solid rgba(127, 127, 140, 0.08);
   border-radius: var(--radius-lg, 12px);
   padding: 16px 10px;
   cursor: pointer;
@@ -1002,8 +1002,8 @@
 }
 
 .format-card:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(127, 127, 140, 0.06);
+  border-color: rgba(127, 127, 140, 0.15);
   transform: translateY(-1px);
 }
 
@@ -1042,8 +1042,8 @@
 }
 
 .export-input {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(127, 127, 140, 0.04);
+  border: 1px solid rgba(127, 127, 140, 0.1);
   border-radius: var(--radius-md);
   padding: 9px 12px;
   color: var(--text-primary);
@@ -1060,7 +1060,7 @@
 }
 
 .export-input option {
-  background: #111827;
+  background: var(--bg-card);
   color: #fff;
 }
 
@@ -1076,8 +1076,8 @@
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(127, 127, 140, 0.02);
+  border: 1px solid rgba(127, 127, 140, 0.06);
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: var(--transition-all);
@@ -1086,8 +1086,8 @@
 }
 
 .export-toggle-item:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(127, 127, 140, 0.05);
+  border-color: rgba(127, 127, 140, 0.12);
 }
 
 .export-toggle-item input[type="checkbox"] {
@@ -1115,7 +1115,7 @@
   justify-content: flex-end;
   gap: 10px;
   padding: 16px 24px 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(127, 127, 140, 0.06);
 }
 
 .export-btn-glow {

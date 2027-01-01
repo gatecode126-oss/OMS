@@ -76,7 +76,7 @@ const TodayTasksWidget = ({
       </div>
       <div className="widget-content flex-column gap-4">
         {/* Statistics Row */}
-        <div className="summary-cards-grid" style={{ gridTemplateColumns: 'repeat(5, 1fr)', gap: '8px' }}>
+        <div className="mini-stat-row">
           <div className="mini-stat-card" style={{ padding: '8px' }}>
             <span className="text-xs text-text-muted block">Assigned</span>
             <span className="bold-text text-sm block mt-1">{totalAssigned}</span>

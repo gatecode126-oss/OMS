@@ -6,8 +6,9 @@ import NotificationPanel from './NotificationPanel';
 import NotificationDrawer from './NotificationDrawer';
 import './NotificationComponents.css';
 
-const NotificationBell = () => {
+const NotificationBell = ({ calendar, calendarDot = false, onCalendarTab }) => {
   const [panelOpen, setPanelOpen] = useState(false);
+  const [tab, setTab] = useState('notifications');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [isRinging, setIsRinging] = useState(false);
   
@@ -88,6 +89,19 @@ const NotificationBell = () => {
     }
   }, [markAllNotificationsRead]);
 
+  const selectTab = (next) => {
+    setTab(next);
+    onCalendarTab?.(next === 'calendar');
+  };
+
+  // The calendar only loads while its tab is showing
+  useEffect(() => {
+    if (!panelOpen) {
+      setTab('notifications');
+      onCalendarTab?.(false);
+    }
+  }, [panelOpen]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // ── CLICK OUTSIDE ────────────────────────────────────────────────────────
   useEffect(() => {
     const clickOutside = (e) => {
@@ -129,10 +143,22 @@ const NotificationBell = () => {
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}
+        {unreadCount === 0 && calendarDot && <span className="notif-event-dot" aria-hidden="true" />}
       </button>
 
       {panelOpen && (
         <NotificationPanel
+          tabs={calendar && (
+            <div className="notif-tabs" role="tablist">
+              {[['notifications', 'Notifications'], ['calendar', 'Calendar']].map(([id, label]) => (
+                <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => selectTab(id)}>
+                  {label}
+                  {id === 'calendar' && calendarDot && <span className="notif-event-dot inline" />}
+                </button>
+              ))}
+            </div>
+          )}
+          alt={tab === 'calendar' ? calendar?.(() => setPanelOpen(false)) : null}
           notifications={allNotifications.slice(0, 10)}
           onMarkAllRead={handleMarkAllRead}
           onClose={() => setPanelOpen(false)}

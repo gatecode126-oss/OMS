@@ -57,7 +57,7 @@ const ActiveProjectsWidget = ({
       </div>
       <div className="widget-content flex-column gap-4">
         {/* Statistics Row */}
-        <div className="summary-cards-grid" style={{ gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px' }}>
+        <div className="mini-stat-row">
           <div className="mini-stat-card">
             <span className="text-xs text-text-muted block">Active</span>
             <span className="bold-text text-sm block mt-1">{activeProjects.length}</span>

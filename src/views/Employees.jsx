@@ -186,13 +186,13 @@ const addressToString = (addr) => {
 // ─── Attendance Status Badge ─────────────────────────────────────────────────
 const AttBadge = ({ status }) => {
   const map = {
-    'Present': { cls: 'att-present', label: '✅ Present' },
-    'Absent': { cls: 'att-absent', label: '❌ Absent' },
-    'On Leave': { cls: 'att-leave', label: '🌴 On Leave' },
-    'Leave': { cls: 'att-leave', label: '🌴 On Leave' },
-    'Late': { cls: 'att-late', label: '🕐 Late' },
-    'Work From Home': { cls: 'att-wfh', label: '🏠 WFH' },
-    'WFH': { cls: 'att-wfh', label: '🏠 WFH' },
+    'Present': { cls: 'att-present', label: 'Present' },
+    'Absent': { cls: 'att-absent', label: 'Absent' },
+    'On Leave': { cls: 'att-leave', label: 'On Leave' },
+    'Leave': { cls: 'att-leave', label: 'On Leave' },
+    'Late': { cls: 'att-late', label: 'Late' },
+    'Work From Home': { cls: 'att-wfh', label: 'WFH' },
+    'WFH': { cls: 'att-wfh', label: 'WFH' },
     'Overtime': { cls: 'att-ot', label: '⏰ Overtime' },
   };
   const cfg = map[status] || { cls: 'att-absent', label: status || '—' };
@@ -2246,15 +2246,15 @@ const Employees = () => {
             </div>
             <div className="att-metric-list">
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', marginBottom: '12px' }}>
-                <div style={{ background: 'rgba(255,255,255,0.02)', padding: '6px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)', textAlign: 'center' }}>
+                <div style={{ background: 'rgba(127, 127, 140, 0.02)', padding: '6px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)', textAlign: 'center' }}>
                   <span style={{ display: 'block', fontSize: '0.65rem', color: 'var(--text-muted)' }}>Monthly</span>
                   <strong style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>{avgMonthlyScore}/100</strong>
                 </div>
-                <div style={{ background: 'rgba(255,255,255,0.02)', padding: '6px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)', textAlign: 'center' }}>
+                <div style={{ background: 'rgba(127, 127, 140, 0.02)', padding: '6px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)', textAlign: 'center' }}>
                   <span style={{ display: 'block', fontSize: '0.65rem', color: 'var(--text-muted)' }}>Quarterly</span>
                   <strong style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>{avgQuarterlyScore}/100</strong>
                 </div>
-                <div style={{ background: 'rgba(255,255,255,0.02)', padding: '6px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)', textAlign: 'center' }}>
+                <div style={{ background: 'rgba(127, 127, 140, 0.02)', padding: '6px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)', textAlign: 'center' }}>
                   <span style={{ display: 'block', fontSize: '0.65rem', color: 'var(--text-muted)' }}>Annual</span>
                   <strong style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>{avgAnnualScore}/100</strong>
                 </div>
@@ -2264,7 +2264,7 @@ const Employees = () => {
                   <span>Global Rating</span>
                   <Badge variant={globalRatingLabel === 'Outstanding' || globalRatingLabel === 'Excellent' ? 'success' : 'warning'}>{globalRatingLabel}</Badge>
                 </div>
-                <div style={{ marginTop: '4px', borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '6px' }}>
+                <div style={{ marginTop: '4px', borderTop: '1px solid rgba(127, 127, 140, 0.04)', paddingTop: '6px' }}>
                   <span style={{ fontWeight: 600, fontSize: '0.75rem', color: 'var(--text-primary)', display: 'block', marginBottom: '4px' }}>Feedback Summary</span>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', fontSize: '0.6875rem' }}>
                     <div style={{ color: 'var(--text-secondary)', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }} title={managerFeedback}><strong>Manager:</strong> "{managerFeedback}"</div>
@@ -2636,7 +2636,7 @@ const Employees = () => {
               <span className="hover-card-value" style={{ color: 'var(--text-secondary)', fontWeight: 600 }}>
                 {(() => {
                   const att = getTodayAttendance(hoveredEmp.id);
-                  return (att && att.punchIn && att.punchIn !== '--:--') ? `Punched In ✅ at ${att.punchIn}` : 'Not Punched ⚠️';
+                  return (att && att.punchIn && att.punchIn !== '--:--') ? `Punched In at ${att.punchIn}` : 'Not Punched ⚠️';
                 })()}
               </span>
             </div>
@@ -2876,14 +2876,14 @@ const Employees = () => {
                     <label>{FIELD_LABELS.name} *</label>
                     <input type="text" placeholder="e.g. Vikram Singh" value={formData.name} onChange={e => { const val = e.target.value.replace(/[^\p{L}\s]/gu, ''); setFormData(p => ({ ...p, name: val })); }} required />
                     {formData.name && formData.name.trim().length < 2 && (
-                      <span className="field-error-msg">⚠️ Name must be at least 2 characters.</span>
+                      <span className="field-error-msg">Name must be at least 2 characters.</span>
                     )}
                   </div>
                   <div className="form-field">
                     <label>{FIELD_LABELS.dob}</label>
                     <input type="date" value={formData.dob} onChange={e => setFormData(p => ({ ...p, dob: e.target.value }))} />
                     {formData.dob && !isOldEnough(formData.dob) && (
-                      <span className="field-error-msg">⚠️ Employee must be at least 18 years old.</span>
+                      <span className="field-error-msg">Employee must be at least 18 years old.</span>
                     )}
                   </div>
                   <div className="form-field"><label>{FIELD_LABELS.gender}</label><select value={formData.gender} onChange={e => setFormData(p => ({ ...p, gender: e.target.value }))}><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
@@ -2891,34 +2891,34 @@ const Employees = () => {
                     <label>{FIELD_LABELS.phone} *</label>
                     <input type="text" placeholder="e.g. 9876543210" value={formData.phone} onChange={e => { const val = e.target.value.replace(/\D/g, '').slice(0, 10); setFormData(p => ({ ...p, phone: val })); }} required />
                     {formData.phone && !isValidPhone(formData.phone) && (
-                      <span className="field-error-msg">⚠️ Number must start with 7, 8, or 9 and contain exactly 10 digits.</span>
+                      <span className="field-error-msg">Number must start with 7, 8, or 9 and contain exactly 10 digits.</span>
                     )}
                     {dupPhone && (
-                      <span className="field-error-msg">⚠️ Duplicate Mobile: Phone number already in use.</span>
+                      <span className="field-error-msg">Duplicate Mobile: Phone number already in use.</span>
                     )}
                   </div>
                   <div className="form-field">
                     <label>{FIELD_LABELS.alternatePhone}</label>
                     <input type="text" placeholder="e.g. 9876543211" value={formData.alternatePhone || ''} onChange={e => { const val = e.target.value.replace(/\D/g, '').slice(0, 10); setFormData(p => ({ ...p, alternatePhone: val })); }} />
                     {formData.alternatePhone && !isValidPhone(formData.alternatePhone) && (
-                      <span className="field-error-msg">⚠️ Number must start with 7, 8, or 9 and contain exactly 10 digits.</span>
+                      <span className="field-error-msg">Number must start with 7, 8, or 9 and contain exactly 10 digits.</span>
                     )}
                   </div>
                   <div className="form-field">
                     <label>{FIELD_LABELS.email} *</label>
                     <input type="email" placeholder="vikram@company.com" value={formData.email} onChange={e => setFormData(p => ({ ...p, email: e.target.value }))} required />
                     {formData.email && !isValidEmail(formData.email) && (
-                      <span className="field-error-msg">⚠️ Please enter a valid email format.</span>
+                      <span className="field-error-msg">Please enter a valid email format.</span>
                     )}
                     {dupEmail && (
-                      <span className="field-error-msg">⚠️ Duplicate Email: Already registered to another employee.</span>
+                      <span className="field-error-msg">Duplicate Email: Already registered to another employee.</span>
                     )}
                   </div>
                   <div className="form-field">
                     <label>{FIELD_LABELS.personalEmail}</label>
                     <input type="email" placeholder="vikram@gmail.com" value={formData.personalEmail || ''} onChange={e => setFormData(p => ({ ...p, personalEmail: e.target.value }))} />
                     {formData.personalEmail && !isValidEmail(formData.personalEmail) && (
-                      <span className="field-error-msg">⚠️ Please enter a valid email format.</span>
+                      <span className="field-error-msg">Please enter a valid email format.</span>
                     )}
                   </div>
                   <div className="form-field"><label>{FIELD_LABELS.bloodGroup}</label><select value={formData.bloodGroup || ''} onChange={e => setFormData(p => ({ ...p, bloodGroup: e.target.value }))}><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
@@ -2963,7 +2963,7 @@ const Employees = () => {
                     <label>{FIELD_LABELS.zipCode}</label>
                     <input type="text" placeholder="e.g. 302017" value={formData.zipCode || ''} onChange={e => handleZipCodeChange(e.target.value)} />
                     {formData.zipCode && !isValidZipCode(formData.zipCode) && (
-                      <span className="field-error-msg">⚠️ Must contain exactly 6 digits.</span>
+                      <span className="field-error-msg">Must contain exactly 6 digits.</span>
                     )}
                   </div>
                   <div className="form-field"><label>{FIELD_LABELS.city}</label><input type="text" placeholder="e.g. Jaipur" value={formData.city || ''} onChange={e => setFormData(p => ({ ...p, city: e.target.value }))} /></div>
@@ -2977,14 +2977,14 @@ const Employees = () => {
                     <label>{FIELD_LABELS.emergencyContactPhone}</label>
                     <input type="text" placeholder="e.g. 9876543211" value={formData.emergencyContactPhone || ''} onChange={e => { const val = e.target.value.replace(/\D/g, '').slice(0, 10); setFormData(p => ({ ...p, emergencyContactPhone: val })); }} />
                     {formData.emergencyContactPhone && !isValidPhone(formData.emergencyContactPhone) && (
-                      <span className="field-error-msg">⚠️ Number must start with 7, 8, or 9 and contain exactly 10 digits.</span>
+                      <span className="field-error-msg">Number must start with 7, 8, or 9 and contain exactly 10 digits.</span>
                     )}
                   </div>
                   <div className="form-field">
                     <label>{FIELD_LABELS.emergencyContactPhoneAlt}</label>
                     <input type="text" placeholder="e.g. 9876543212" value={formData.emergencyContactPhoneAlt || ''} onChange={e => { const val = e.target.value.replace(/\D/g, '').slice(0, 10); setFormData(p => ({ ...p, emergencyContactPhoneAlt: val })); }} />
                     {formData.emergencyContactPhoneAlt && !isValidPhone(formData.emergencyContactPhoneAlt) && (
-                      <span className="field-error-msg">⚠️ Number must start with 7, 8, or 9 and contain exactly 10 digits.</span>
+                      <span className="field-error-msg">Number must start with 7, 8, or 9 and contain exactly 10 digits.</span>
                     )}
                   </div>
                   <div className="form-field"><label>{FIELD_LABELS.emergencyContactRelation}</label><select value={formData.emergencyContactRelation || ''} onChange={e => setFormData(p => ({ ...p, emergencyContactRelation: e.target.value }))}><option value="">Select</option><option>Spouse</option><option>Parent</option><option>Sibling</option><option>Friend</option><option>Relative</option><option>Other</option></select></div>
@@ -3004,7 +3004,7 @@ const Employees = () => {
                       {formMode === 'add' ? (
                         <div style={{
                           display: 'flex', alignItems: 'center', gap: '8px',
-                          background: 'var(--bg-secondary, #1e293b)',
+                          background: 'var(--bg-secondary, var(--bg-elevated))',
                           border: '1px dashed var(--border-color, #334155)',
                           borderRadius: '8px', padding: '10px 14px',
                           color: 'var(--text-muted, #94a3b8)', fontSize: '13px'
@@ -3026,7 +3026,7 @@ const Employees = () => {
                         <label>{FIELD_LABELS.designation} *</label>
                         <input type="text" placeholder="e.g. Senior Software Engineer" value={formData.designation} onChange={e => setFormData(p => ({ ...p, designation: e.target.value }))} required />
                         {formData.designation && formData.designation.trim().length < 2 && (
-                          <span className="field-error-msg">⚠️ Designation must be at least 2 characters.</span>
+                          <span className="field-error-msg">Designation must be at least 2 characters.</span>
                         )}
                       </div>
                     )}
@@ -3165,28 +3165,28 @@ const Employees = () => {
                       <label>{FIELD_LABELS.bankName}</label>
                       <input type="text" placeholder="e.g. HDFC Bank" value={formData.bankName || ''} onChange={e => { const val = e.target.value.replace(/[^a-zA-Z\s]/g, ''); setFormData(p => ({ ...p, bankName: val })); }} />
                       {invalidBankName && (
-                        <span className="field-error-msg">⚠️ Must contain only letters and spaces.</span>
+                        <span className="field-error-msg">Must contain only letters and spaces.</span>
                       )}
                     </div>
                     <div className="form-field">
                       <label>{FIELD_LABELS.bankAccountNumber}</label>
                       <input type="text" placeholder="e.g. 501002348271" value={formData.bankAccountNumber || ''} onChange={e => { const val = e.target.value.replace(/\D/g, '').slice(0, 18); setFormData(p => ({ ...p, bankAccountNumber: val })); }} />
                       {invalidBankAccountVal && (
-                        <span className="field-error-msg">⚠️ Must be digits only and between 9 and 18 characters.</span>
+                        <span className="field-error-msg">Must be digits only and between 9 and 18 characters.</span>
                       )}
                     </div>
                     <div className="form-field">
                       <label>{FIELD_LABELS.bankIfscCode}</label>
                       <input type="text" placeholder="e.g. HDFC0000123" value={formData.bankIfscCode || ''} onChange={e => { const val = e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 11); setFormData(p => ({ ...p, bankIfscCode: val })); }} />
                       {invalidIfscVal && (
-                        <span className="field-error-msg">⚠️ Must be 11 characters in format: ABCD0123456.</span>
+                        <span className="field-error-msg">Must be 11 characters in format: ABCD0123456.</span>
                       )}
                     </div>
                     <div className="form-field">
                       <label>{FIELD_LABELS.bankUpiId}</label>
                       <input type="text" placeholder="e.g. employee@okhdfc" value={formData.bankUpiId || ''} onChange={e => { const val = e.target.value.replace(/[^a-zA-Z0-9.\-_@]/g, ''); setFormData(p => ({ ...p, bankUpiId: val })); }} />
                       {invalidUpiVal && (
-                        <span className="field-error-msg">⚠️ Must be in a valid format (e.g. name@upi).</span>
+                        <span className="field-error-msg">Must be in a valid format (e.g. name@upi).</span>
                       )}
                     </div>
                   </div>
@@ -3203,17 +3203,17 @@ const Employees = () => {
                     <label>{FIELD_LABELS.username}</label>
                     <input type="text" placeholder="e.g. vikram.singh" value={formData.username || ''} onChange={e => setFormData(p => ({ ...p, username: e.target.value }))} />
                     {formData.username && formData.username.trim().length < 3 && (
-                      <span className="field-error-msg">⚠️ Must be at least 3 characters.</span>
+                      <span className="field-error-msg">Must be at least 3 characters.</span>
                     )}
                     {dupUsername && (
-                      <span className="field-error-msg">⚠️ Duplicate Username: Already registered to another employee.</span>
+                      <span className="field-error-msg">Duplicate Username: Already registered to another employee.</span>
                     )}
                   </div>
                   <div className="form-field">
                     <label>{FIELD_LABELS.officialEmail}</label>
                     <input type="email" placeholder="vikram@company.io" value={formData.officialEmail || ''} onChange={e => setFormData(p => ({ ...p, officialEmail: e.target.value }))} />
                     {formData.officialEmail && !isValidEmail(formData.officialEmail) && (
-                      <span className="field-error-msg">⚠️ Please enter a valid email format.</span>
+                      <span className="field-error-msg">Please enter a valid email format.</span>
                     )}
                   </div>
                   <div className="form-field">
@@ -3236,12 +3236,12 @@ const Employees = () => {
                       </button>
                     </div>
                     {invalidPass && (
-                      <span className="field-error-msg">⚠️ Must be between 8 and 12 characters.</span>
+                      <span className="field-error-msg">Must be between 8 and 12 characters.</span>
                     )}
                     {formData.password && formData.password !== '••••••••' && (
                       <div className="password-strength-bar">
                         <div className={`pw-bar-fill pw-${formData.password.length < 6 ? 'weak' : formData.password.length < 10 ? 'medium' : 'strong'}`} style={{ width: `${Math.min(100, formData.password.length * 10)}%` }} />
-                        <span className={`pw-label pw-label-${formData.password.length < 6 ? 'weak' : formData.password.length < 10 ? 'medium' : 'strong'}`}>{formData.password.length < 6 ? '🔴 Weak' : formData.password.length < 10 ? '🟡 Medium' : '🟢 Strong'}</span>
+                        <span className={`pw-label pw-label-${formData.password.length < 6 ? 'weak' : formData.password.length < 10 ? 'medium' : 'strong'}`}>{formData.password.length < 6 ? 'Weak' : formData.password.length < 10 ? 'Medium' : 'Strong'}</span>
                       </div>
                     )}
                   </div>
@@ -3264,8 +3264,8 @@ const Employees = () => {
                         {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                       </button>
                     </div>
-                    {formData.confirmPassword && formData.confirmPassword !== formData.password && <span style={{ fontSize: '0.75rem', color: 'var(--color-danger)', marginTop: '4px', display: 'block' }}>⚠ Passwords do not match</span>}
-                    {formData.confirmPassword && formData.confirmPassword === formData.password && formData.confirmPassword.length > 0 && <span style={{ fontSize: '0.75rem', color: 'var(--color-success)', marginTop: '4px', display: 'block' }}>✓ Passwords match</span>}
+                    {formData.confirmPassword && formData.confirmPassword !== formData.password && <span style={{ fontSize: '0.75rem', color: 'var(--color-danger)', marginTop: '4px', display: 'block' }}>Passwords do not match</span>}
+                    {formData.confirmPassword && formData.confirmPassword === formData.password && formData.confirmPassword.length > 0 && <span style={{ fontSize: '0.75rem', color: 'var(--color-success)', marginTop: '4px', display: 'block' }}>Passwords match</span>}
                   </div>
                 </div>
               </div>
@@ -3307,10 +3307,10 @@ const Employees = () => {
                         }}
                         disabled={isWfh}
                       >
-                        <option value="Morning Shift">🌅 Morning Shift</option>
-                        <option value="Evening Shift">🌆 Evening Shift</option>
-                        <option value="Night Shift">🌙 Night Shift</option>
-                        <option value="Flexible Shift">🔄 Flexible Shift</option>
+                        <option value="Morning Shift">Morning Shift</option>
+                        <option value="Evening Shift">Evening Shift</option>
+                        <option value="Night Shift">Night Shift</option>
+                        <option value="Flexible Shift">Flexible Shift</option>
                       </select>
                     </div>
                     {!isWfh && formData.shiftType !== 'Flexible Shift' && (
@@ -3326,7 +3326,7 @@ const Employees = () => {
                           }}
                         />
                         {invalidShiftTiming && (
-                          <span className="field-error-msg">⚠️ Must match format: HH:MM AM - HH:MM PM (e.g., 09:30 AM - 06:00 PM).</span>
+                          <span className="field-error-msg">Must match format: HH:MM AM - HH:MM PM (e.g., 09:30 AM - 06:00 PM).</span>
                         )}
                       </div>
                     )}
@@ -3450,14 +3450,14 @@ const Employees = () => {
                     <label>PAN Number</label>
                     <input type="text" placeholder="ABCDE1234F" value={formData.panNumber || ''} onChange={e => { const val = e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 10); setFormData(p => ({ ...p, panNumber: val })); }} maxLength={10} />
                     {invalidPanVal && (
-                      <span className="field-error-msg">⚠️ Must match standard 10 alphanumeric format (e.g., ABCDE1234F).</span>
+                      <span className="field-error-msg">Must match standard 10 alphanumeric format (e.g., ABCDE1234F).</span>
                     )}
                   </div>
                   <div className="form-field">
                     <label>Aadhaar Number</label>
                     <input type="text" placeholder="e.g. 123456789012" value={formData.aadhaarNumber || ''} onChange={e => { const val = e.target.value.replace(/\D/g, '').slice(0, 12); setFormData(p => ({ ...p, aadhaarNumber: val })); }} maxLength={12} />
                     {invalidAadhaarVal && (
-                      <span className="field-error-msg">⚠️ Must contain exactly 12 digits.</span>
+                      <span className="field-error-msg">Must contain exactly 12 digits.</span>
                     )}
                   </div>
                 </div>
@@ -3522,9 +3522,9 @@ const Employees = () => {
                             </div>
                           )}
                         </div>
-                        {isInvalid && <span className="doc-error-msg">❌ Invalid format. Use {imgOnly.includes(key) ? 'JPG, PNG' : 'PDF, JPG, PNG, DOCX'}</span>}
+                        {isInvalid && <span className="doc-error-msg">Invalid format. Use {imgOnly.includes(key) ? 'JPG, PNG' : 'PDF, JPG, PNG, DOCX'}</span>}
                         {required && (key === 'aadhaar' ? missingAadhaarDoc : key === 'pan' ? missingPanDoc : key === 'resume' ? missingResumeDoc : false) && (
-                          <span className="doc-error-msg" style={{ color: 'var(--color-warning)' }}>⚠️ Upload required to proceed.</span>
+                          <span className="doc-error-msg" style={{ color: 'var(--color-warning)' }}>Upload required to proceed.</span>
                         )}
                       </div>
                     );
@@ -3597,9 +3597,9 @@ const Employees = () => {
               <div className="cred-row"><span>Role</span><strong>{createdEmpInfo.role}</strong></div>
             </div>
             <div className="success-modal-actions">
-              <button className="success-btn success-btn-primary" onClick={() => { addToast('success', `Welcome email queued for ${createdEmpInfo.workEmail}`); setCreatedEmpInfo(null); }}>📧 Send Welcome Email</button>
-              <button className="success-btn" onClick={() => { setIdCardEmployee(createdEmpInfo); setShowIdCard(true); setCreatedEmpInfo(null); }}>🪪 Download ID Card</button>
-              <button className="success-btn success-btn-ghost" onClick={() => setCreatedEmpInfo(null)}>✕ Close</button>
+              <button className="success-btn success-btn-primary" onClick={() => { addToast('success', `Welcome email queued for ${createdEmpInfo.workEmail}`); setCreatedEmpInfo(null); }}>Send Welcome Email</button>
+              <button className="success-btn" onClick={() => { setIdCardEmployee(createdEmpInfo); setShowIdCard(true); setCreatedEmpInfo(null); }}>Download ID Card</button>
+              <button className="success-btn success-btn-ghost" onClick={() => setCreatedEmpInfo(null)}>Close</button>
             </div>
           </div>
         </div>
@@ -3708,14 +3708,14 @@ const Employees = () => {
               </div>
 
               <div style={{ background: 'rgba(59, 130, 246, 0.06)', border: '1px solid rgba(59, 130, 246, 0.15)', borderRadius: '8px', padding: '12px', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
-                <strong style={{ color: 'var(--text-primary)' }}>📋 Report Includes:</strong>
+                <strong style={{ color: 'var(--text-primary)' }}>Report Includes:</strong>
                 <div style={{ marginTop: '6px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 12px' }}>
-                  <span>✓ Profile & Employment Info</span>
-                  <span>✓ Attendance Metrics</span>
-                  <span>✓ Task Management Stats</span>
-                  <span>✓ Leave Applications</span>
-                  <span>✓ Daily Work Reports</span>
-                  <span>✓ Productivity Scores</span>
+                  <span>Profile & Employment Info</span>
+                  <span>Attendance Metrics</span>
+                  <span>Task Management Stats</span>
+                  <span>Leave Applications</span>
+                  <span>Daily Work Reports</span>
+                  <span>Productivity Scores</span>
                 </div>
               </div>
 

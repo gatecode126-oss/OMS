@@ -14,6 +14,7 @@ import LiveActivityFeed from '../components/LiveActivityFeed';
 import useMyAttendance from '../hooks/useMyAttendance';
 import usePageLoading from '../hooks/usePageLoading';
 import MarkAttendanceModal from '../components/employeeDashboard/modals/MarkAttendanceModal';
+import { PunchRow } from '../components/employeeDashboard/PunchSlider';
 import DataTable from '../components/common/DataTable';
 import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
@@ -1718,11 +1719,11 @@ const Attendance = () => {
   const getStatusBadge = (status) => {
     let variant = 'neutral';
     let text = status;
-    if (status === 'Present') { variant = 'success'; text = '✅ Present'; }
-    else if (status === 'Late') { variant = 'warning'; text = '🕐 Late'; }
-    else if (status === 'Absent') { variant = 'danger'; text = '❌ Absent'; }
-    else if (status === 'Half Day' || status === 'Half-Day') { variant = 'info'; text = '🌗 Half Day'; }
-    else if (status === 'Work From Home' || status === 'WFH') { variant = 'info'; text = '🏠 WFH'; }
+    if (status === 'Present') { variant = 'success'; text = 'Present'; }
+    else if (status === 'Late') { variant = 'warning'; text = 'Late'; }
+    else if (status === 'Absent') { variant = 'danger'; text = 'Absent'; }
+    else if (status === 'Half Day' || status === 'Half-Day') { variant = 'info'; text = 'Half Day'; }
+    else if (status === 'Work From Home' || status === 'WFH') { variant = 'info'; text = 'WFH'; }
     else if (status === 'On Leave' || status === 'Leave' || (status && status.includes('Leave'))) { variant = 'warning'; text = `🌴 ${status}`; }
     else if (status === 'Overtime') { variant = 'success'; text = '⏰ Overtime'; }
     return <Badge variant={variant}>{text}</Badge>;
@@ -1732,11 +1733,11 @@ const Attendance = () => {
   const getWorkModeBadge = (workMode) => {
     const mode = normalizeWorkMode(workMode);
     if (mode === 'WFO') {
-      return <Badge variant="primary">🏢 WFO</Badge>;
+      return <Badge variant="primary">WFO</Badge>;
     } else if (mode === 'WFH') {
-      return <Badge variant="info">🏠 WFH</Badge>;
+      return <Badge variant="info">WFH</Badge>;
     } else if (mode === 'Hybrid') {
-      return <Badge variant="warning">🔄 Hybrid</Badge>;
+      return <Badge variant="warning">Hybrid</Badge>;
     }
     return <Badge variant="neutral">—</Badge>;
   };
@@ -1827,7 +1828,7 @@ const Attendance = () => {
         sortable: true,
         render: (row) => (
           <span className="att-source-tag" title="Source Device">
-            {row.source === 'Biometric' ? '⚙️ Bio' : row.source === 'GPS' ? '📍 GPS' : row.source === 'RFID' ? '💳 RFID' : row.source === 'Web Portal' ? '💻 Web' : '📱 App'}
+            {row.source === 'Biometric' ? 'Bio' : row.source === 'GPS' ? 'GPS' : row.source === 'RFID' ? 'RFID' : row.source === 'Web Portal' ? 'Web' : 'App'}
           </span>
         )
       },
@@ -2354,8 +2355,18 @@ const Attendance = () => {
           </div>
         </div>
 
+        {/* ── Slide to punch ── */}
+        <div className="card" style={{ padding: '16px' }}>
+          <PunchRow
+            record={personalTodayRecord || {}}
+            user={currentUser || {}}
+            onKeyboard={() => setSelfAttModalOpen(true)}
+            onDone={() => { personalRefetch(); fetchAttendance(); }}
+          />
+        </div>
+
         {/* ── 5 Stat Cards ── */}
-        <div style={{
+        <div className="stat-tiles" style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(155px, 1fr))',
           gap: '12px'
@@ -2432,7 +2443,7 @@ const Attendance = () => {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
           <div style={{
             display: 'flex', gap: '4px',
-            background: 'rgba(255,255,255,0.02)',
+            background: 'rgba(127, 127, 140, 0.02)',
             border: '1px solid var(--border-color)',
             padding: '3px',
             borderRadius: 'var(--radius-lg)'
@@ -3002,21 +3013,21 @@ const Attendance = () => {
             <div className="att-dept-breakdown">
               <div className="att-section-mini-title">Work Mode Distribution</div>
               <div className="att-dept-row" style={{ cursor: 'pointer' }} onClick={() => navigateToRecordsWithFilter('workMode', 'WFO')}>
-                <span className="att-dept-name">🏢 WFO</span>
+                <span className="att-dept-name">WFO</span>
                 <div className="att-dept-bar-wrap">
                   <div className="att-dept-bar-fill" style={{ width: `${workModeStats.total > 0 ? (workModeStats.office / workModeStats.total) * 100 : 0}%`, background: '#3b82f6' }} />
                 </div>
                 <span className="att-dept-count">{workModeStats.office}/{workModeStats.total}</span>
               </div>
               <div className="att-dept-row" style={{ cursor: 'pointer' }} onClick={() => navigateToRecordsWithFilter('workMode', 'WFH')}>
-                <span className="att-dept-name">🏠 WFH</span>
+                <span className="att-dept-name">WFH</span>
                 <div className="att-dept-bar-wrap">
                   <div className="att-dept-bar-fill" style={{ width: `${workModeStats.total > 0 ? (workModeStats.wfh / workModeStats.total) * 100 : 0}%`, background: '#10b981' }} />
                 </div>
                 <span className="att-dept-count">{workModeStats.wfh}/{workModeStats.total}</span>
               </div>
               <div className="att-dept-row" style={{ cursor: 'pointer' }} onClick={() => navigateToRecordsWithFilter('workMode', 'Hybrid')}>
-                <span className="att-dept-name">🔄 Hybrid</span>
+                <span className="att-dept-name">Hybrid</span>
                 <div className="att-dept-bar-wrap">
                   <div className="att-dept-bar-fill" style={{ width: `${workModeStats.total > 0 ? (workModeStats.hybrid / workModeStats.total) * 100 : 0}%`, background: '#f59e0b' }} />
                 </div>
@@ -3233,7 +3244,7 @@ const Attendance = () => {
                             <td style={{ padding: '12px' }}>{req.correctionType}</td>
                             <td style={{ padding: '12px' }}>
                               <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                                <span>🕒 {req.requestedPunchIn} – {req.requestedPunchOut}</span>
+                                <span>{req.requestedPunchIn} – {req.requestedPunchOut}</span>
                                 <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Status: <strong>{req.requestedStatus}</strong></span>
                               </div>
                             </td>
@@ -3498,9 +3509,9 @@ const Attendance = () => {
                     <div className="att-branch-bar-fill" style={{ width: `${branch?.rate || 0}%` }} />
                   </div>
                   <div className="att-branch-workmode">
-                    <span title="Office">🏢 {branch?.office || 0}</span>
-                    <span title="WFH">🏠 {branch?.wfh || 0}</span>
-                    <span title="Hybrid">🔄 {branch?.hybrid || 0}</span>
+                    <span title="Office">{branch?.office || 0}</span>
+                    <span title="WFH">{branch?.wfh || 0}</span>
+                    <span title="Hybrid">{branch?.hybrid || 0}</span>
                   </div>
                 </div>
               ))}
@@ -3542,9 +3553,9 @@ const Attendance = () => {
                   <div key={i} className="att-branch-wm-row">
                     <strong>{branch?.name || 'Unknown'}</strong>
                     <div className="att-branch-wm-stats">
-                      <span className="att-wm-office">🏢 {branch?.office || 0}</span>
-                      <span className="att-wm-wfh">🏠 {branch?.wfh || 0}</span>
-                      <span className="att-wm-hybrid">🔄 {branch?.hybrid || 0}</span>
+                      <span className="att-wm-office">{branch?.office || 0}</span>
+                      <span className="att-wm-wfh">{branch?.wfh || 0}</span>
+                      <span className="att-wm-hybrid">{branch?.hybrid || 0}</span>
                     </div>
                   </div>
                 ))}
@@ -3704,11 +3715,11 @@ const Attendance = () => {
             <div className="form-field" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--spacing-4)' }}>
               <div>
                 <label>Employee Name</label>
-                <input type="text" value={selectedRecord.employeeName} disabled style={{ opacity: 0.7, cursor: 'not-allowed', background: 'rgba(255,255,255,0.02)', width: '100%', height: '38px', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '0 10px', color: 'var(--text-primary)' }} />
+                <input type="text" value={selectedRecord.employeeName} disabled style={{ opacity: 0.7, cursor: 'not-allowed', background: 'rgba(127, 127, 140, 0.02)', width: '100%', height: '38px', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '0 10px', color: 'var(--text-primary)' }} />
               </div>
               <div>
                 <label>Branch / Office</label>
-                <input type="text" value={selectedRecord.branch} disabled style={{ opacity: 0.7, cursor: 'not-allowed', background: 'rgba(255,255,255,0.02)', width: '100%', height: '38px', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '0 10px', color: 'var(--text-primary)' }} />
+                <input type="text" value={selectedRecord.branch} disabled style={{ opacity: 0.7, cursor: 'not-allowed', background: 'rgba(127, 127, 140, 0.02)', width: '100%', height: '38px', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '0 10px', color: 'var(--text-primary)' }} />
               </div>
             </div>
 
@@ -3860,7 +3871,7 @@ const Attendance = () => {
           </div>
 
           {markFormData.employeeName && (
-            <div className="form-field" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--spacing-4)', background: 'rgba(255,255,255,0.01)', padding: '10px', borderRadius: 'var(--radius-md)', border: '1px dashed var(--border-color)' }}>
+            <div className="form-field" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--spacing-4)', background: 'rgba(127, 127, 140, 0.01)', padding: '10px', borderRadius: 'var(--radius-md)', border: '1px dashed var(--border-color)' }}>
               <div>
                 <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Department:</span>
                 <strong style={{ marginLeft: '5px', fontSize: '0.8rem' }}>{markFormData.department}</strong>
@@ -4040,11 +4051,11 @@ const Attendance = () => {
           {/* Active breaks list */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <label style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-secondary)' }}>Configured Breaks</label>
-            <div style={{ background: 'rgba(255,255,255,0.01)', padding: '15px', borderRadius: 'var(--radius-md)', border: '1px dashed var(--border-color)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ background: 'rgba(127, 127, 140, 0.01)', padding: '15px', borderRadius: 'var(--radius-md)', border: '1px dashed var(--border-color)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {modalBreaks.length > 0 ? (
                 modalBreaks.map((b, i) => (
-                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', background: 'rgba(255,255,255,0.02)', padding: '8px 12px', borderRadius: 'var(--radius-md)' }}>
-                    <span style={{ flex: 1, fontWeight: 500, fontSize: '0.9rem' }}>☕ {b.breakType}</span>
+                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', background: 'rgba(127, 127, 140, 0.02)', padding: '8px 12px', borderRadius: 'var(--radius-md)' }}>
+                    <span style={{ flex: 1, fontWeight: 500, fontSize: '0.9rem' }}>{b.breakType}</span>
                     <input
                       type="number"
                       value={b.duration || 0}

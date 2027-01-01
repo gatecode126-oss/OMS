@@ -215,7 +215,7 @@ export const AttendanceDayCard = ({ record, onRequestCorrection }) => {
                   e.currentTarget.style.color = 'var(--text-secondary)';
                 }}
               >
-                ✏️ Request Correction
+                Request Correction
               </button>
             )}
             <span className={`ep-badge ${badgeClass}`} style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.72rem', fontWeight: 700 }}>

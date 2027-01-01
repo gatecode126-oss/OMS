@@ -324,7 +324,7 @@ const ThreadPanel = ({ onClose }) => {
             alignItems: 'center',
             gap: '8px',
             padding: '12px 16px',
-            backgroundColor: 'var(--bg-card, #1e293b)',
+            backgroundColor: 'var(--bg-card, var(--bg-elevated))',
             borderRadius: '8px',
             border: '1px solid var(--border-color, #e2e8f0)',
             color: 'var(--text-muted, #94a3b8)',

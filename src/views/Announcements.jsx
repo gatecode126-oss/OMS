@@ -707,10 +707,10 @@ const Announcements = () => {
 
                 <select value={filterPriority} onChange={(e) => setFilterPriority(e.target.value)} className="table-filter-select">
                   <option value="">All Priorities</option>
-                  <option value="Critical">🔴 Critical</option>
-                  <option value="High">🟠 High</option>
-                  <option value="Medium">🟡 Medium</option>
-                  <option value="Normal">🟢 Normal</option>
+                  <option value="Critical">Critical</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Normal">Normal</option>
                 </select>
 
                 <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)} className="table-filter-select">
@@ -1114,10 +1114,10 @@ const Announcements = () => {
                     onChange={(e) => setCreateForm(prev => ({ ...prev, priority: e.target.value }))}
                     className="table-filter-select width-full p-2"
                   >
-                    <option value="Critical">🔴 Critical (Mandatory)</option>
-                    <option value="High">🟠 High</option>
-                    <option value="Medium">🟡 Medium</option>
-                    <option value="Normal">🟢 Normal</option>
+                    <option value="Critical">Critical (Mandatory)</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Normal">Normal</option>
                   </select>
                 </div>
                 <div>

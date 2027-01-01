@@ -1924,14 +1924,14 @@ const Branches = () => {
                     <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem' }}>No pending WFH requests.</div>
                   ) : (
                     wfhRequests.map(req => (
-                      <div key={req.id} className="wfh-req-row" style={{ padding: '12px', background: 'rgba(255,255,255,0.02)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+                      <div key={req.id} className="wfh-req-row" style={{ padding: '12px', background: 'rgba(127, 127, 140, 0.02)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
                         <div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                             <strong style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>{req.employeeName}</strong>
                             <Badge variant="neutral" size="sm">{req.department}</Badge>
                           </div>
                           <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
-                            <span>📍 {req.branchName} • 📅 {req.date}</span>
+                            <span>{req.branchName} • {req.date}</span>
                             <span style={{ display: 'block', fontStyle: 'italic', marginTop: '2px', color: 'var(--text-muted)' }}>"Reason: {req.reason}"</span>
                           </div>
                         </div>
@@ -1988,7 +1988,7 @@ const Branches = () => {
                 </div>
                 {filteredUnassignedEmployees.length === 0 ? (
                   <div style={{ textAlign: 'center', padding: '32px 0', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-                    {unassignedEmployees.length === 0 ? '✅ All employees already have a branch assigned.' : 'No employees match your search.'}
+                    {unassignedEmployees.length === 0 ? 'All employees already have a branch assigned.' : 'No employees match your search.'}
                   </div>
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -2393,23 +2393,23 @@ const Branches = () => {
           <div className="filter-header-item"><Filter size={13} style={{ marginRight: '6px', color: 'var(--text-muted)' }} /> Filters:</div>
           <select className="branch-filter-select" value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
             <option value="all">All Status</option>
-            <option value="active">🟢 Active</option>
-            <option value="expansion">🟡 Under Expansion</option>
-            <option value="new">🔵 New Branch</option>
-            <option value="inactive">🔴 Inactive</option>
+            <option value="active">Active</option>
+            <option value="expansion">Under Expansion</option>
+            <option value="new">New Branch</option>
+            <option value="inactive">Inactive</option>
           </select>
           <select className="branch-filter-select" value={typeFilter} onChange={e => setTypeFilter(e.target.value)}>
             <option value="all">All Types</option>
-            <option value="Head Office">🏢 Head Office</option>
-            <option value="Branch Office">📍 Branch Office</option>
-            <option value="Agency">🤝 Agency</option>
-            <option value="Franchise">⭐ Franchise</option>
+            <option value="Head Office">Head Office</option>
+            <option value="Branch Office">Branch Office</option>
+            <option value="Agency">Agency</option>
+            <option value="Franchise">Franchise</option>
           </select>
           <select className="branch-filter-select" value={performanceFilter} onChange={e => setPerformanceFilter(e.target.value)}>
             <option value="all">All Performance</option>
-            <option value="High Performance">🔥 High Performance (90%+)</option>
-            <option value="Average Performance">📊 Average (75-89%)</option>
-            <option value="Low Performance">⚠️ Low Performance (&lt;75%)</option>
+            <option value="High Performance">High Performance (90%+)</option>
+            <option value="Average Performance">Average (75-89%)</option>
+            <option value="Low Performance">Low Performance (&lt;75%)</option>
           </select>
         </div>
       </div>
@@ -2700,7 +2700,7 @@ const Branches = () => {
                         <h4><Award size={14} /> Productivity Score</h4>
                         <div className="productivity-gauge-box">
                           <div className="score-circle-container">
-                            <div className="score-circle" style={{ background: `conic-gradient(${selectedBranch.color} 0deg ${selectedBranch.productivity * 3.6}deg, rgba(255,255,255,0.05) ${selectedBranch.productivity * 3.6}deg 360deg)` }}>
+                            <div className="score-circle" style={{ background: `conic-gradient(${selectedBranch.color} 0deg ${selectedBranch.productivity * 3.6}deg, rgba(127, 127, 140, 0.05) ${selectedBranch.productivity * 3.6}deg 360deg)` }}>
                               <span className="score-number">{selectedBranch.productivity}%</span>
                             </div>
                           </div>
@@ -2717,17 +2717,17 @@ const Branches = () => {
                           <div className="progress-label"><span>Present Rate</span><strong>{selectedBranch.attendance}%</strong></div>
                           <div className="progress-bar" style={{ height: '6px' }}><div className="progress-fill" style={{ width: `${selectedBranch.attendance}%`, background: selectedBranch.attendance >= 94 ? '#10b981' : '#f59e0b' }}></div></div>
                           <div className="attendance-mini-stats" style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '0.78rem', marginTop: '10px' }}>
-                            <span>✅ Present: <strong>{(() => {
+                            <span>Present: <strong>{(() => {
                               const total = getRealEmpCount(selectedBranch.name);
                               return Math.round(total * selectedBranch.attendance / 100);
                             })()}</strong> staff</span>
-                            <span>❌ Absent: <strong>{(() => {
+                            <span>Absent: <strong>{(() => {
                               const total = getRealEmpCount(selectedBranch.name);
                               const present = Math.round(total * selectedBranch.attendance / 100);
                               const leave = getBranchOnLeaveCount(selectedBranch.name);
                               return Math.max(0, total - present - leave);
                             })()}</strong> staff</span>
-                            <span>🌴 On Leave: <strong>{getBranchOnLeaveCount(selectedBranch.name)}</strong> staff</span>
+                            <span>On Leave: <strong>{getBranchOnLeaveCount(selectedBranch.name)}</strong> staff</span>
                           </div>
                         </div>
                       </div>
@@ -2823,12 +2823,12 @@ const Branches = () => {
                                 <div key={dept} className="tree-node">
                                   <div className="tree-node-item">
                                     <span className="tree-toggle-placeholder"></span>
-                                    📁 {dept}
+                                    {dept}
                                   </div>
                                   <div className="tree-children tree-node-sub">
-                                    <div className="tree-node-item"><span className="tree-toggle-placeholder"></span>👥 Team Leaders: {branch.teamLeaders || Math.floor(branch.employeeCount / 30)}</div>
-                                    <div className="tree-node-item"><span className="tree-toggle-placeholder"></span>👨‍💼 Project Managers: {branch.projectManagers || Math.floor(branch.employeeCount / 40)}</div>
-                                    <div className="tree-node-item"><span className="tree-toggle-placeholder"></span>👨‍💻 Employees: {branch.employeeCount}</div>
+                                    <div className="tree-node-item"><span className="tree-toggle-placeholder"></span>Team Leaders: {branch.teamLeaders || Math.floor(branch.employeeCount / 30)}</div>
+                                    <div className="tree-node-item"><span className="tree-toggle-placeholder"></span>👨‍Project Managers: {branch.projectManagers || Math.floor(branch.employeeCount / 40)}</div>
+                                    <div className="tree-node-item"><span className="tree-toggle-placeholder"></span>👨‍Employees: {branch.employeeCount}</div>
                                   </div>
                                 </div>
                               ))}

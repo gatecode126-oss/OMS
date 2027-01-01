@@ -51,8 +51,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: var(--bg-card, #1e293b);
-  border: 1px solid var(--border-color-dark, rgba(255, 255, 255, 0.15));
+  background-color: var(--bg-card, var(--bg-elevated));
+  border: 1px solid var(--border-color-dark, rgba(127, 127, 140, 0.15));
   transition: 0.2s;
   border-radius: 22px;
 }
@@ -71,8 +71,8 @@
 
 /* Active State */
 .notif-switch.toggle-on .notif-slider {
-  background-color: var(--color-primary, #d946ef);
-  border-color: var(--color-primary, #d946ef);
+  background-color: var(--color-primary, #3D5BD9);
+  border-color: var(--color-primary, #3D5BD9);
 }
 
 .notif-switch.toggle-on .notif-slider:before {

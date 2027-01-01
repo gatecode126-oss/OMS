@@ -120,7 +120,7 @@ const getEndTimeHint = (start, end) => {
   const suggestion = pmGuess < 1440 && pmGuess > s
     ? ` Did you mean ${String(Math.floor(pmGuess / 60)).padStart(2, '0')}:${String(pmGuess % 60).padStart(2, '0')} (PM)?`
     : '';
-  return `⚠️ End time is before start time — this will be treated as an overnight shift.${suggestion}`;
+  return `End time is before start time — this will be treated as an overnight shift.${suggestion}`;
 };
 
 const SettingsSelect = ({ label, value, onChange, options }) => (
@@ -434,9 +434,9 @@ const SystemSettings = () => {
 
     const savedToDb = await saveSystemSettings(payload);
     if (savedToDb) {
-      addToast('success', '✅ Payroll settings saved to database successfully!');
+      addToast('success', 'Payroll settings saved to database successfully!');
     } else {
-      addToast('warning', '⚠️ Failed to save settings to database.');
+      addToast('warning', 'Failed to save settings to database.');
     }
   };
 
@@ -655,7 +655,7 @@ const SystemSettings = () => {
       }
 
       setSaved(true);
-      addToast('success', '✅ Branding settings updated successfully!');
+      addToast('success', 'Branding settings updated successfully!');
       setTimeout(() => setSaved(false), 2000);
     } catch (err) {
       console.error(err);
@@ -715,9 +715,9 @@ const SystemSettings = () => {
 
     setSaved(true);
     if (savedToDb) {
-      addToast('success', '✅ All system configurations saved to the database successfully!');
+      addToast('success', 'All system configurations saved to the database successfully!');
     } else {
-      addToast('warning', '⚠️ Saved locally — database sync failed. Check your connection.');
+      addToast('warning', 'Saved locally — database sync failed. Check your connection.');
     }
     setTimeout(() => setSaved(false), 2000);
   };
@@ -791,8 +791,8 @@ const SystemSettings = () => {
       setNotificationSettings(defaultNotif);
       setSecuritySettings(defaultSecurity);
 
-      setThemeMode('dark');
-      setAccentColor('#d946ef');
+      setThemeMode('light');
+      setAccentColor('#3D5BD9');
       setFontSize('medium');
       setSidebarDense(false);
 
@@ -820,17 +820,17 @@ const SystemSettings = () => {
   const handleTestNotifications = () => {
     addToast('info', 'Sending diagnostic test notifications to all active channels...');
     setTimeout(() => {
-      addToast('success', '📧 Diagnostic Email sent successfully to admin@saas.com.');
+      addToast('success', 'Diagnostic Email sent successfully to admin@saas.com.');
     }, 600);
     setTimeout(() => {
-      addToast('success', '💬 Test SMS payload delivered through Twilio Gateway.');
+      addToast('success', 'Test SMS payload delivered through Twilio Gateway.');
     }, 1200);
   };
 
   const handleCreateBackup = () => {
     addToast('info', 'Executing full database cluster dump...');
     setTimeout(() => {
-      addToast('success', '📦 Backup archive ERP_DUMP_20260605.tar.gz created (458.2 MB).');
+      addToast('success', 'Backup archive ERP_DUMP_20260605.tar.gz created (458.2 MB).');
     }, 1500);
   };
 
@@ -838,7 +838,7 @@ const SystemSettings = () => {
     if (window.confirm('WARNING: Restoring database will overwrite all active transactions. Continue?')) {
       addToast('info', 'Initializing database transaction rollback sequence...');
       setTimeout(() => {
-        addToast('success', '✅ System schema restored successfully (1,452 tables synchronized).');
+        addToast('success', 'System schema restored successfully (1,452 tables synchronized).');
       }, 2000);
     }
   };
@@ -907,7 +907,7 @@ const SystemSettings = () => {
             }
             .header h1 {
               font-size: 24px;
-              color: #d946ef;
+              color: #3D5BD9;
               margin: 0;
             }
             .header p {
@@ -1098,7 +1098,7 @@ const SystemSettings = () => {
             }
             .header h1 {
               font-size: 24px;
-              color: #d946ef;
+              color: #3D5BD9;
               margin: 0;
             }
             .header p {
@@ -2211,7 +2211,7 @@ const SystemSettings = () => {
               <h4 className="settings-group-title">Primary UI Accent Color</h4>
               <div className="accent-picker">
                 {[
-                  '#d946ef', // default pink
+                  '#3D5BD9', // default pink
                   '#3b82f6', // blue
                   '#8b5cf6', // purple
                   '#10b981', // green
@@ -2846,7 +2846,7 @@ const SystemSettings = () => {
                           className="settings-input"
                           value={brandingForm.subdomain}
                           disabled={true}
-                          style={{ cursor: 'not-allowed', background: 'rgba(255, 255, 255, 0.05)', flex: 1 }}
+                          style={{ cursor: 'not-allowed', background: 'rgba(127, 127, 140, 0.05)', flex: 1 }}
                         />
                         <span style={{ marginLeft: '8px', color: 'var(--text-muted)' }}>.saas.com</span>
                       </div>
@@ -2926,11 +2926,11 @@ const SystemSettings = () => {
                     <div 
                       className="logo-upload-zone" 
                       style={{
-                        border: '2px dashed rgba(255, 255, 255, 0.15)',
+                        border: '2px dashed rgba(127, 127, 140, 0.15)',
                         borderRadius: '8px',
                         padding: '20px',
                         textAlign: 'center',
-                        background: 'rgba(255, 255, 255, 0.02)',
+                        background: 'rgba(127, 127, 140, 0.02)',
                         transition: 'border-color 0.2s',
                         cursor: 'pointer'
                       }}

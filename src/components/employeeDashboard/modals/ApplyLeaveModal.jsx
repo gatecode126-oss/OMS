@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import Modal from '../../common/Modal';
 import { useApp } from '../../../context/AppContext';
-import { BsCalendar2Date, BsInfoCircle } from 'react-icons/bs';
-import { IoSendSharp } from 'react-icons/io5';
+import { Calendar as BsCalendar2Date, Info as BsInfoCircle } from 'lucide-react';
+import { Send as IoSendSharp } from 'lucide-react';
 import YearFixedDateInput from '../../common/YearFixedDateInput';
 
 const sanitizeYearInput = (dateStr) => {
@@ -157,10 +157,10 @@ const ApplyLeaveModal = ({
   const inputStyle = {
     width: '100%',
     padding: '10px 12px',
-    background: '#151824',
+    background: 'var(--bg-card)',
     border: '1px solid #282F3E',
     borderRadius: '6px',
-    color: '#E2E8F0',
+    color: 'var(--text-primary)',
     fontSize: '0.85rem',
     outline: 'none',
     boxSizing: 'border-box',
@@ -183,7 +183,7 @@ const ApplyLeaveModal = ({
         width: '32px',
         height: '32px',
         borderRadius: '8px',
-        background: 'rgba(255, 255, 255, 0.15)',
+        background: 'rgba(127, 127, 140, 0.15)',
         border: '1px solid rgba(255, 255, 255, 0.25)',
         display: 'flex',
         alignItems: 'center',
@@ -211,7 +211,7 @@ const ApplyLeaveModal = ({
               onChange={(e) => setType(e.target.value)}
               required
               style={inputStyle}
-              onFocus={(e) => e.target.style.borderColor = 'var(--color-primary, #d946ef)'}
+              onFocus={(e) => e.target.style.borderColor = 'var(--color-primary, #3D5BD9)'}
               onBlur={(e) => e.target.style.borderColor = '#282F3E'}
             >
               <option value="">-- Select --</option>
@@ -231,7 +231,7 @@ const ApplyLeaveModal = ({
                   onChange={(e) => setCustomType(e.target.value)}
                   required
                   style={inputStyle}
-                  onFocus={(e) => e.target.style.borderColor = 'var(--color-primary, #d946ef)'}
+                  onFocus={(e) => e.target.style.borderColor = 'var(--color-primary, #3D5BD9)'}
                   onBlur={(e) => e.target.style.borderColor = '#282F3E'}
                 />
               </div>
@@ -272,7 +272,7 @@ const ApplyLeaveModal = ({
             <label style={labelStyle}>Working Days</label>
             <div style={{
               ...inputStyle,
-              background: '#1a1d2c',
+              background: 'var(--bg-card)',
               color: days > 0 ? 'var(--color-success, #10b981)' : '#707E94',
               fontWeight: '600',
               height: '41px',
@@ -302,7 +302,7 @@ const ApplyLeaveModal = ({
               minHeight: '60px',
               fontFamily: 'inherit'
             }}
-            onFocus={(e) => e.target.style.borderColor = 'var(--color-primary, #d946ef)'}
+            onFocus={(e) => e.target.style.borderColor = 'var(--color-primary, #3D5BD9)'}
             onBlur={(e) => e.target.style.borderColor = '#282F3E'}
           />
         </div>
@@ -314,11 +314,11 @@ const ApplyLeaveModal = ({
             alignItems: 'center',
             gap: '8px',
             padding: '10px 14px',
-            background: '#11131c',
+            background: 'var(--bg-card)',
             border: '1px solid rgba(245, 158, 11, 0.15)',
             borderRadius: '6px',
             fontSize: '0.8rem',
-            color: '#E2E8F0',
+            color: 'var(--text-primary)',
             width: '100%',
             boxSizing: 'border-box',
             marginBottom: '4px'
@@ -345,7 +345,7 @@ const ApplyLeaveModal = ({
               background: 'transparent',
               border: '1px solid #282F3E',
               borderRadius: '6px',
-              color: '#E2E8F0',
+              color: 'var(--text-primary)',
               cursor: 'pointer',
               fontSize: '0.82rem',
               fontWeight: '600',

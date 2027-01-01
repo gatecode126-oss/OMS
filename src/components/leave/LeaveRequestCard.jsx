@@ -1,7 +1,7 @@
 import React from 'react';
-import { MdBeachAccess, MdLocalHospital, MdDateRange, MdChildCare, MdPeople, MdAssignment, MdOutlineCancel, MdEdit } from 'react-icons/md';
-import { BsCalendarRange, BsClockHistory, BsFileText } from 'react-icons/bs';
-import { FiClock } from 'react-icons/fi';
+import { Umbrella as MdBeachAccess, HeartPulse as MdLocalHospital, CalendarRange as MdDateRange, Baby as MdChildCare, Users as MdPeople, ClipboardList as MdAssignment, CircleX as MdOutlineCancel, PenLine as MdEdit } from 'lucide-react';
+import { CalendarRange as BsCalendarRange, History as BsClockHistory, FileText as BsFileText } from 'lucide-react';
+import { Clock as FiClock } from 'lucide-react';
 
 const STATUS_CONFIG = {
   Pending:  { color: 'var(--color-warning, #f59e0b)',  bg: 'rgba(245,158,11,0.1)',  border: 'var(--color-warning, #f59e0b)' },

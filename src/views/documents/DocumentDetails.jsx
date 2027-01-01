@@ -167,7 +167,7 @@ const DocumentDetails = ({ doc, onClose, onPreviewDoc, onDownloadDoc }) => {
             </div>
           </div>
         ) : isMoving ? (
-          <div className="flex-column gap-3" style={{ background: 'rgba(255,255,255,0.02)', padding: '12px', borderRadius: '8px', border: '1px dashed var(--border-color-dark)' }}>
+          <div className="flex-column gap-3" style={{ background: 'rgba(127, 127, 140, 0.02)', padding: '12px', borderRadius: '8px', border: '1px dashed var(--border-color-dark)' }}>
             <span style={{ fontSize: '0.82rem', fontWeight: '600', color: 'var(--text-primary)' }}>Move Document</span>
             
             <div className="form-group flex-column gap-1">
@@ -234,7 +234,7 @@ const DocumentDetails = ({ doc, onClose, onPreviewDoc, onDownloadDoc }) => {
           </div>
         )}
 
-        <hr style={{ border: 'none', borderBottom: '1px solid rgba(255,255,255,0.03)', margin: 0 }} />
+        <hr style={{ border: 'none', borderBottom: '1px solid rgba(127, 127, 140, 0.03)', margin: 0 }} />
 
         {/* Metadata Details List */}
         <div className="flex-column gap-2" style={{ fontSize: '0.8rem' }}>
@@ -279,7 +279,7 @@ const DocumentDetails = ({ doc, onClose, onPreviewDoc, onDownloadDoc }) => {
           </div>
         </div>
 
-        <hr style={{ border: 'none', borderBottom: '1px solid rgba(255,255,255,0.03)', margin: 0 }} />
+        <hr style={{ border: 'none', borderBottom: '1px solid rgba(127, 127, 140, 0.03)', margin: 0 }} />
 
         {/* Version History Timeline */}
         <div className="flex-column gap-3">
@@ -287,7 +287,7 @@ const DocumentDetails = ({ doc, onClose, onPreviewDoc, onDownloadDoc }) => {
             <Database size={13} /> Version History Timeline
           </h5>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', borderLeft: '1px solid rgba(255,255,255,0.05)', paddingLeft: '12px', marginLeft: '6px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', borderLeft: '1px solid rgba(127, 127, 140, 0.05)', paddingLeft: '12px', marginLeft: '6px' }}>
             {/* Current Active Version */}
             <div style={{ position: 'relative' }}>
               <div style={{ position: 'absolute', left: '-17px', top: '4px', width: '9px', height: '9px', borderRadius: '50%', background: 'var(--accent-color)' }} />
@@ -306,7 +306,7 @@ const DocumentDetails = ({ doc, onClose, onPreviewDoc, onDownloadDoc }) => {
             {doc.versions && doc.versions.length > 0 ? (
               doc.versions.map((ver, idx) => (
                 <div key={ver.id || idx} style={{ position: 'relative' }}>
-                  <div style={{ position: 'absolute', left: '-17px', top: '4px', width: '9px', height: '9px', borderRadius: '50%', background: 'rgba(255,255,255,0.15)' }} />
+                  <div style={{ position: 'absolute', left: '-17px', top: '4px', width: '9px', height: '9px', borderRadius: '50%', background: 'rgba(127, 127, 140, 0.15)' }} />
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                       <strong style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>Version {ver.version}</strong>

@@ -939,7 +939,7 @@
 /* ==================== 1. PROFILE HERO CARD ==================== */
 .profile-hero-card {
   position: relative;
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+  background: linear-gradient(135deg, var(--bg-card) 0%, rgba(15, 23, 42, 0.8) 100%);
   border: 1px solid var(--border-color);
   border-radius: 16px;
   overflow: hidden;
@@ -972,8 +972,8 @@
 }
 
 .profile-hero-card:hover {
-  border-color: rgba(217, 70, 239, 0.3);
-  box-shadow: 0 12px 40px 0 rgba(217, 70, 239, 0.1);
+  border-color: rgba(61, 91, 217, 0.3);
+  box-shadow: 0 12px 40px 0 rgba(61, 91, 217, 0.1);
 }
 
 .light-theme .profile-hero-card:hover {
@@ -983,7 +983,7 @@
 
 .hero-card-banner {
   height: 130px;
-  background: linear-gradient(90deg, rgba(217, 70, 239, 0.4) 0%, rgba(124, 58, 237, 0.4) 100%);
+  background: linear-gradient(90deg, rgba(61, 91, 217, 0.4) 0%, rgba(124, 58, 237, 0.4) 100%);
   width: 100%;
   position: absolute;
   top: 0;
@@ -1032,7 +1032,7 @@
   border-radius: 50%;
   border: 4px solid var(--bg-card);
   overflow: hidden;
-  box-shadow: 0 0 20px 0 rgba(217, 70, 239, 0.3);
+  box-shadow: 0 0 20px 0 rgba(61, 91, 217, 0.3);
   background: var(--bg-card);
   margin-top: -65px;
   position: relative;
@@ -1040,7 +1040,7 @@
 }
 
 .light-theme .hero-avatar-glow {
-  box-shadow: 0 0 15px rgba(217, 70, 239, 0.15);
+  box-shadow: 0 0 15px rgba(61, 91, 217, 0.15);
 }
 
 .hero-avatar-glow .avatar-circle {
@@ -1151,7 +1151,7 @@
 }
 
 .hero-badge-disabled {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(127, 127, 140, 0.05);
   color: var(--text-muted);
   border-color: var(--border-color);
 }
@@ -1298,7 +1298,7 @@
 
 .checklist-tile:hover {
   transform: translateX(4px);
-  border-color: rgba(217, 70, 239, 0.2);
+  border-color: rgba(61, 91, 217, 0.2);
 }
 
 .tile-icon-wrap {

@@ -398,10 +398,10 @@ const CreatePollModal = ({ conversationId, threadId, onClose }) => {
                   {options.filter(Boolean).map((opt, idx) => (
                     <div key={idx} style={{
                       padding: '10px 14px',
-                      border: '1px solid var(--border-color, rgba(255,255,255,0.08))',
+                      border: '1px solid var(--border-color, rgba(127, 127, 140, 0.08))',
                       borderRadius: '8px',
                       fontSize: '13px',
-                      background: 'var(--bg-elevated, rgba(255,255,255,0.04))',
+                      background: 'var(--bg-elevated, rgba(127, 127, 140, 0.04))',
                       marginBottom: '6px',
                       color: 'var(--text-primary, #ffffff)',
                       fontWeight: '500'

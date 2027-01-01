@@ -346,11 +346,11 @@ const NotificationDrawer = ({ isOpen, onClose }) => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          borderBottom: '1px solid rgba(255,255,255,0.07)',
+          borderBottom: '1px solid rgba(127, 127, 140, 0.07)',
           flexShrink: 0,
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Bell size={17} style={{ color: 'var(--color-primary, #d946ef)' }} />
+            <Bell size={17} style={{ color: 'var(--color-primary, #3D5BD9)' }} />
             <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary, #f8fafc)' }}>
               Notification Center
             </h3>
@@ -432,7 +432,7 @@ const NotificationDrawer = ({ isOpen, onClose }) => {
                             className="notif-item-delete-btn"
                             onClick={(e) => handleMarkRead(notifId, e)}
                             title="Mark as read"
-                            style={{ color: 'var(--color-primary, #d946ef)' }}
+                            style={{ color: 'var(--color-primary, #3D5BD9)' }}
                           >
                             <Check size={13} />
                           </button>
@@ -485,7 +485,7 @@ const NotificationDrawer = ({ isOpen, onClose }) => {
           {loading && (
             <div style={{ display: 'flex', justifyContent: 'center', padding: '24px' }}>
               <Loader2 size={22} style={{
-                color: 'var(--color-primary, #d946ef)',
+                color: 'var(--color-primary, #3D5BD9)',
                 animation: 'spin 1s linear infinite',
               }} />
             </div>

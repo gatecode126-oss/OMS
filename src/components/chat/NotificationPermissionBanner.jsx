@@ -7,7 +7,7 @@
 import React, { useState, useEffect } from 'react';
 import { useChat } from '../../context/ChatContext';
 import { useApp } from '../../context/AppContext';
-import { BsBellFill } from 'react-icons/bs';
+import { Bell as BsBellFill } from 'lucide-react';
 
 const NotificationPermissionBanner = () => {
   const { permission, requestPermission } = useChat();

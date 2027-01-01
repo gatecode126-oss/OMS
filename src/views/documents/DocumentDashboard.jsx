@@ -64,7 +64,7 @@ const DocumentDashboard = ({ onNavigateToSection }) => {
           </div>
           <div>
             <h2 style={{ fontSize: '2rem', margin: 0, fontWeight: '700' }}>{stats.storageUsed}</h2>
-            <div style={{ width: '100%', height: '6px', background: 'rgba(255,255,255,0.05)', borderRadius: '3px', marginTop: '12px', overflow: 'hidden' }}>
+            <div style={{ width: '100%', height: '6px', background: 'rgba(127, 127, 140, 0.05)', borderRadius: '3px', marginTop: '12px', overflow: 'hidden' }}>
               <div style={{ width: '38%', height: '100%', background: '#a855f7', borderRadius: '3px' }}></div>
             </div>
           </div>
@@ -99,7 +99,7 @@ const DocumentDashboard = ({ onNavigateToSection }) => {
       </div>
 
       {/* Recharts Analytics Panel */}
-      <div className="flex-row gap-4" style={{ display: 'flex', width: '100%' }}>
+      <div className="flex-row gap-4 doc-share-row" style={{ display: 'flex', width: '100%' }}>
         
         {/* Project Storage Bar Chart */}
         <div className="card" style={{ flex: 1, padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -110,7 +110,7 @@ const DocumentDashboard = ({ onNavigateToSection }) => {
                 <BarChart data={stats.storageByProject}>
                   <XAxis dataKey="name" stroke="var(--text-secondary)" fontSize={11} tickLine={false} />
                   <YAxis stroke="var(--text-secondary)" fontSize={11} tickLine={false} />
-                  <Tooltip contentStyle={{ background: '#1e293b', border: '1px solid #334155', borderRadius: '8px' }} />
+                  <Tooltip contentStyle={{ background: 'var(--bg-elevated)', border: '1px solid #334155', borderRadius: '8px' }} />
                   <Bar dataKey="value" fill="var(--accent-color)" radius={[4, 4, 0, 0]} barSize={24} />
                 </BarChart>
               </ResponsiveContainer>
@@ -129,7 +129,7 @@ const DocumentDashboard = ({ onNavigateToSection }) => {
             {stats.storageByDepartment && stats.storageByDepartment.length > 0 ? (
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
-                  <Tooltip contentStyle={{ background: '#1e293b', border: '1px solid #334155', borderRadius: '8px' }} />
+                  <Tooltip contentStyle={{ background: 'var(--bg-elevated)', border: '1px solid #334155', borderRadius: '8px' }} />
                   <Pie
                     data={stats.storageByDepartment}
                     cx="50%"
@@ -156,7 +156,7 @@ const DocumentDashboard = ({ onNavigateToSection }) => {
       </div>
 
       {/* Recents and Highlights Grid */}
-      <div className="flex-row gap-4" style={{ display: 'flex', width: '100%' }}>
+      <div className="flex-row gap-4 doc-share-row" style={{ display: 'flex', width: '100%' }}>
         
         {/* Recent Uploads */}
         <div className="card" style={{ flex: 1, padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -166,7 +166,7 @@ const DocumentDashboard = ({ onNavigateToSection }) => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {stats.recentUploads && stats.recentUploads.length > 0 ? (
               stats.recentUploads.map(doc => (
-                <div key={doc.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid rgba(255,255,255,0.03)' }}>
+                <div key={doc.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid rgba(127, 127, 140, 0.03)' }}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     <span style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-primary)' }}>{doc.name}</span>
                     <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
@@ -192,7 +192,7 @@ const DocumentDashboard = ({ onNavigateToSection }) => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {stats.mostDownloaded && stats.mostDownloaded.length > 0 ? (
               stats.mostDownloaded.map(doc => (
-                <div key={doc.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid rgba(255,255,255,0.03)' }}>
+                <div key={doc.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid rgba(127, 127, 140, 0.03)' }}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     <span style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-primary)' }}>{doc.name}</span>
                     <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
