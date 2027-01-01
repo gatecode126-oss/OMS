@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from '@/lib/router';
-import PunchSlider from './PunchSlider';
-import { usePunch } from './modals/MarkAttendanceModal';
+import { PunchRow } from './PunchSlider';
 import { encodeEmployeeId } from '../../utils/hashId';
 
 const MyAttendanceWidget = ({
@@ -12,11 +11,6 @@ const MyAttendanceWidget = ({
 }) => {
   const navigate = useNavigate();
   const [currentTime, setCurrentTime] = useState(new Date());
-  const { punch, saving } = usePunch(attendanceRecord, currentUser);
-  const [workMode, setWorkMode] = useState('WFO');
-  const punchedIn = !!attendanceRecord.punchIn && !attendanceRecord.punchOut;
-  const done = !!attendanceRecord.punchIn && !!attendanceRecord.punchOut;
-  useEffect(() => { if (attendanceRecord.workMode) setWorkMode(attendanceRecord.workMode); }, [attendanceRecord.workMode]);
 
   // Update clock every second
   useEffect(() => {
@@ -213,21 +207,7 @@ const MyAttendanceWidget = ({
         </div>
 
         {/* Slide to punch */}
-        <div className="punch-row">
-          <select aria-label="Work location" value={workMode} onChange={(e) => setWorkMode(e.target.value)} disabled={done}>
-            <option value="WFO">WFO</option>
-            <option value="WFH">WFH</option>
-            <option value="Hybrid">Hybrid</option>
-          </select>
-          <PunchSlider
-            label={done ? 'Punched out for today' : punchedIn ? 'Slide to punch out' : 'Slide to punch in'}
-            out={punchedIn}
-            done={done}
-            busy={saving}
-            onConfirm={() => punch(punchedIn ? 'out' : 'in', workMode)}
-            onKeyboard={onOpenPunchModal}
-          />
-        </div>
+        <PunchRow record={attendanceRecord} user={currentUser} onKeyboard={onOpenPunchModal} />
       </div>
     </div>
   );

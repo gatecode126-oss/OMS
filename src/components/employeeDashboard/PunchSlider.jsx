@@ -1,5 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ChevronsRight, Check } from 'lucide-react';
+import { usePunch } from './modals/MarkAttendanceModal';
 
 // Drag the knob to the end to punch. A short drag springs back and sends nothing.
 // Keyboard (Enter/Space on the knob) calls onKeyboard, which opens the full form instead.
@@ -46,6 +47,33 @@ const PunchSlider = ({ label, done, busy, out, onConfirm, onKeyboard }) => {
       >
         {done ? <Check size={22} /> : <ChevronsRight size={22} />}
       </button>
+    </div>
+  );
+};
+
+// Work location + slider, shared by the dashboard widget and the Attendance page.
+export const PunchRow = ({ record = {}, user = {}, onKeyboard, onDone }) => {
+  const { punch, saving } = usePunch(record, user);
+  const [workMode, setWorkMode] = useState('WFO');
+  const punchedIn = !!record.punchIn && !record.punchOut;
+  const done = !!record.punchIn && !!record.punchOut;
+  useEffect(() => { if (record.workMode) setWorkMode(record.workMode); }, [record.workMode]);
+
+  return (
+    <div className="punch-row">
+      <select aria-label="Work location" value={workMode} onChange={(e) => setWorkMode(e.target.value)} disabled={done}>
+        <option value="WFO">WFO</option>
+        <option value="WFH">WFH</option>
+        <option value="Hybrid">Hybrid</option>
+      </select>
+      <PunchSlider
+        label={done ? 'Punched out for today' : punchedIn ? 'Slide to punch out' : 'Slide to punch in'}
+        out={punchedIn}
+        done={done}
+        busy={saving}
+        onConfirm={async () => { if (await punch(punchedIn ? 'out' : 'in', workMode)) onDone?.(); }}
+        onKeyboard={onKeyboard}
+      />
     </div>
   );
 };
