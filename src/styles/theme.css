@@ -238,3 +238,5 @@ input, select, textarea { border-color: transparent; color: var(--text-primary);
 :root:not(.light-theme) .app-shell-layout .app-shell-content :is(.badge-info, .settings-nav-item.active, .settings-nav-item.active span) { color: #AFC0F8; }
 :root:not(.light-theme) .app-shell-layout .app-shell-content .btn-outline { color: var(--text-primary); }
 .app-shell-layout .app-shell-content .status-tab-badge.bg-var-warning { color: #17181D; }
+.dashboard-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.dashboard-top-row > .live-clock { margin-left: auto; }
