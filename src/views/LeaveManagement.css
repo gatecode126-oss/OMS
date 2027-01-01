@@ -719,6 +719,14 @@
   border-color: var(--border-color-dark);
 }
 
+/* date above availability, so the two never collide in narrow tiles */
+.calendar-day-tile .day-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  line-height: 1.2;
+}
+
 .day-number {
   font-size: 0.8125rem;
   font-weight: 700;
