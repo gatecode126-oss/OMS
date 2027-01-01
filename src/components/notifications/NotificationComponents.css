@@ -442,3 +442,13 @@
     width: 100vw;
   }
 }
+
+/* Bell panel tabs: Notifications | Calendar */
+.notif-tabs { display: flex; gap: 4px; margin: 10px; padding: 4px; background: var(--bg-elevated); border-radius: 999px; }
+.notif-tabs button { flex: 1; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 999px; background: transparent; color: var(--text-secondary); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.notif-tabs button[aria-selected="true"] { background: var(--text-primary); color: var(--bg-card); }
+.notif-event-dot { position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-danger); }
+.notif-event-dot.inline { position: static; }
+@media (max-width: 640px) {
+  .notif-panel { position: fixed; top: 76px; left: 12px; right: 12px; width: auto; }
+}

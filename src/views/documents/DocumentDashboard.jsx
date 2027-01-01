@@ -99,7 +99,7 @@ const DocumentDashboard = ({ onNavigateToSection }) => {
       </div>
 
       {/* Recharts Analytics Panel */}
-      <div className="flex-row gap-4" style={{ display: 'flex', width: '100%' }}>
+      <div className="flex-row gap-4 doc-share-row" style={{ display: 'flex', width: '100%' }}>
         
         {/* Project Storage Bar Chart */}
         <div className="card" style={{ flex: 1, padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -156,7 +156,7 @@ const DocumentDashboard = ({ onNavigateToSection }) => {
       </div>
 
       {/* Recents and Highlights Grid */}
-      <div className="flex-row gap-4" style={{ display: 'flex', width: '100%' }}>
+      <div className="flex-row gap-4 doc-share-row" style={{ display: 'flex', width: '100%' }}>
         
         {/* Recent Uploads */}
         <div className="card" style={{ flex: 1, padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>

@@ -182,11 +182,11 @@ input, select, textarea { border-color: transparent; color: var(--text-primary);
 .app-shell-layout .app-shell-content :is(.docs-header, .reports-header, .att-page-header, .dept-header-section, .teams-page-header, .kpi-header-glass) { background: transparent !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none; border-radius: 0 !important; padding: 0 !important; }
 .app-shell-layout .app-shell-content :is(.docs-header, .reports-header, .att-page-header, .dept-header-section, .teams-page-header, .kpi-header-glass)::before, .app-shell-layout .app-shell-content :is(.docs-header, .reports-header, .att-page-header, .dept-header-section, .teams-page-header, .kpi-header-glass)::after { display: none; }
 .app-shell-layout .app-shell-content :is(h1, h2.ann-page-title, h2.cal-header-title, h2.title-bold, h2.syne-heading, :is(.docs-header, .reports-header, .att-page-header, .dept-header-section, .teams-page-header, .kpi-header-glass) h2) { font-size: 2.25rem !important; line-height: 1.15; letter-spacing: -0.03em; }
-.app-shell-layout .app-shell-content :is(.rp-tabs-list, .reports-tabs-bar, .att-section-tabs, .tabs-navigation-buttons, .dept-tabs-nav, .teams-page-tabs, .payroll-tabs-list, .notifications-tabs-list, .cal-view-switcher, .kpi-nav-tabs, .tab-buttons-group) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; width: fit-content; max-width: 100%; padding: 4px; background: var(--bg-card); border: 0; border-radius: 24px; box-shadow: 0 8px 20px rgba(23, 24, 29, 0.07); }
-.app-shell-layout .app-shell-content :is(.rp-tabs-list, .reports-tabs-bar, .att-section-tabs, .tabs-navigation-buttons, .dept-tabs-nav, .teams-page-tabs, .payroll-tabs-list, .notifications-tabs-list, .cal-view-switcher, .kpi-nav-tabs, .tab-buttons-group) > button { min-height: 40px; padding: 0 16px; border: 0 !important; border-radius: 999px !important; background: transparent; box-shadow: none; color: var(--text-secondary); }
-.app-shell-layout .app-shell-content :is(.rp-tabs-list, .reports-tabs-bar, .att-section-tabs, .tabs-navigation-buttons, .dept-tabs-nav, .teams-page-tabs, .payroll-tabs-list, .notifications-tabs-list, .cal-view-switcher, .kpi-nav-tabs, .tab-buttons-group) > button:is(.active, [class*="-active"]) { background: var(--text-primary) !important; color: var(--bg-card) !important; }
-.app-shell-layout .app-shell-content :is(.rp-tabs-list, .reports-tabs-bar, .att-section-tabs, .tabs-navigation-buttons, .dept-tabs-nav, .teams-page-tabs, .payroll-tabs-list, .notifications-tabs-list, .cal-view-switcher, .kpi-nav-tabs, .tab-buttons-group) > button:is(.active, [class*="-active"]) * { color: inherit !important; }
-.app-shell-layout .app-shell-content :is(.rp-tabs-list, .reports-tabs-bar, .att-section-tabs, .tabs-navigation-buttons, .dept-tabs-nav, .teams-page-tabs, .payroll-tabs-list, .notifications-tabs-list, .cal-view-switcher, .kpi-nav-tabs, .tab-buttons-group) > button::after { display: none; }
+.app-shell-layout .app-shell-content :is(.rp-tabs-list, .reports-tabs-bar, .att-section-tabs, .tabs-navigation-buttons, .dept-tabs-nav, .teams-page-tabs, .payroll-tabs-list, .notifications-tabs-list, .cal-view-switcher, .kpi-nav-tabs, .tab-buttons-group, .docs-tabs) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; width: fit-content; max-width: 100%; padding: 4px; background: var(--bg-card); border: 0; border-radius: 24px; box-shadow: 0 8px 20px rgba(23, 24, 29, 0.07); }
+.app-shell-layout .app-shell-content :is(.rp-tabs-list, .reports-tabs-bar, .att-section-tabs, .tabs-navigation-buttons, .dept-tabs-nav, .teams-page-tabs, .payroll-tabs-list, .notifications-tabs-list, .cal-view-switcher, .kpi-nav-tabs, .tab-buttons-group, .docs-tabs) > button { min-height: 40px; padding: 0 16px; border: 0 !important; border-radius: 999px !important; background: transparent; box-shadow: none; color: var(--text-secondary); }
+.app-shell-layout .app-shell-content :is(.rp-tabs-list, .reports-tabs-bar, .att-section-tabs, .tabs-navigation-buttons, .dept-tabs-nav, .teams-page-tabs, .payroll-tabs-list, .notifications-tabs-list, .cal-view-switcher, .kpi-nav-tabs, .tab-buttons-group, .docs-tabs) > button:is(.active, [class*="-active"]) { background: var(--text-primary) !important; color: var(--bg-card) !important; }
+.app-shell-layout .app-shell-content :is(.rp-tabs-list, .reports-tabs-bar, .att-section-tabs, .tabs-navigation-buttons, .dept-tabs-nav, .teams-page-tabs, .payroll-tabs-list, .notifications-tabs-list, .cal-view-switcher, .kpi-nav-tabs, .tab-buttons-group, .docs-tabs) > button:is(.active, [class*="-active"]) * { color: inherit !important; }
+.app-shell-layout .app-shell-content :is(.rp-tabs-list, .reports-tabs-bar, .att-section-tabs, .tabs-navigation-buttons, .dept-tabs-nav, .teams-page-tabs, .payroll-tabs-list, .notifications-tabs-list, .cal-view-switcher, .kpi-nav-tabs, .tab-buttons-group, .docs-tabs) > button::after { display: none; }
 @media (max-width: 640px) { .app-shell-layout .app-shell-content :is(h1, h2.ann-page-title, h2.cal-header-title, h2.title-bold, h2.syne-heading, :is(.docs-header, .reports-header, .att-page-header, .dept-header-section, .teams-page-header, .kpi-header-glass) h2) { font-size: 1.6rem !important; } }
 
 /* Dashboard widget buttons */
@@ -203,3 +203,23 @@ input, select, textarea { border-color: transparent; color: var(--text-primary);
 .app-shell-layout .app-shell-content table th { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--bg-elevated) !important; color: var(--text-secondary); font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; }
 .app-shell-layout .app-shell-content table td { border: 0 !important; border-bottom: 1px solid var(--bg-elevated) !important; }
 .app-shell-layout .app-shell-content table tbody tr:last-child td { border-bottom: 0 !important; }
+
+/* Phone */
+.app-shell-layout .app-shell-content .cal-date-num--today { flex: none; width: 24px; height: 24px; padding: 0; }
+.app-shell-layout .app-shell-content .branches-filters .dept-search-wrap { background: var(--bg-elevated); border: 0; border-radius: 14px; }
+.app-shell-layout .app-shell-content .branches-filters .dept-search-wrap input { background: transparent !important; }
+@media (max-width: 640px) {
+  .app-shell-layout .app-shell-content .reports-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .app-shell-layout .app-shell-content .analytics-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .app-shell-layout .app-shell-content :is(.page-header-row, .reports-header, .docs-header, .cal-page-header, [class*="tableHeaderRow"]),
+  .app-shell-layout .app-shell-content :is(.page-header-row, .reports-header, .docs-header, .cal-page-header, [class*="tableHeaderRow"]) :is(div, .flex-center) { flex-wrap: wrap; max-width: 100%; }
+  .app-shell-layout .app-shell-content :is(.page-header-row, .reports-header, [class*="tableHeaderRow"]) select { min-width: 132px; }
+  .app-shell-layout .app-shell-content :is(.teams-table-exports, .branches-filter-group), .app-shell-layout .app-shell-content div:has(> .teams-table-exports) { flex-wrap: wrap; }
+  .app-shell-layout .app-shell-content :is(.teams-footer-bar, .tasks-footer, [class*="stickyFooter"]) { position: static !important; }
+}
+.topbar-search-trigger .search-icon { position: static; transform: none; }
+@media (max-width: 640px) {
+  .app-shell-layout .app-shell-content .doc-share-row { flex-direction: column !important; } .app-shell-layout .app-shell-content .doc-share-row > .card { box-sizing: border-box; min-width: 0; max-width: 100%; margin: 0; }
+  .app-shell-layout .app-shell-content .grid-2-col { grid-template-columns: minmax(0, 1fr) !important; }
+}
+.app-shell-layout .app-shell-content .docs-header { flex-wrap: wrap; gap: 16px; }

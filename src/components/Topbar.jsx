@@ -181,14 +181,6 @@ const Topbar = ({ onMenuToggle }) => {
     };
   }, [token, meetingsOpen]);
 
-  const handleCalendarClick = () => {
-    const nextOpen = !meetingsOpen;
-    setMeetingsOpen(nextOpen);
-    if (nextOpen) {
-      setHasUnseenEvents(false);
-    }
-  };
-
   const upcomingMeetings = useMemo(() => upcomingEvents.filter(e => e.type === 'meeting'), [upcomingEvents]);
   const upcomingOthers = useMemo(() => upcomingEvents.filter(e => e.type !== 'meeting'), [upcomingEvents]);
   
@@ -224,7 +216,6 @@ const Topbar = ({ onMenuToggle }) => {
   
   const notifRef = useRef(null);
   const profileRef = useRef(null);
-  const meetingsRef = useRef(null);
   const location = useLocation();
 
   const handleLogout = (e) => {
@@ -304,9 +295,6 @@ const Topbar = ({ onMenuToggle }) => {
       }
       if (profileRef.current && !profileRef.current.contains(e.target)) {
         setProfileOpen(false);
-      }
-      if (meetingsRef.current && !meetingsRef.current.contains(e.target)) {
-        setMeetingsOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -484,34 +472,12 @@ const Topbar = ({ onMenuToggle }) => {
 
 
 
-        {/* Notifications Bell Dropdown */}
-        <NotificationBell />
-
-        {/* Meetings & Calendar Dropdown */}
-        <div className="topbar-dropdown-wrapper" ref={meetingsRef}>
-          <button 
-            className="topbar-icon-btn"
-            onClick={handleCalendarClick}
-            title="Meetings & Calendar"
-            style={{ position: 'relative' }}
-          >
-            <Calendar size={20} />
-            {hasUnseenEvents && upcomingEvents.length > 0 && (
-              <span style={{
-                position: 'absolute',
-                top: '6px',
-                right: '6px',
-                width: '8px',
-                height: '8px',
-                borderRadius: '50%',
-                backgroundColor: '#ef4444',
-                border: '1.5px solid var(--bg-card, #0f172a)'
-              }} />
-            )}
-          </button>
-
-          {meetingsOpen && (
-            <div className="topbar-dropdown-panel meetings-panel animate-slide-up" style={{ right: 0, width: '320px' }}>
+        {/* Notifications + Meetings & Calendar, one bell */}
+        <NotificationBell
+          calendarDot={hasUnseenEvents && upcomingEvents.length > 0}
+          onCalendarTab={(open) => { setMeetingsOpen(open); if (open) setHasUnseenEvents(false); }}
+          calendar={(close) => (
+            <div className="meetings-panel">
               <div className="panel-header" style={{ padding: '12px 16px', borderBottom: '1px solid var(--border-color)' }}>
                 <span className="panel-title flex-row align-center gap-2" style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Calendar size={16} style={{ color: 'var(--color-primary, #3D5BD9)' }} />
@@ -563,7 +529,7 @@ const Topbar = ({ onMenuToggle }) => {
                                   cursor: 'pointer'
                                 }}
                                 onClick={() => {
-                                  setMeetingsOpen(false);
+                                  close();
                                   navigate('/calendar');
                                 }}
                               >
@@ -649,7 +615,7 @@ const Topbar = ({ onMenuToggle }) => {
                                   cursor: 'pointer'
                                 }}
                                 onClick={() => {
-                                  setMeetingsOpen(false);
+                                  close();
                                   navigate('/calendar');
                                 }}
                               >
@@ -724,7 +690,7 @@ const Topbar = ({ onMenuToggle }) => {
                                 opacity: 0.6
                               }}
                               onClick={() => {
-                                  setMeetingsOpen(false);
+                                  close();
                                   navigate('/calendar');
                               }}
                             >
@@ -786,7 +752,7 @@ const Topbar = ({ onMenuToggle }) => {
                                 cursor: 'pointer'
                               }}
                               onClick={() => {
-                                setMeetingsOpen(false);
+                                close();
                                 navigate('/calendar');
                               }}
                             >
@@ -806,7 +772,7 @@ const Topbar = ({ onMenuToggle }) => {
               </div>
             </div>
           )}
-        </div>
+        />
 
         {/* User Profile Swapper - Dynamic for demoing RBAC */}
         <div className="topbar-dropdown-wrapper" ref={profileRef}>

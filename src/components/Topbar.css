@@ -536,7 +536,7 @@
   background: var(--bg-card);
   box-shadow: 0 6px 14px rgba(23, 24, 29, 0.08);
 }
-.topbar-icon-btn { width: 44px; color: var(--text-primary); }
+.topbar-icon-btn { width: 44px; color: var(--text-primary); background: transparent; box-shadow: none; }
 .topbar-icon-btn:hover,
 .topbar-search-trigger:hover,
 .topbar-profile-btn:hover { background: var(--bg-elevated); }
@@ -554,7 +554,7 @@
 }
 @media (max-width: 1024px) {
   .app-topbar { padding: 0 16px; }
-  .topbar-search-trigger { width: 44px; padding: 0; background: var(--bg-card); }
+  .topbar-search-trigger { width: 44px; padding: 0; background: transparent; box-shadow: none; }
 }
 @media (max-width: 640px) {
   .topbar-right { gap: 8px; }

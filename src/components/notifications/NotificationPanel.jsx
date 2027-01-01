@@ -87,7 +87,7 @@ const getNotificationGroup = (dateStr) => {
 };
 
 // ── COMPONENT ─────────────────────────────────────────────────────────────────
-const NotificationPanel = ({ notifications, onMarkAllRead, onClose, onOpenDrawer }) => {
+const NotificationPanel = ({ notifications, onMarkAllRead, onClose, onOpenDrawer, tabs, alt }) => {
   const navigate = useNavigate();
   const { markNotificationRead } = useApp();
 
@@ -152,6 +152,8 @@ const NotificationPanel = ({ notifications, onMarkAllRead, onClose, onOpenDrawer
 
   return (
     <div className="notif-panel" role="dialog" aria-label="Recent Notifications">
+      {tabs}
+      {alt || <>
       {/* Header */}
       <div className="notif-panel-header">
         <span className="notif-panel-title">
@@ -239,6 +241,7 @@ const NotificationPanel = ({ notifications, onMarkAllRead, onClose, onOpenDrawer
           <ArrowRight size={13} style={{ verticalAlign: 'middle' }} />
         </button>
       </div>
+      </>}
     </div>
   );
 };

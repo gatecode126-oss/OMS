@@ -261,7 +261,7 @@ const Documents = () => {
       </div>
 
       {/* Main Navigation Sub-tabs */}
-      <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid var(--border-color-dark)', paddingBottom: '8px' }}>
+      <div className="docs-tabs">
         <button 
           className={`notif-filter-btn ${activeTab === 'dashboard' ? 'active' : ''}`}
           onClick={() => { setActiveTab('dashboard'); setSelectedDocForDetails(null); }}
