@@ -40,5 +40,6 @@ router.patch('/:id/archive', controller.archive);
 router.patch('/:id/download', controller.incrementDownloads);
 router.post('/:id/versions', controller.uploadVersion);
 router.post('/:id/move', controller.move);
+router.post('/:id/file-ticket', controller.fileTicket);
 
 export default router;

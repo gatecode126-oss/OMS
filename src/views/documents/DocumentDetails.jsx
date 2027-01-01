@@ -1,3 +1,4 @@
+import { documentFileUrl } from '../../utils/documentUrl';
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { X, Calendar, User, Download, Edit2, Check, ArrowRight, Share2, Eye, Database } from 'lucide-react';
@@ -69,16 +70,7 @@ const DocumentDetails = ({ doc, onClose, onPreviewDoc, onDownloadDoc }) => {
     }
   };
 
-  // Helper to build a backend-proxied URL for a specific historical version
-  const getProxyUrlForVersion = (versionItem) => {
-    if (!versionItem?.fileUrl) return null;
-    const token = localStorage.getItem('saas_token') || sessionStorage.getItem('saas_token') || '';
-    const base = (window.API_URL || '') + '/api/v1';
-    const params = new URLSearchParams({ token, download: 'true' });
-    return `${base}/documents/${doc.id}/file?${params.toString()}`; // Version downloads fallback to direct serve
-  };
-
-  const handleDownloadVersion = (ver) => {
+  const handleDownloadVersion = async (ver) => {
     if (ver.fileUrl.startsWith('data:')) {
       const meta = ver.fileUrl.split(',')[0];
       const mime = meta.match(/:(.*?);/)?.[1] || 'application/octet-stream';
@@ -98,7 +90,8 @@ const DocumentDetails = ({ doc, onClose, onPreviewDoc, onDownloadDoc }) => {
       return;
     }
 
-    const proxyUrl = getProxyUrlForVersion(ver);
+    const proxyUrl = await documentFileUrl(doc.id, true).catch(() => null);
+    if (!proxyUrl) return;
     const link = document.createElement('a');
     link.href = proxyUrl;
     link.download = `${doc.name}_v${ver.version}.${doc.type?.toLowerCase() || 'bin'}`;

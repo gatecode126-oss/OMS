@@ -76,8 +76,17 @@ export const incrementDownloads = asyncHandler(async (req, res) => {
   return successResponse(res, data, 'Downloads count incremented successfully');
 });
 
+// img/iframe tags cannot send headers, so the URL carries a ticket for one file instead of the login token
+export const fileTicket = asyncHandler(async (req, res) => {
+  await service.findById(req.params.id, req.user); // throws without read access
+  const { sid, at } = jwt.decode(req.headers.authorization.split(' ')[1]);
+  const { id, role, name, department, companyId } = req.user;
+  const token = jwt.sign({ use: 'file', doc: req.params.id, id, role, name, department, companyId, sid, at }, env.jwtSecret, { expiresIn: '5m' });
+  return successResponse(res, { token }, 'File link issued');
+});
+
 export const serveFile = asyncHandler(async (req, res) => {
-  // Accept token from query param (for img/iframe src) OR Authorization header (for fetch)
+  // A file ticket in the query (img/iframe src), or the Authorization header (fetch)
   let token = req.query.token;
   if (!token) {
     const authHeader = req.headers.authorization;
@@ -105,6 +114,10 @@ export const serveFile = asyncHandler(async (req, res) => {
   try {
     decoded = jwt.verify(token, env.jwtSecret);
   } catch {
+    return res.status(401).json({ status: 'fail', message: 'Invalid or expired token.' });
+  }
+  const ticketOk = decoded.use === 'file' && decoded.doc === req.params.id;
+  if (req.query.token ? !ticketOk : decoded.use) {
     return res.status(401).json({ status: 'fail', message: 'Invalid or expired token.' });
   }
   if (await isRevoked(decoded)) {
@@ -174,20 +187,22 @@ export const exportReport = asyncHandler(async (req, res) => {
     const headerRow = ['ID', 'Name', 'Scope', 'Project', 'Department', 'Category', 'Visibility', 'Type', 'Size', 'Version', 'Status', 'Uploaded By', 'Upload Date', 'Downloads'];
     const rows = [headerRow.join(sep)];
 
+    // A name starting with = + - @ would run as a formula in a spreadsheet
+    const cell = (v) => (/^[=+\-@\t\r]/.test(String(v ?? '')) ? `'${v}` : String(v ?? '')).replace(/"/g, '""');
     data.forEach(d => {
       rows.push([
         d.id,
-        `"${d.name}"`,
+        `"${cell(d.name)}"`,
         d.documentScope,
-        `"${d.projectName || ''}"`,
-        `"${d.departmentName || ''}"`,
-        `"${d.category}"`,
+        `"${cell(d.projectName)}"`,
+        `"${cell(d.departmentName)}"`,
+        `"${cell(d.category)}"`,
         `"${d.visibility}"`,
         d.type,
         d.size,
         d.version,
         d.status,
-        `"${d.uploadedBy}"`,
+        `"${cell(d.uploadedBy)}"`,
         d.uploadDate,
         d.downloads || 0
       ].join(sep));
@@ -275,5 +290,6 @@ export default {
   getPublicData,
   incrementDownloads,
   serveFile,
+  fileTicket,
   exportReport
 };

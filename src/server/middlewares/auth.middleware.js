@@ -41,6 +41,10 @@ export const authenticate = async (req, res, next) => {
 
     // Decode token
     const decoded = jwt.verify(token, env.jwtSecret);
+    // A file ticket opens one file, nothing else
+    if (decoded.use) {
+      return res.status(401).json({ status: 'fail', message: 'Authentication failed. Invalid token.' });
+    }
     
     // In offline sandbox mode, use the token payload directly
     if (mongoose.connection.readyState !== 1) {

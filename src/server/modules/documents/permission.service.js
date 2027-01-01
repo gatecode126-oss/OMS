@@ -4,6 +4,7 @@
  */
 
 import logger from '../../config/logger.js';
+import { isSelfService } from '../../security/roles.js';
 import Employee from '../employees/employees.model.js';
 import Project from '../projects/projects.model.js';
 
@@ -21,6 +22,15 @@ export const checkDocumentAccess = async (doc, currentUser, action = 'read') => 
   // Super admin & Company admin have unrestricted access
   if (['super_admin', 'company_admin', 'superadmin', 'companyadmin'].includes(role)) {
     return true;
+  }
+
+  // Seeing a file does not allow changing it: employees change only their own, and project leads their project's
+  if (action !== 'read' && isSelfService(role)) {
+    if (doc.userId === currentUser.id || doc.uploadedBy === currentUser.name) return true;
+    if (doc.documentScope !== 'PROJECT' || !doc.projectId) return false;
+    const project = await Project.findOne({ id: doc.projectId }).lean();
+    const me = currentUser.name?.toLowerCase();
+    return !!project && (project.manager?.toLowerCase() === me || project.leader?.toLowerCase() === me);
   }
 
   // Soft-deleted documents can only be accessed/managed by administrators or the uploader (if read/restore)

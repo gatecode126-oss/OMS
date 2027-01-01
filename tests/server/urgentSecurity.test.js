@@ -240,6 +240,26 @@ const run = async () => {
     assert.strictEqual((await call(again.body.data.token, 'GET', '/notifications')).status, 200);
   });
 
+  await check('documents: employees change only their own files', async () => {
+    await db.collection('documents').insertMany([
+      { id: 'DOC-1', name: 'Policy', companyId: CO, documentScope: 'GENERAL', visibility: 'Company Wide', type: 'PDF', status: 'Active', category: 'Other', uploadedBy: CO, userId: CO, size: '1 KB', uploadDate: '2027-01-01', fileUrl: 'https://elsewhere.example/a.pdf' }
+    ]);
+    await denied('edit', 'PUT', '/documents/DOC-1', { name: 'x' });
+    await denied('delete', 'DELETE', '/documents/DOC-1');
+    await denied('archive', 'PATCH', '/documents/DOC-1/archive');
+    await denied('move', 'POST', '/documents/DOC-1/move', { scope: 'GENERAL' });
+    assert.strictEqual((await call(emp, 'GET', '/documents/DOC-1')).status, 200);
+  });
+  await check('file links carry a one-file ticket, never the login token', async () => {
+    const ticket = (await call(emp, 'POST', '/documents/DOC-1/file-ticket')).body.data.token;
+    const open_ = (id, token) => fetch(`${base}/documents/${id}/file?token=${token}`).then(r => r.status);
+    assert.strictEqual(await open_('DOC-1', emp), 401);
+    assert.strictEqual(await open_('DOC-2', ticket), 401);
+    // Past the ticket check; this test file is not in company storage
+    assert.strictEqual(await open_('DOC-1', ticket), 400);
+    assert.strictEqual((await call(ticket, 'GET', '/notifications')).status, 401);
+  });
+
   server.close();
   const failed = results.filter(ok => !ok).length;
   console.log(`\n${results.length - failed}/${results.length} passed`);
