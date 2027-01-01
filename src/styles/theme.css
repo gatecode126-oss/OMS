@@ -204,6 +204,11 @@ input, select, textarea { border-color: transparent; color: var(--text-primary);
 .app-shell-layout .app-shell-content table td { border: 0 !important; border-bottom: 1px solid var(--bg-elevated) !important; }
 .app-shell-layout .app-shell-content table tbody tr:last-child td { border-bottom: 0 !important; }
 
+/* Status bars sit at the end of the page instead of floating over content */
+.app-shell-layout .app-shell-content :is(.teams-footer-bar, .tasks-footer, [class*="stickyFooter"]) { position: static !important; }
+
+@media (min-width: 641px) and (max-width: 1300px) { .app-shell-layout .app-shell-content .task-summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+
 /* Phone */
 .app-shell-layout .app-shell-content .cal-date-num--today { flex: none; width: 24px; height: 24px; padding: 0; }
 .app-shell-layout .app-shell-content .branches-filters .dept-search-wrap { background: var(--bg-elevated); border: 0; border-radius: 14px; }
@@ -215,7 +220,6 @@ input, select, textarea { border-color: transparent; color: var(--text-primary);
   .app-shell-layout .app-shell-content :is(.page-header-row, .reports-header, .docs-header, .cal-page-header, [class*="tableHeaderRow"]) :is(div, .flex-center) { flex-wrap: wrap; max-width: 100%; }
   .app-shell-layout .app-shell-content :is(.page-header-row, .reports-header, [class*="tableHeaderRow"]) select { min-width: 132px; }
   .app-shell-layout .app-shell-content :is(.teams-table-exports, .branches-filter-group), .app-shell-layout .app-shell-content div:has(> .teams-table-exports) { flex-wrap: wrap; }
-  .app-shell-layout .app-shell-content :is(.teams-footer-bar, .tasks-footer, [class*="stickyFooter"]) { position: static !important; }
 }
 .topbar-search-trigger .search-icon { position: static; transform: none; }
 @media (max-width: 640px) {
