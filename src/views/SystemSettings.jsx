@@ -522,7 +522,7 @@ const SystemSettings = () => {
     // Count all nav items across all sidebar groups as the module count
     const totalModules = sidebarGroups.reduce((sum, g) => sum + g.items.length, 0);
 
-    const is2FAEnabled = localSecurity?.twoFactor === true;
+    const is2FAEnabled = false; // the server has no second factor yet
 
     const now = new Date();
     const updateDate = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -880,7 +880,7 @@ const SystemSettings = () => {
     }
     
     // Grab all current security configurations
-    const mfaStatus = securitySettings?.mfaRequired ? 'ENABLED (Enforced)' : 'DISABLED (Optional)';
+    const mfaStatus = 'Not available';
     const maxAttempts = securitySettings?.maxLoginAttempts || 5;
     const sessionTime = securitySettings?.sessionTimeoutMinutes || 30;
     const pwdMinLength = securitySettings?.passwordPolicy?.minLength || 8;
@@ -2067,12 +2067,7 @@ const SystemSettings = () => {
 
             <div className="settings-group">
               <h4 className="settings-group-title">Authentication & Password Policies</h4>
-              <ToggleSwitch
-                checked={localSecurity.twoFactor}
-                onChange={v => updateLocalSecurity('twoFactor', v)}
-                label="Multi-Factor Authentication (MFA)"
-                desc="Force OTP/Authenticator login verification for all users"
-              />
+              <p className="settings-section-desc">Multi-Factor Authentication is not available yet.</p>
               <ToggleSwitch
                 checked={localSecurity.loginAlerts}
                 onChange={v => updateLocalSecurity('loginAlerts', v)}
@@ -3058,7 +3053,7 @@ const SystemSettings = () => {
           <span className={`sett-stat-val ${headerStats.is2FAEnabled ? 'text-success' : 'text-warning'}`}>
             {headerStats.is2FAEnabled ? 'Protected' : 'Standard'}
           </span>
-          <span className="sett-stat-sub">{headerStats.is2FAEnabled ? '2FA active' : '2FA disabled'}</span>
+          <span className="sett-stat-sub">{headerStats.is2FAEnabled ? '2FA active' : '2FA not available'}</span>
         </div>
         <div className="sett-stat-card">
           <div className="sett-stat-top">
