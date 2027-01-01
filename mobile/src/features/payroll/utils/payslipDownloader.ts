@@ -9,25 +9,19 @@ import * as Print from 'expo-print';
 import { toast } from '../../../shared/components/Toast';
 import { formatINR } from '../../../shared/utils/format';
 import dayjs from 'dayjs';
+import { payLines, statusLabel } from './lines';
 
 /**
  * Builds a styled HTML template representing the official payslip.
  */
 const generatePayslipHtml = (payment: any): string => {
-  const basic = payment.basicSalary || 0;
   const gross = payment.grossSalary || 0;
   const deductions = payment.totalDeductions || 0;
   const net = payment.netSalary || 0;
 
-  // Dynamic breakdown values
-  const hra = basic > 0 && gross > basic ? Math.round(basic * 0.4) : 0;
-  const travel = basic > 0 && gross > basic ? 3000 : 0;
-  const medical = basic > 0 && gross > basic ? 2000 : 0;
-  const special = basic > 0 && gross > basic ? 1000 : 0;
-
-  const pf = basic > 0 && deductions > 0 ? Math.round(basic * 0.12) : 0;
-  const pt = basic > 0 && deductions > 0 ? 200 : 0;
-  const tds = basic > 0 && deductions > 0 ? Math.round(basic * 0.1) : 0;
+  const { earnings, deductions: cuts } = payLines(payment);
+  const rows = (lines: { label: string; value: number }[], sign = '') =>
+    lines.map((l) => `<tr><td>${l.label}</td><td class="item-val">${sign}${formatINR(l.value)}</td></tr>`).join('');
 
   return `
     <!DOCTYPE html>
@@ -156,7 +150,7 @@ const generatePayslipHtml = (payment: any): string => {
           <td class="meta-label">Employee ID:</td>
           <td class="meta-val">${payment.employeeId || '-'}</td>
           <td class="meta-label">Payment Regime:</td>
-          <td class="meta-val">${payment.regime || 'New'} Regime</td>
+          <td class="meta-val">${payment.regime || '-'}</td>
         </tr>
         <tr>
           <td class="meta-label">Employee Name:</td>
@@ -181,7 +175,7 @@ const generatePayslipHtml = (payment: any): string => {
           <td class="meta-val">${payment.branch || '-'}</td>
           <td class="meta-label">Status:</td>
           <td class="meta-val" style="font-weight: bold; color: ${payment.status === 'Released' ? '#10B981' : '#F59E0B'}">
-            ${payment.status === 'Released' ? 'PROCESSED & PAID' : 'PENDING DISTRIBUTION'}
+            ${statusLabel(payment.status) || '-'}
           </td>
         </tr>
       </table>
@@ -191,17 +185,7 @@ const generatePayslipHtml = (payment: any): string => {
         <div class="section">
           <h3>Earnings Breakdown</h3>
           <table class="item-table">
-            <tr>
-              <td>Basic Salary</td>
-              <td class="item-val">${formatINR(basic)}</td>
-            </tr>
-            ${hra > 0 ? `<tr><td>House Rent Allowance (HRA)</td><td class="item-val">${formatINR(hra)}</td></tr>` : ''}
-            ${travel > 0 ? `<tr><td>Travel Allowance</td><td class="item-val">${formatINR(travel)}</td></tr>` : ''}
-            ${medical > 0 ? `<tr><td>Medical Allowance</td><td class="item-val">${formatINR(medical)}</td></tr>` : ''}
-            ${special > 0 ? `<tr><td>Special Allowance</td><td class="item-val">${formatINR(special)}</td></tr>` : ''}
-            ${payment.overtimeAmount > 0 ? `<tr><td>Overtime Pay</td><td class="item-val">${formatINR(payment.overtimeAmount)}</td></tr>` : ''}
-            ${payment.bonusAmount > 0 ? `<tr><td>Performance Bonus</td><td class="item-val">${formatINR(payment.bonusAmount)}</td></tr>` : ''}
-            ${payment.reimbursementAmount > 0 ? `<tr><td>Reimbursements</td><td class="item-val">${formatINR(payment.reimbursementAmount)}</td></tr>` : ''}
+            ${rows(earnings)}
             <tr class="total-row">
               <td>Total Gross Earnings</td>
               <td class="item-val">${formatINR(gross)}</td>
@@ -213,14 +197,7 @@ const generatePayslipHtml = (payment: any): string => {
         <div class="section">
           <h3>Deductions Breakdown</h3>
           <table class="item-table">
-            ${pf > 0 ? `<tr><td>Provident Fund (PF)</td><td class="item-val">-${formatINR(pf)}</td></tr>` : ''}
-            ${pt > 0 ? `<tr><td>Professional Tax (PT)</td><td class="item-val">-${formatINR(pt)}</td></tr>` : ''}
-            ${tds > 0 ? `<tr><td>Income Tax (TDS)</td><td class="item-val">-${formatINR(tds)}</td></tr>` : ''}
-            ${payment.lateDeductions > 0 ? `<tr><td>Late Arrival Penalty</td><td class="item-val">-${formatINR(payment.lateDeductions)}</td></tr>` : ''}
-            ${payment.leaveDeductions > 0 ? `<tr><td>Leave Deduction</td><td class="item-val">-${formatINR(payment.leaveDeductions)}</td></tr>` : ''}
-            ${payment.loanEMI > 0 ? `<tr><td>Loan EMI Recovery</td><td class="item-val">-${formatINR(payment.loanEMI)}</td></tr>` : ''}
-            ${payment.advanceDeduct > 0 ? `<tr><td>Advance Recovery</td><td class="item-val">-${formatINR(payment.advanceDeduct)}</td></tr>` : ''}
-            ${deductions === 0 ? '<tr><td style="color:#888; font-style:italic;">No Deductions</td><td class="item-val">₹0.00</td></tr>' : ''}
+            ${rows(cuts, '-')}
             <tr class="total-row">
               <td>Total Deductions</td>
               <td class="item-val">-${formatINR(deductions)}</td>

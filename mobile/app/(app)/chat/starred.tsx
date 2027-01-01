@@ -14,11 +14,12 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../src/shared/components/Icon';
 import useTheme from '../../../src/shared/hooks/useTheme';
 import { useStarredMessages, useUnstarMessage } from '../../../src/features/chat/hooks/useChat';
 import { Avatar } from '../../../src/shared/components/Avatar';
 import { toast } from '../../../src/shared/components';
+import { palette, lightColors, darkColors } from '../../../src/shared/theme/tokens';
 
 export default function StarredScreen() {
   const { colors, spacing, radius, typography, shadows, isDark } = useTheme();
@@ -74,7 +75,7 @@ export default function StarredScreen() {
             style={styles.unstarBtn}
             hitSlop={8}
           >
-            <Ionicons name="star" size={18} color="#EAB308" />
+            <Icon name="star" size={18} color={palette.yellow} />
           </Pressable>
         </View>
 
@@ -83,8 +84,8 @@ export default function StarredScreen() {
         </Text>
 
         {item.media && (
-          <View style={[styles.mediaRow, { backgroundColor: isDark ? '#1E293B' : '#F1F5F9', borderRadius: radius.md }]}>
-            <Ionicons
+          <View style={[styles.mediaRow, { backgroundColor: isDark ? darkColors.surface : lightColors.neutralLight, borderRadius: radius.md }]}>
+            <Icon
               name={item.type === 'image' ? 'image-outline' : item.type === 'video' ? 'videocam-outline' : 'document-attach-outline'}
               size={16}
               color={colors.primary}
@@ -99,11 +100,11 @@ export default function StarredScreen() {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: isDark ? colors.background : '#F8FAFC' }]}>
+    <View style={[styles.container, { backgroundColor: isDark ? colors.background : lightColors.neutralLight }]}>
       {/* Header */}
       <View style={[styles.headerRow, { paddingTop: insets.top + 8, backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
         <Pressable onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={24} color={colors.text} />
+          <Icon name="arrow-back" size={24} color={colors.text} />
         </Pressable>
         <Text style={[styles.headerTitle, { color: colors.text, fontFamily: typography.fonts.bold }]}>
           Starred Messages
@@ -128,8 +129,8 @@ export default function StarredScreen() {
         />
       ) : (
         <View style={styles.centerContainer}>
-          <View style={[styles.iconWrapper, { backgroundColor: isDark ? '#1E293B' : '#E2E8F0' }]}>
-            <Ionicons name="star-outline" size={40} color={colors.textMuted} />
+          <View style={[styles.iconWrapper, { backgroundColor: isDark ? darkColors.surface : lightColors.border }]}>
+            <Icon name="star-outline" size={40} color={colors.textMuted} />
           </View>
           <Text style={[styles.emptyTitle, { color: colors.text, fontFamily: typography.fonts.bold }]}>
             No Starred Messages

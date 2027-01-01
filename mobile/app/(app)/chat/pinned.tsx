@@ -14,11 +14,12 @@ import {
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../src/shared/components/Icon';
 import useTheme from '../../../src/shared/hooks/useTheme';
 import { usePinnedMessages, useUnpinMessage } from '../../../src/features/chat/hooks/useChat';
 import { Avatar } from '../../../src/shared/components/Avatar';
 import { toast } from '../../../src/shared/components';
+import { lightColors, darkColors } from '../../../src/shared/theme/tokens';
 
 export default function PinnedScreen() {
   const { colors, spacing, radius, typography, shadows, isDark } = useTheme();
@@ -76,7 +77,7 @@ export default function PinnedScreen() {
             style={styles.unpinBtn}
             hitSlop={8}
           >
-            <Ionicons name="pin" size={18} color={colors.primary} />
+            <Icon name="pin" size={18} color={colors.primary} />
           </Pressable>
         </View>
 
@@ -85,8 +86,8 @@ export default function PinnedScreen() {
         </Text>
 
         {item.media && (
-          <View style={[styles.mediaRow, { backgroundColor: isDark ? '#1E293B' : '#F1F5F9', borderRadius: radius.md }]}>
-            <Ionicons
+          <View style={[styles.mediaRow, { backgroundColor: isDark ? darkColors.surface : lightColors.neutralLight, borderRadius: radius.md }]}>
+            <Icon
               name={item.type === 'image' ? 'image-outline' : item.type === 'video' ? 'videocam-outline' : 'document-attach-outline'}
               size={16}
               color={colors.primary}
@@ -101,11 +102,11 @@ export default function PinnedScreen() {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: isDark ? colors.background : '#F8FAFC' }]}>
+    <View style={[styles.container, { backgroundColor: isDark ? colors.background : lightColors.neutralLight }]}>
       {/* Header */}
       <View style={[styles.headerRow, { paddingTop: insets.top + 8, backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
         <Pressable onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={24} color={colors.text} />
+          <Icon name="arrow-back" size={24} color={colors.text} />
         </Pressable>
         <Text style={[styles.headerTitle, { color: colors.text, fontFamily: typography.fonts.bold }]}>
           Pinned Messages
@@ -130,8 +131,8 @@ export default function PinnedScreen() {
         />
       ) : (
         <View style={styles.centerContainer}>
-          <View style={[styles.iconWrapper, { backgroundColor: isDark ? '#1E293B' : '#E2E8F0' }]}>
-            <Ionicons name="pin-outline" size={40} color={colors.textMuted} />
+          <View style={[styles.iconWrapper, { backgroundColor: isDark ? darkColors.surface : lightColors.border }]}>
+            <Icon name="pin-outline" size={40} color={colors.textMuted} />
           </View>
           <Text style={[styles.emptyTitle, { color: colors.text, fontFamily: typography.fonts.bold }]}>
             No Pinned Messages

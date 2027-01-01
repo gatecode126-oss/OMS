@@ -22,7 +22,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../src/shared/components/Icon';
 import Animated, {
   FadeIn,
   FadeInDown,
@@ -44,6 +44,7 @@ import {
 } from '../../../src/features/chat/hooks/useChat';
 import { connectSocket, getSocket } from '../../../src/shared/services/socketManager';
 import { usePresenceStore } from '../../../src/shared/store/presenceStore';
+import { palette, lightColors, darkColors } from '../../../src/shared/theme/tokens';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -379,13 +380,13 @@ export default function NewChatScreen() {
     let dotColor = colors.textLight;
     switch (currentStatus) {
       case 'available':
-        dotColor = '#10B981';
+        dotColor = palette.green;
         break;
       case 'away':
-        dotColor = '#F59E0B';
+        dotColor = palette.yellow;
         break;
       case 'dnd':
-        dotColor = '#EF4444';
+        dotColor = palette.red;
         break;
       case 'offline':
       default:
@@ -403,7 +404,7 @@ export default function NewChatScreen() {
     } else {
       if (workStatus === 'Away') {
         label = 'Away';
-        dotColor = '#F59E0B';
+        dotColor = palette.yellow;
       }
     }
 
@@ -428,7 +429,7 @@ export default function NewChatScreen() {
         ]}
       >
         <Pressable onPress={() => router.back()} style={styles.backBtn} accessibilityLabel="Back" accessible>
-          <Ionicons name="chevron-back" size={24} color={colors.text} />
+          <Icon name="chevron-back" size={24} color={colors.text} />
         </Pressable>
 
         <View style={{ flex: 1, marginLeft: 8 }}>
@@ -442,9 +443,9 @@ export default function NewChatScreen() {
 
         <Pressable
           onPress={() => router.push('/chat/create-group' as any)}
-          style={[styles.newGroupBtn, { borderColor: colors.border, backgroundColor: isDark ? '#1E293B' : '#F8FAFC' }]}
+          style={[styles.newGroupBtn, { borderColor: colors.border, backgroundColor: isDark ? darkColors.surface : lightColors.neutralLight }]}
         >
-          <Ionicons name="person-add-outline" size={16} color={colors.primary} style={{ marginRight: 6 }} />
+          <Icon name="person-add-outline" size={16} color={colors.primary} style={{ marginRight: 6 }} />
           <Text style={{ fontSize: 13, fontFamily: typography.fonts.bold, color: colors.primary }}>
             New Group
           </Text>
@@ -457,13 +458,13 @@ export default function NewChatScreen() {
           style={[
             styles.searchBox,
             {
-              backgroundColor: isDark ? colors.background : '#F1F5F9',
+              backgroundColor: isDark ? colors.background : lightColors.neutralLight,
               borderColor: colors.border,
               borderRadius: radius.xl,
             },
           ]}
         >
-          <Ionicons name="search-outline" size={20} color={colors.textLight} style={{ marginRight: 8 }} />
+          <Icon name="search-outline" size={20} color={colors.textLight} style={{ marginRight: 8 }} />
           <TextInput
             placeholder="Search by name, department or employee ID..."
             placeholderTextColor={colors.textLight}
@@ -475,7 +476,7 @@ export default function NewChatScreen() {
           />
           {searchQuery.length > 0 && (
             <Pressable onPress={() => setSearchQuery('')} style={{ padding: 4 }}>
-              <Ionicons name="close-circle" size={18} color={colors.textLight} />
+              <Icon name="close-circle" size={18} color={colors.textLight} />
             </Pressable>
           )}
         </View>
@@ -491,7 +492,7 @@ export default function NewChatScreen() {
             },
           ]}
         >
-          <Ionicons name="funnel-outline" size={20} color={colors.text} />
+          <Icon name="funnel-outline" size={20} color={colors.text} />
         </Pressable>
       </View>
 
@@ -511,11 +512,11 @@ export default function NewChatScreen() {
           {recentSearches.map((item) => (
             <View key={item} style={[styles.recentSearchRow, { borderBottomColor: colors.border }]}>
               <Pressable onPress={() => setSearchQuery(item)} style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
-                <Ionicons name="time-outline" size={16} color={colors.textLight} style={{ marginRight: 8 }} />
+                <Icon name="time-outline" size={16} color={colors.textLight} style={{ marginRight: 8 }} />
                 <Text style={{ color: colors.text, fontSize: 14, fontFamily: typography.fonts.medium }}>{item}</Text>
               </Pressable>
               <Pressable onPress={() => deleteSearchQuery(item)} style={{ padding: 4 }}>
-                <Ionicons name="close" size={16} color={colors.textLight} />
+                <Icon name="close" size={16} color={colors.textLight} />
               </Pressable>
             </View>
           ))}
@@ -530,8 +531,8 @@ export default function NewChatScreen() {
             onPress={() => setActiveFilter('All Contacts')}
             style={[styles.categoryCard, { backgroundColor: colors.card, borderRadius: radius.lg }, shadows.light]}
           >
-            <View style={[styles.categoryIconCircle, { backgroundColor: '#F3E8FF' }]}>
-              <Ionicons name="person-outline" size={20} color="#8B5CF6" />
+            <View style={[styles.categoryIconCircle, { backgroundColor: palette.sky }]}>
+              <Icon name="person-outline" size={20} color={palette.blue} />
             </View>
             <Text style={[styles.categoryText, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
               Employees
@@ -543,8 +544,8 @@ export default function NewChatScreen() {
             onPress={() => setActiveFilter('Departments')}
             style={[styles.categoryCard, { backgroundColor: colors.card, borderRadius: radius.lg }, shadows.light]}
           >
-            <View style={[styles.categoryIconCircle, { backgroundColor: '#D1FAE5' }]}>
-              <Ionicons name="business-outline" size={20} color="#10B981" />
+            <View style={[styles.categoryIconCircle, { backgroundColor: palette.green + '40' }]}>
+              <Icon name="business-outline" size={20} color={palette.green} />
             </View>
             <Text style={[styles.categoryText, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
               Departments
@@ -556,8 +557,8 @@ export default function NewChatScreen() {
             onPress={() => router.push('/chat/create-group' as any)}
             style={[styles.categoryCard, { backgroundColor: colors.card, borderRadius: radius.lg }, shadows.light]}
           >
-            <View style={[styles.categoryIconCircle, { backgroundColor: '#DBEAFE' }]}>
-              <Ionicons name="people-outline" size={20} color="#3B82F6" />
+            <View style={[styles.categoryIconCircle, { backgroundColor: palette.sky }]}>
+              <Icon name="people-outline" size={20} color={palette.blue} />
             </View>
             <Text style={[styles.categoryText, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
               Groups
@@ -569,8 +570,8 @@ export default function NewChatScreen() {
             onPress={() => setActiveFilter('Recent')}
             style={[styles.categoryCard, { backgroundColor: colors.card, borderRadius: radius.lg }, shadows.light]}
           >
-            <View style={[styles.categoryIconCircle, { backgroundColor: '#FFEDD5' }]}>
-              <Ionicons name="time-outline" size={20} color="#F97316" />
+            <View style={[styles.categoryIconCircle, { backgroundColor: palette.yellow + '40' }]}>
+              <Icon name="time-outline" size={20} color={palette.yellow} />
             </View>
             <Text style={[styles.categoryText, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
               Recent
@@ -637,7 +638,7 @@ export default function NewChatScreen() {
               stickyHeaderIndices={flatListData.map((item, index) => typeof item === 'string' ? index : -1).filter((idx) => idx !== -1)}
               ListEmptyComponent={() => (
                 <View style={styles.emptyView}>
-                  <Ionicons name="people-outline" size={64} color={colors.textLight} />
+                  <Icon name="people-outline" size={64} color={colors.textLight} />
                   <Text style={{ color: colors.text, fontFamily: typography.fonts.bold, fontSize: 16, marginTop: spacing.md }}>
                     No Contacts Found
                   </Text>
@@ -646,7 +647,7 @@ export default function NewChatScreen() {
               renderItem={({ item }) => {
                 if (typeof item === 'string') {
                   return (
-                    <View style={[styles.alphabetHeaderRow, { backgroundColor: isLight ? '#F1F5F9' : '#1E293B' }]}>
+                    <View style={[styles.alphabetHeaderRow, { backgroundColor: isLight ? lightColors.neutralLight : darkColors.surface }]}>
                       <Text style={{ color: colors.textMuted, fontFamily: typography.fonts.bold, fontSize: 13 }}>
                         {item}
                       </Text>
@@ -701,7 +702,7 @@ export default function NewChatScreen() {
                           },
                         ]}
                       >
-                        {isSelected && <Ionicons name="checkmark" size={14} color="#FFFFFF" />}
+                        {isSelected && <Icon name="checkmark" size={14} color={palette.white} />}
                       </View>
                     </Pressable>
                   </Pressable>
@@ -760,7 +761,7 @@ export default function NewChatScreen() {
                       {emp.name.split(' ')[0]}
                     </Text>
                     <Pressable onPress={() => toggleEmployeeSelection(id)}>
-                      <Ionicons name="close" size={14} color={colors.primary} />
+                      <Icon name="close" size={14} color={colors.primary} />
                     </Pressable>
                   </View>
                 );
@@ -779,10 +780,10 @@ export default function NewChatScreen() {
               }}
               style={[styles.bottomChatBtn, { backgroundColor: colors.primary }]}
             >
-              <Text style={{ color: '#FFFFFF', fontFamily: typography.fonts.bold, fontSize: 14, marginRight: 6 }}>
+              <Text style={{ color: palette.white, fontFamily: typography.fonts.bold, fontSize: 14, marginRight: 6 }}>
                 Chat
               </Text>
-              <Ionicons name="arrow-forward" size={16} color="#FFFFFF" />
+              <Icon name="arrow-forward" size={16} color={palette.white} />
             </Pressable>
           </View>
         </Animated.View>
@@ -817,7 +818,7 @@ export default function NewChatScreen() {
                 <Text style={{ flex: 1, fontSize: 15, color: colors.text, fontFamily: isSelected ? typography.fonts.bold : typography.fonts.medium }}>
                   {item.label}
                 </Text>
-                {isSelected && <Ionicons name="checkmark-circle" size={20} color={colors.primary} />}
+                {isSelected && <Icon name="checkmark-circle" size={20} color={colors.primary} />}
               </Pressable>
             );
           })}
@@ -885,7 +886,7 @@ export default function NewChatScreen() {
                   onPress={handleConfirmCreateGroup}
                   style={{ backgroundColor: colors.primary, borderRadius: radius.md, paddingVertical: 8, paddingHorizontal: 20 }}
                 >
-                  <Text style={{ color: '#FFFFFF', fontFamily: typography.fonts.bold }}>Create</Text>
+                  <Text style={{ color: palette.white, fontFamily: typography.fonts.bold }}>Create</Text>
                 </Pressable>
               )}
             </View>
@@ -959,7 +960,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: StyleSheet.hairlineWidth,
     padding: 12,
-    shadowColor: '#000',
+    shadowColor: palette.ink,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -1125,7 +1126,7 @@ const styles = StyleSheet.create({
   },
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.45)',
+    backgroundColor: palette.ink + '73',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
@@ -1136,7 +1137,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     padding: 20,
     elevation: 5,
-    shadowColor: '#000',
+    shadowColor: palette.ink,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,

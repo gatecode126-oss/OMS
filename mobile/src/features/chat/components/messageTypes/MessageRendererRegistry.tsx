@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, Pressable, StyleSheet, Linking } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../../shared/components/Icon';
 import { useRouter } from 'expo-router';
 
 import ImageMessage from './ImageMessage';
@@ -12,6 +12,7 @@ import { ChatMessage } from '../../types';
 import { toast } from '../../../../shared/components/Toast';
 import useTheme from '../../../../shared/hooks/useTheme';
 import { useChatTheme } from '../ChatThemeProvider';
+import { palette, lightColors } from '../../../../shared/theme/tokens';
 
 export type MessageRenderer = (props: { item: ChatMessage; isMe: boolean; currentUserId: string }) => React.ReactElement | null;
 
@@ -113,12 +114,12 @@ registerMessageRenderer('task', ({ item }) => {
   const data = parseContent(item.content);
   if (!data) return <Text style={styles.fallbackText}>{item.content}</Text>;
 
-  const priorityColor = data.priority === 'High' ? '#EF4444' : data.priority === 'Medium' ? '#F59E0B' : '#3B82F6';
+  const priorityColor = data.priority === 'High' ? palette.red : data.priority === 'Medium' ? palette.yellow : palette.blue;
 
   return (
     <View style={styles.cardContainer}>
       <View style={styles.cardHeaderRow}>
-        <Ionicons name="checkbox-outline" size={20} color="#4F46E5" />
+        <Icon name="checkbox-outline" size={20} color={palette.blue} />
         <Text style={styles.cardTitle}>Task Linked</Text>
         <View style={[styles.badge, { backgroundColor: priorityColor }]}>
           <Text style={styles.badgeText}>{data.priority || 'Normal'}</Text>
@@ -128,7 +129,7 @@ registerMessageRenderer('task', ({ item }) => {
       <Text style={styles.cardSubText}>Due: {data.dueDate || 'No due date'} • {data.status || 'Pending'}</Text>
       <Pressable onPress={() => router.push(`/task-details?id=${data.id}` as any)} style={styles.cardActionBtn}>
         <Text style={styles.cardActionText}>Open Task details</Text>
-        <Ionicons name="chevron-forward" size={14} color="#4F46E5" />
+        <Icon name="chevron-forward" size={14} color={palette.blue} />
       </Pressable>
     </View>
   );
@@ -139,12 +140,12 @@ registerMessageRenderer('leave', ({ item }) => {
   const data = parseContent(item.content);
   if (!data) return <Text style={styles.fallbackText}>{item.content}</Text>;
 
-  const statusColor = data.status === 'Approved' ? '#10B981' : data.status === 'Rejected' ? '#EF4444' : '#F59E0B';
+  const statusColor = data.status === 'Approved' ? palette.green : data.status === 'Rejected' ? palette.red : palette.yellow;
 
   return (
     <View style={styles.cardContainer}>
       <View style={styles.cardHeaderRow}>
-        <Ionicons name="calendar-outline" size={20} color="#E53E3E" />
+        <Icon name="calendar-outline" size={20} color={palette.red} />
         <Text style={styles.cardTitle}>Leave Request</Text>
         <View style={[styles.badge, { backgroundColor: statusColor }]}>
           <Text style={styles.badgeText}>{data.status}</Text>
@@ -154,7 +155,7 @@ registerMessageRenderer('leave', ({ item }) => {
       <Text style={styles.cardSubText}>Dates: {data.startDate} to {data.endDate}</Text>
       <Pressable onPress={() => router.push('/apply-leave' as any)} style={styles.cardActionBtn}>
         <Text style={styles.cardActionText}>View Leave Applications</Text>
-        <Ionicons name="chevron-forward" size={14} color="#E53E3E" />
+        <Icon name="chevron-forward" size={14} color={palette.red} />
       </Pressable>
     </View>
   );
@@ -168,14 +169,14 @@ registerMessageRenderer('attendance', ({ item }) => {
   return (
     <View style={styles.cardContainer}>
       <View style={styles.cardHeaderRow}>
-        <Ionicons name="time-outline" size={20} color="#059669" />
+        <Icon name="time-outline" size={20} color={palette.green} />
         <Text style={styles.cardTitle}>Attendance logged</Text>
       </View>
       <Text style={styles.cardMainText}>Shift: {data.date}</Text>
       <Text style={styles.cardSubText}>In: {data.checkIn || '--'} • Out: {data.checkOut || '--'}</Text>
       <Pressable onPress={() => router.push('/attendance-history' as any)} style={styles.cardActionBtn}>
         <Text style={styles.cardActionText}>Open Attendance logs</Text>
-        <Ionicons name="chevron-forward" size={14} color="#059669" />
+        <Icon name="chevron-forward" size={14} color={palette.green} />
       </Pressable>
     </View>
   );
@@ -189,14 +190,14 @@ registerMessageRenderer('payslip', ({ item }) => {
   return (
     <View style={styles.cardContainer}>
       <View style={styles.cardHeaderRow}>
-        <Ionicons name="card-outline" size={20} color="#DB2777" />
+        <Icon name="card-outline" size={20} color={palette.blue} />
         <Text style={styles.cardTitle}>Payslip</Text>
       </View>
       <Text style={styles.cardMainText}>Month: {data.month}</Text>
       <Text style={styles.cardSubText}>Salary: {data.salary || 'Confidential'}</Text>
       <Pressable onPress={() => router.push(`/payroll-details?id=${data.id}` as any)} style={styles.cardActionBtn}>
         <Text style={styles.cardActionText}>View Payslip PDF</Text>
-        <Ionicons name="chevron-forward" size={14} color="#DB2777" />
+        <Icon name="chevron-forward" size={14} color={palette.blue} />
       </Pressable>
     </View>
   );
@@ -210,14 +211,14 @@ registerMessageRenderer('project', ({ item }) => {
   return (
     <View style={styles.cardContainer}>
       <View style={styles.cardHeaderRow}>
-        <Ionicons name="grid-outline" size={20} color="#4F46E5" />
+        <Icon name="grid-outline" size={20} color={palette.blue} />
         <Text style={styles.cardTitle}>Project Details</Text>
       </View>
       <Text style={styles.cardMainText} numberOfLines={1}>{data.title}</Text>
       <Text style={styles.cardSubText}>Category: {data.category} • Status: {data.status}</Text>
       <Pressable onPress={() => router.push(`/project-details?id=${data.id}` as any)} style={styles.cardActionBtn}>
         <Text style={styles.cardActionText}>Open Project dashboard</Text>
-        <Ionicons name="chevron-forward" size={14} color="#4F46E5" />
+        <Icon name="chevron-forward" size={14} color={palette.blue} />
       </Pressable>
     </View>
   );
@@ -231,14 +232,14 @@ registerMessageRenderer('meeting', ({ item }) => {
   return (
     <View style={styles.cardContainer}>
       <View style={styles.cardHeaderRow}>
-        <Ionicons name="today-outline" size={20} color="#0EA5E9" />
+        <Icon name="today-outline" size={20} color={palette.blue} />
         <Text style={styles.cardTitle}>Calendar Meeting</Text>
       </View>
       <Text style={styles.cardMainText} numberOfLines={1}>{data.title}</Text>
       <Text style={styles.cardSubText}>Time: {data.time} • Room: {data.roomId}</Text>
       <Pressable onPress={() => router.push(`/chat/${data.roomId}` as any)} style={styles.cardActionBtn}>
         <Text style={styles.cardActionText}>Join Video Conference</Text>
-        <Ionicons name="videocam" size={14} color="#0EA5E9" style={{ marginLeft: 6 }} />
+        <Icon name="videocam" size={14} color={palette.blue} style={{ marginLeft: 6 }} />
       </Pressable>
     </View>
   );
@@ -252,14 +253,14 @@ registerMessageRenderer('contact', ({ item }) => {
   return (
     <View style={styles.cardContainer}>
       <View style={styles.cardHeaderRow}>
-        <Ionicons name="person-circle-outline" size={22} color="#6366F1" />
+        <Icon name="person-circle-outline" size={22} color={palette.blue} />
         <Text style={styles.cardTitle}>Contact Shared</Text>
       </View>
       <Text style={styles.cardMainText}>{data.name}</Text>
       <Text style={styles.cardSubText}>{data.role} • {data.department}</Text>
       <Pressable onPress={() => router.push(`/chat/contact-info?id=${data.id}` as any)} style={styles.cardActionBtn}>
         <Text style={styles.cardActionText}>View Contact Profile</Text>
-        <Ionicons name="chevron-forward" size={14} color="#6366F1" />
+        <Icon name="chevron-forward" size={14} color={palette.blue} />
       </Pressable>
     </View>
   );
@@ -277,14 +278,14 @@ registerMessageRenderer('location', ({ item }) => {
   return (
     <View style={styles.cardContainer}>
       <View style={styles.cardHeaderRow}>
-        <Ionicons name="pin-outline" size={20} color="#EF4444" />
+        <Icon name="pin-outline" size={20} color={palette.red} />
         <Text style={styles.cardTitle}>Location Pin</Text>
       </View>
       <Text style={styles.cardMainText} numberOfLines={1}>{data.address || 'Shared coordinates'}</Text>
       <Text style={styles.cardSubText}>{data.latitude.toFixed(4)}, {data.longitude.toFixed(4)}</Text>
       <Pressable onPress={handleOpenMap} style={styles.cardActionBtn}>
         <Text style={styles.cardActionText}>View in Google Maps</Text>
-        <Ionicons name="map-outline" size={14} color="#EF4444" style={{ marginLeft: 6 }} />
+        <Icon name="map-outline" size={14} color={palette.red} style={{ marginLeft: 6 }} />
       </Pressable>
     </View>
   );
@@ -308,12 +309,12 @@ const styles = StyleSheet.create({
   },
   cardContainer: {
     width: 220,
-    backgroundColor: 'rgba(255, 255, 255, 0.04)',
+    backgroundColor: palette.white + '0A',
     borderRadius: 8,
     padding: 10,
     marginVertical: 4,
     borderWidth: 0.5,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: palette.white + '1A',
   },
   cardHeaderRow: {
     flexDirection: 'row',
@@ -322,20 +323,20 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 11,
-    color: '#94A3B8',
+    color: lightColors.textLight,
     fontWeight: 'bold',
     marginLeft: 6,
     flex: 1,
   },
   cardMainText: {
     fontSize: 14,
-    color: '#FFFFFF',
+    color: palette.white,
     fontWeight: 'bold',
     marginBottom: 2,
   },
   cardSubText: {
     fontSize: 10,
-    color: '#CBD5E1',
+    color: lightColors.border,
     marginBottom: 8,
   },
   cardActionBtn: {
@@ -344,12 +345,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingVertical: 6,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.15)',
+    borderColor: palette.white + '26',
     borderRadius: 6,
   },
   cardActionText: {
     fontSize: 11,
-    color: '#FFFFFF',
+    color: palette.white,
     fontWeight: 'bold',
     marginRight: 4,
   },
@@ -359,7 +360,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   badgeText: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 8,
     fontWeight: 'bold',
   },

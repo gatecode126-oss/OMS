@@ -8,6 +8,7 @@
 import React, { useState } from 'react';
 import { Pressable, Image, View, ActivityIndicator, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
+import { palette, darkColors } from '../../../../shared/theme/tokens';
 
 const BUBBLE_WIDTH = 220;
 const BUBBLE_HEIGHT = 165;
@@ -53,7 +54,7 @@ export const ImageMessage: React.FC<ImageMessageProps> = ({
       {/* Skeleton while loading */}
       {isLoading && (
         <View style={styles.skeleton}>
-          <ActivityIndicator size="small" color="rgba(255,255,255,0.6)" />
+          <ActivityIndicator size="small" color={palette.white + '99'} />
         </View>
       )}
 
@@ -91,11 +92,11 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     overflow: 'hidden',
     marginBottom: 4,
-    backgroundColor: '#1E293B',
+    backgroundColor: darkColors.surface,
   },
   skeleton: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: '#1E293B',
+    backgroundColor: darkColors.surface,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -104,14 +105,14 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   errorPlaceholder: {
-    backgroundColor: '#334155',
+    backgroundColor: darkColors.border,
   },
   brokenIcon: {
     width: 32,
     height: 32,
     borderRadius: 4,
     borderWidth: 2,
-    borderColor: 'rgba(255,255,255,0.3)',
+    borderColor: palette.white + '4C',
     borderStyle: 'dashed',
   },
 });

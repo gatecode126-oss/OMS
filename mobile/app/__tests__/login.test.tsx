@@ -25,12 +25,12 @@ describe('LoginScreen', () => {
   });
 
   it('should render brand elements, inputs, and button correctly', () => {
-    const { getByPlaceholderText, getAllByText, getByText } = render(<LoginScreen />);
+    const { getByPlaceholderText, getAllByText, getByRole } = render(<LoginScreen />);
     
     expect(getAllByText('Acme Corp').length).toBeGreaterThan(0);
-    expect(getByPlaceholderText('Enter employee ID or email')).toBeTruthy();
-    expect(getByPlaceholderText('Enter your password')).toBeTruthy();
-    expect(getByText('Sign In')).toBeTruthy();
+    expect(getByPlaceholderText('name@company.com')).toBeTruthy();
+    expect(getByPlaceholderText('Your password')).toBeTruthy();
+    expect(getByRole('button', { name: 'Log in' })).toBeTruthy();
   });
 
   it('should call setField when inputs are changed', () => {
@@ -46,11 +46,11 @@ describe('LoginScreen', () => {
 
     const { getByPlaceholderText } = render(<LoginScreen />);
     
-    fireEvent.changeText(getByPlaceholderText('Enter employee ID or email'), 'employee@acme.com');
+    fireEvent.changeText(getByPlaceholderText('name@company.com'), 'employee@acme.com');
     expect(mockSetField).toHaveBeenCalledWith('identifier', 'employee@acme.com');
   });
 
-  it('should call submit when the Sign In button is pressed', async () => {
+  it('should call submit when the Log in button is pressed', async () => {
     const mockSubmit = jest.fn();
     (useLogin as jest.Mock).mockReturnValue({
       form: { identifier: 'employee@acme.com', password: 'password123' },
@@ -63,8 +63,8 @@ describe('LoginScreen', () => {
 
     const { getByRole } = render(<LoginScreen />);
 
-    // Press Sign In button
-    fireEvent.press(getByRole('button', { name: 'Sign In' }));
+    // Press Log in button
+    fireEvent.press(getByRole('button', { name: 'Log in' }));
     expect(mockSubmit).toHaveBeenCalled();
   });
 

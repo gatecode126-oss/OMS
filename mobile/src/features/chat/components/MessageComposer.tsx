@@ -19,11 +19,12 @@ import {
   Keyboard,
   Platform,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../shared/components/Icon';
 import useTheme from '../../../shared/hooks/useTheme';
 import { ChatMessage } from '../types';
 import VoiceRecorder from './VoiceRecorder';
 import { EdgeInsets } from 'react-native-safe-area-context';
+import { palette, lightColors, darkColors } from '../../../shared/theme/tokens';
 
 // Gesture thresholds (px)
 const CANCEL_THRESHOLD_X = -60;   // slide left by 60px → cancel
@@ -181,7 +182,7 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
           <View style={[styles.composerMainCard, { backgroundColor: colors.surface }]}>
             {/* Reply Preview Bar */}
             {replyTo && (
-              <View style={[styles.contextBar, { backgroundColor: isDark ? '#1E293B' : '#F1F5F9', borderLeftColor: colors.primary }]}>
+              <View style={[styles.contextBar, { backgroundColor: isDark ? darkColors.surface : lightColors.neutralLight, borderLeftColor: colors.primary }]}>
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontSize: 12, fontFamily: typography.fonts.bold, color: colors.primary }}>
                     {replyTo.senderName}
@@ -191,14 +192,14 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
                   </Text>
                 </View>
                 <Pressable onPress={onClearReply} hitSlop={10}>
-                  <Ionicons name="close" size={16} color={colors.textLight} />
+                  <Icon name="close" size={16} color={colors.textLight} />
                 </Pressable>
               </View>
             )}
 
             {/* Edit Mode Preview Bar */}
             {isEditingMode && (
-              <View style={[styles.contextBar, { backgroundColor: isDark ? '#1E293B' : '#F1F5F9', borderLeftColor: colors.warning }]}>
+              <View style={[styles.contextBar, { backgroundColor: isDark ? darkColors.surface : lightColors.neutralLight, borderLeftColor: colors.warning }]}>
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontSize: 12, fontFamily: typography.fonts.bold, color: colors.warning }}>
                     Editing Message
@@ -208,7 +209,7 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
                   </Text>
                 </View>
                 <Pressable onPress={onClearEdit} hitSlop={10}>
-                  <Ionicons name="close" size={16} color={colors.textLight} />
+                  <Icon name="close" size={16} color={colors.textLight} />
                 </Pressable>
               </View>
             )}
@@ -255,13 +256,13 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
           recordingLocked ? (
             <View style={styles.lockedControls}>
               <Pressable onPress={onCancelRecording} style={styles.lockControlBtn} hitSlop={8}>
-                <Ionicons name="trash-outline" size={20} color={colors.danger} />
+                <Icon name="trash-outline" size={20} color={colors.danger} />
               </Pressable>
               <Pressable
                 onPress={onStopAndSendRecording}
-                style={[styles.sendBtn, { backgroundColor: '#075E54' }]}
+                style={[styles.sendBtn, { backgroundColor: palette.green }]}
               >
-                <Ionicons name="send" size={18} color="#FFFFFF" />
+                <Icon name="send" size={18} color={palette.white} />
               </Pressable>
             </View>
           ) : (
@@ -269,7 +270,7 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
               {...micPanResponder.panHandlers}
               style={[styles.sendBtn, { backgroundColor: colors.danger }]}
             >
-              <Ionicons name="mic" size={18} color="#FFFFFF" />
+              <Icon name="mic" size={18} color={palette.white} />
             </View>
           )
         ) : messageText.trim() ? (
@@ -277,7 +278,7 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
             onPress={onSend}
             style={[styles.sendBtn, { backgroundColor: colors.primary }]}
           >
-            <Ionicons name="send" size={18} color="#FFFFFF" />
+            <Icon name="send" size={18} color={palette.white} />
           </Pressable>
         ) : (
           <Pressable
@@ -285,7 +286,7 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
             style={[styles.sendBtn, { backgroundColor: colors.primary }]}
             delayLongPress={200}
           >
-            <Ionicons name="mic" size={18} color="#FFFFFF" />
+            <Icon name="mic" size={18} color={palette.white} />
           </Pressable>
         )}
       </View>
@@ -309,7 +310,7 @@ const styles = StyleSheet.create({
     borderWidth: 0.5,
     borderColor: 'transparent',
     elevation: 2,
-    shadowColor: '#000',
+    shadowColor: palette.ink,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.08,
     shadowRadius: 3,
@@ -343,7 +344,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 2,
-    shadowColor: '#000',
+    shadowColor: palette.ink,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.08,
     shadowRadius: 3,
@@ -367,7 +368,7 @@ const styles = StyleSheet.create({
     marginVertical: 6,
     borderWidth: 0.5,
     elevation: 1,
-    shadowColor: '#000',
+    shadowColor: palette.ink,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.05,
     shadowRadius: 2,

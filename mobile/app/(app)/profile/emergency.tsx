@@ -1,39 +1,12 @@
-/**
- * @file emergency.tsx
- * @description Emergency Contact Screen with inline toggled edit mode, inputs, validations, and backend sync.
- */
-
+/** Emergency contact. */
 import React, { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  StyleSheet,
-  StatusBar,
-  Pressable,
-  TextInput,
-  ActivityIndicator,
-  Linking,
-} from 'react-native';
-import { useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
-import useTheme from '../../../src/shared/hooks/useTheme';
+import { Linking } from 'react-native';
+import { Phone } from 'lucide-react-native';
+import { Card, Empty, FormField, PrimaryButton } from '../../../src/shared/components/ui';
 import useAuthStore from '../../../src/shared/store/authStore';
-import { toast } from '../../../src/shared/components';
-import {
-  useProfile,
-  useEmergencyContacts,
-  useUpdateProfile,
-  InfoCard,
-  InfoRow,
-  InnerPageSkeleton,
-} from '../../../src/features/profile';
-
+import { toast } from '../../../src/shared/components/Toast';
+import { InfoCard, InfoRow, EditScreen, useProfile, useEmergencyContacts, useUpdateProfile } from '../../../src/features/profile';
 export default function EmergencyContactsScreen() {
-  const { colors, spacing, typography, radius, shadows, isDark } = useTheme();
-  const router = useRouter();
-  const insets = useSafeAreaInsets();
 
   const { data: profile, isLoading: isProfileLoading, refetch } = useProfile();
   const { data: apiContacts, isLoading: isContactsLoading } = useEmergencyContacts();
@@ -126,168 +99,41 @@ export default function EmergencyContactsScreen() {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: isDark ? colors.background : '#F8FAFC' }]}>
-      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} backgroundColor="transparent" translucent />
-
-      {/* Header */}
-      <View style={[styles.header, { backgroundColor: colors.surface, paddingTop: insets.top + spacing.sm, paddingHorizontal: spacing.lg, paddingBottom: spacing.md, borderBottomColor: colors.border }]}>
-        <Pressable onPress={() => router.back()} style={styles.backBtn} accessibilityLabel="Go back" accessible accessibilityRole="button">
-          <Ionicons name="chevron-back" size={24} color={colors.text} />
-        </Pressable>
-        <Text style={{ fontSize: typography.sizes.h2, fontFamily: typography.fonts.bold, color: colors.text }}>
-          Emergency Contact
-        </Text>
-        {isEditing ? (
-          <View style={{ flexDirection: 'row', gap: 12 }}>
-            <Pressable onPress={handleCancel} style={styles.textActionBtn}>
-              <Text style={{ color: colors.textMuted, fontFamily: typography.fonts.bold }}>Cancel</Text>
-            </Pressable>
-            <Pressable onPress={handleSave} disabled={updateProfileMutation.isPending} style={[styles.textActionBtn, { backgroundColor: colors.primary, borderRadius: radius.md, paddingHorizontal: 12, paddingVertical: 6 }]}>
-              {updateProfileMutation.isPending ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
-              ) : (
-                <Text style={{ color: '#FFFFFF', fontFamily: typography.fonts.bold }}>Save</Text>
-              )}
-            </Pressable>
-          </View>
-        ) : (
-          <Pressable onPress={() => setIsEditing(true)} style={styles.editBtn} accessibilityLabel="Edit emergency contact">
-            <Ionicons name="create-outline" size={22} color={colors.primary} />
-          </Pressable>
-        )}
-      </View>
-
-      {isLoading ? (
-        <ScrollView contentContainerStyle={{ paddingTop: spacing.lg, paddingBottom: insets.bottom + spacing.xxl }} showsVerticalScrollIndicator={false}>
-          <InnerPageSkeleton />
-        </ScrollView>
+    <EditScreen
+      title="Emergency contact"
+      editing={isEditing}
+      loading={isLoading}
+      canEdit={!!profile}
+      saving={updateProfileMutation.isPending}
+      onEdit={() => setIsEditing(true)}
+      onCancel={handleCancel}
+      onSave={handleSave}
+      onRetry={refetch}
+    >
+      {isEditing ? (
+        <Card style={{ gap: 10 }}>
+          <FormField label="Contact name (required)" value={name} onChangeText={setName} />
+          <FormField label="Relationship (required)" value={relationship} onChangeText={setRelationship} placeholder="e.g. Spouse, Father, Mother" />
+          <FormField label="Primary phone (required)" value={phone} onChangeText={setPhone} keyboardType="phone-pad" />
+          <FormField label="Alternate phone" value={phoneAlt} onChangeText={setPhoneAlt} keyboardType="phone-pad" />
+        </Card>
       ) : (
-        <ScrollView
-          contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingTop: spacing.lg, paddingBottom: insets.bottom + spacing.xxl }}
-          showsVerticalScrollIndicator={false}
-        >
-          {isEditing ? (
-            <View style={[styles.formContainer, { backgroundColor: colors.card, borderRadius: radius.lg, borderColor: colors.border, borderWidth: 1, padding: spacing.lg }, shadows.light]}>
-              <Text style={[styles.formLabel, { color: colors.textMuted, fontFamily: typography.fonts.bold }]}>Contact Name (Required)</Text>
-              <TextInput
-                value={name}
-                onChangeText={setName}
-                placeholder="Full Name"
-                placeholderTextColor={colors.textLight}
-                style={[styles.input, { color: colors.text, borderColor: colors.border, borderRadius: radius.md, backgroundColor: isDark ? colors.background : '#F8FAFC' }]}
-              />
-
-              <Text style={[styles.formLabel, { color: colors.textMuted, fontFamily: typography.fonts.bold }]}>Relationship (Required)</Text>
-              <TextInput
-                value={relationship}
-                onChangeText={setRelationship}
-                placeholder="e.g. Spouse, Father, Mother"
-                placeholderTextColor={colors.textLight}
-                style={[styles.input, { color: colors.text, borderColor: colors.border, borderRadius: radius.md, backgroundColor: isDark ? colors.background : '#F8FAFC' }]}
-              />
-
-              <Text style={[styles.formLabel, { color: colors.textMuted, fontFamily: typography.fonts.bold }]}>Primary Phone (Required)</Text>
-              <TextInput
-                value={phone}
-                onChangeText={setPhone}
-                keyboardType="phone-pad"
-                placeholder="Mobile number"
-                placeholderTextColor={colors.textLight}
-                style={[styles.input, { color: colors.text, borderColor: colors.border, borderRadius: radius.md, backgroundColor: isDark ? colors.background : '#F8FAFC' }]}
-              />
-
-              <Text style={[styles.formLabel, { color: colors.textMuted, fontFamily: typography.fonts.bold }]}>Alternate Phone</Text>
-              <TextInput
-                value={phoneAlt}
-                onChangeText={setPhoneAlt}
-                keyboardType="phone-pad"
-                placeholder="Alternate phone number"
-                placeholderTextColor={colors.textLight}
-                style={[styles.input, { color: colors.text, borderColor: colors.border, borderRadius: radius.md, backgroundColor: isDark ? colors.background : '#F8FAFC' }]}
-              />
-            </View>
-          ) : contacts.length === 0 ? (
-            <Pressable onPress={() => setIsEditing(true)} style={[styles.emptyContainer, { backgroundColor: colors.card, borderColor: colors.border, borderRadius: radius.lg }, shadows.light]}>
-              <Ionicons name="people-outline" size={48} color={colors.textMuted} />
-              <Text style={{ fontSize: 16, fontFamily: typography.fonts.bold, color: colors.text, marginTop: spacing.md }}>
-                No Emergency Contact Set
-              </Text>
-              <Text style={{ fontSize: 13, fontFamily: typography.fonts.medium, color: colors.textMuted, marginTop: 4, textAlign: 'center', paddingHorizontal: spacing.xl }}>
-                Tap here to add emergency contact details like name, phone, and relationship.
-              </Text>
-            </Pressable>
-          ) : (
-            contacts.map((contact, idx) => (
-              <InfoCard
-                key={contact.id || idx}
-                title={contact.relationship ? `${contact.name} (${contact.relationship})` : contact.name}
-                icon="call-outline"
-                iconColor={colors.danger}
-              >
-                <InfoRow label="Contact Name" value={contact.name} />
-                <InfoRow label="Relationship" value={contact.relationship} />
-                <InfoRow label="Primary Phone" value={contact.primaryPhone || contact.phone} valueColor={colors.primary} />
-                <InfoRow label="Alternate Phone" value={contact.alternatePhone} />
-
-                {(contact.primaryPhone || contact.phone) && (
-                  <Pressable
-                    onPress={() => handleCall(contact.primaryPhone || contact.phone)}
-                    style={[
-                      styles.callBtn,
-                      {
-                        backgroundColor: `${colors.primary}12`,
-                        borderRadius: radius.md,
-                        marginTop: spacing.md,
-                        padding: spacing.md,
-                      },
-                    ]}
-                  >
-                    <Ionicons name="call" size={18} color={colors.primary} style={{ marginRight: 8 }} />
-                    <Text style={{ fontSize: typography.sizes.body, fontFamily: typography.fonts.semibold, color: colors.primary }}>
-                      Call Contact
-                    </Text>
-                  </Pressable>
-                )}
-              </InfoCard>
-            ))
-          )}
-        </ScrollView>
+        contacts.length === 0 ? (
+          <Empty icon={Phone} title="No emergency contact" detail="Add a name, phone and relationship." action={profile ? 'Add contact' : undefined} onAction={() => setIsEditing(true)} />
+        ) : (
+          contacts.map((contact, idx) => (
+            <InfoCard key={contact.id || idx} title={contact.relationship ? `${contact.name} (${contact.relationship})` : contact.name}>
+              <InfoRow label="Contact name" value={contact.name} />
+              <InfoRow label="Relationship" value={contact.relationship} />
+              <InfoRow label="Primary phone" value={contact.primaryPhone || contact.phone} />
+              <InfoRow label="Alternate phone" value={contact.alternatePhone} />
+              {(contact.primaryPhone || contact.phone) && (
+                <PrimaryButton kind="soft" icon={Phone} title="Call contact" onPress={() => handleCall(contact.primaryPhone || contact.phone)} style={{ marginTop: 10 }} />
+              )}
+            </InfoCard>
+          ))
+        )
       )}
-    </View>
+    </EditScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1 },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1 },
-  backBtn: { width: 40, height: 40, justifyContent: 'center', alignItems: 'center' },
-  editBtn: { width: 40, height: 40, justifyContent: 'center', alignItems: 'center' },
-  textActionBtn: { justifyContent: 'center', alignItems: 'center' },
-  formContainer: {
-    gap: 12,
-  },
-  formLabel: {
-    fontSize: 11,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-    marginBottom: -4,
-  },
-  input: {
-    height: 48,
-    borderWidth: 1,
-    paddingHorizontal: 12,
-    fontSize: 15,
-  },
-  callBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  emptyContainer: {
-    padding: 32,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderStyle: 'dashed',
-  },
-});

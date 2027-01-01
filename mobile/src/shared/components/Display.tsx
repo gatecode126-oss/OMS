@@ -17,8 +17,9 @@ import Animated, {
   useAnimatedStyle,
   withSpring,
 } from 'react-native-reanimated';
+import { corner, elevation } from '../theme/tokens';
 import useTheme from '../hooks/useTheme';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, IconName } from './Icon';
 import { Avatar } from './Avatar';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -29,7 +30,7 @@ interface CardProps {
 }
 
 export const Card: React.FC<CardProps> = ({ children, style }) => {
-  const { colors, radius, shadows } = useTheme();
+  const { colors } = useTheme();
 
   return (
     <View
@@ -37,11 +38,9 @@ export const Card: React.FC<CardProps> = ({ children, style }) => {
         styles.card,
         {
           backgroundColor: colors.card,
-          borderRadius: radius.lg,
-          borderColor: colors.border,
-          borderWidth: 1,
+          borderRadius: corner.card,
+          boxShadow: elevation.card,
         },
-        shadows.light,
         style,
       ]}
     >
@@ -100,7 +99,7 @@ interface StatCardProps {
     value: string;
     type: 'positive' | 'negative' | 'neutral';
   };
-  icon?: keyof typeof Ionicons.glyphMap;
+  icon?: IconName;
   intent?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info';
   style?: StyleProp<ViewStyle>;
 }
@@ -149,7 +148,7 @@ export const StatCard: React.FC<StatCardProps> = ({
               { backgroundColor: `${colors[intent]}15` },
             ]}
           >
-            <Ionicons name={icon} size={18} color={colors[intent]} />
+            <Icon name={icon} size={18} color={colors[intent]} />
           </View>
         )}
       </View>
@@ -167,7 +166,7 @@ export const StatCard: React.FC<StatCardProps> = ({
         <View style={[styles.statFooter, { marginTop: spacing.xs }]}>
           {trend && (
             <View style={styles.trendRow}>
-              <Ionicons
+              <Icon
                 name={getTrendIcon() as any}
                 size={14}
                 color={getTrendColor()}
@@ -268,7 +267,7 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({
 interface ListItemProps {
   title: string;
   description?: string;
-  leftIcon?: keyof typeof Ionicons.glyphMap;
+  leftIcon?: IconName;
   leftAvatar?: { source?: string; name: string };
   rightElement?: React.ReactNode;
   showChevron?: boolean;
@@ -291,7 +290,7 @@ export const ListItem: React.FC<ListItemProps> = ({
   const renderContent = () => (
     <View style={[styles.listItemContent, { paddingVertical: spacing.md, paddingHorizontal: spacing.lg }]}>
       {leftIcon && (
-        <Ionicons
+        <Icon
           name={leftIcon}
           size={22}
           color={colors.textMuted}
@@ -334,7 +333,7 @@ export const ListItem: React.FC<ListItemProps> = ({
       {rightElement}
 
       {showChevron && onPress && (
-        <Ionicons
+        <Icon
           name="chevron-forward"
           size={18}
           color={colors.textLight}
@@ -526,7 +525,7 @@ export const Divider: React.FC<DividerProps> = ({ style }) => {
 
 const styles = StyleSheet.create({
   card: {
-    padding: 16,
+    padding: 18,
     marginBottom: 16,
   },
   statCard: {
@@ -543,7 +542,7 @@ const styles = StyleSheet.create({
   iconWrapper: {
     width: 32,
     height: 32,
-    borderRadius: 16,
+    borderRadius: 13,
     justifyContent: 'center',
     alignItems: 'center',
   },

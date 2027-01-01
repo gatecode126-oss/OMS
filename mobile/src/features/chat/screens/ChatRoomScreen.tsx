@@ -12,7 +12,7 @@ import {
 import { useLocalSearchParams, useRouter, useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useQueryClient } from '@tanstack/react-query';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../shared/components/Icon';
 
 import useTheme from '../../../shared/hooks/useTheme';
 import useAuthStore from '../../../shared/store/authStore';
@@ -58,8 +58,8 @@ import useReply from '../hooks/useReply';
 import useMessageReactions from '../hooks/useMessageReactions';
 
 // Enterprise Config & Analytics
-import { useChatFeatureFlags } from '../services/chatFeatureConfig';
 import { useChatAnalytics } from '../hooks/useChatAnalytics';
+import { palette, lightColors } from '../../../shared/theme/tokens';
 
 const ChatRoomScreenInner: React.FC = () => {
   const queryClient = useQueryClient();
@@ -83,7 +83,6 @@ const ChatRoomScreenInner: React.FC = () => {
     return { type: 'solid', value: colors.background };
   }, [wallpaperConfig, colors.background]);
 
-  const flags = useChatFeatureFlags();
   const analytics = useChatAnalytics();
 
   const [messageText, setMessageText] = useState('');
@@ -358,7 +357,6 @@ const ChatRoomScreenInner: React.FC = () => {
     handleAttachImage,
     handleCameraCapture,
     handleDocumentPicker,
-    handleMockAttachment,
   } = useAttachmentPicker({
     conversationId: conversationId || '',
     onPickedFiles: (items) => {
@@ -557,40 +555,40 @@ const ChatRoomScreenInner: React.FC = () => {
       id: 'camera',
       label: 'Camera',
       icon: 'camera',
-      backgroundColor: '#E0F2FE',
-      iconColor: '#0284C7',
+      backgroundColor: palette.sky,
+      iconColor: palette.blue,
       action: () => { handleCameraCapture(); },
     },
     {
       id: 'gallery',
       label: 'Gallery',
       icon: 'image',
-      backgroundColor: '#F0FDF4',
-      iconColor: '#16A34A',
+      backgroundColor: palette.green + '26',
+      iconColor: palette.green,
       action: () => { handleAttachImage(); },
     },
     {
       id: 'document',
       label: 'Document',
       icon: 'document-text',
-      backgroundColor: '#FEF3C7',
-      iconColor: '#D97706',
+      backgroundColor: palette.yellow + '40',
+      iconColor: palette.yellow,
       action: () => { handleDocumentPicker(); },
     },
     {
       id: 'pdf',
       label: 'PDF',
       icon: 'document',
-      backgroundColor: '#FEF2F2',
-      iconColor: '#EF4444',
+      backgroundColor: palette.pink,
+      iconColor: palette.red,
       action: () => { handleDocumentPicker(['application/pdf']); },
     },
     {
       id: 'excel',
       label: 'Excel',
       icon: 'grid',
-      backgroundColor: '#ECFDF5',
-      iconColor: '#10B981',
+      backgroundColor: palette.green + '26',
+      iconColor: palette.green,
       action: () => {
         handleDocumentPicker([
           'application/vnd.ms-excel',
@@ -603,64 +601,14 @@ const ChatRoomScreenInner: React.FC = () => {
       id: 'zip',
       label: 'Archive',
       icon: 'archive',
-      backgroundColor: '#F1F5F9',
-      iconColor: '#475569',
+      backgroundColor: lightColors.neutralLight,
+      iconColor: lightColors.textMuted,
       action: () => {
         handleDocumentPicker([
           'application/zip',
           'application/x-tar',
           'application/x-rar-compressed',
         ]);
-      },
-    },
-    flags.attendance && {
-      id: 'attendance',
-      label: 'Attendance',
-      icon: 'time',
-      backgroundColor: '#ECFDF5',
-      iconColor: '#059669',
-      action: () => {
-        const payload = JSON.stringify({
-          id: 'ATT-302',
-          date: new Date().toISOString().split('T')[0],
-          checkIn: '09:00 AM',
-          checkOut: '06:00 PM',
-          status: 'Present',
-        });
-        handleMockAttachment('Attendance', payload);
-      },
-    },
-    flags.leave && {
-      id: 'leave',
-      label: 'Leave',
-      icon: 'calendar',
-      backgroundColor: '#FFF5F5',
-      iconColor: '#E53E3E',
-      action: () => {
-        const payload = JSON.stringify({
-          id: 'LEAVE-089',
-          leaveType: 'Casual Leave Request',
-          startDate: '2026-07-20',
-          endDate: '2026-07-24',
-          status: 'Pending',
-        });
-        handleMockAttachment('Leave', payload);
-      },
-    },
-    flags.payslips && {
-      id: 'payslip',
-      label: 'Payslip',
-      icon: 'card',
-      backgroundColor: '#FDF2F8',
-      iconColor: '#DB2777',
-      action: () => {
-        const payload = JSON.stringify({
-          id: 'PAY-112',
-          month: 'June 2026',
-          salary: 'Confidential',
-          status: 'Paid',
-        });
-        handleMockAttachment('Payslip', payload);
       },
     },
   ].filter(Boolean) as AttachmentPlugin[];
@@ -677,7 +625,7 @@ const ChatRoomScreenInner: React.FC = () => {
       }}
       style={styles.inputActionBtn}
     >
-      <Ionicons
+      <Icon
         name={activeSheet === 'attachments' ? 'close-circle' : 'add-circle-outline'}
         size={26}
         color={colors.textLight}
@@ -710,7 +658,7 @@ const ChatRoomScreenInner: React.FC = () => {
       }}
       style={styles.inputActionBtn}
     >
-      <Ionicons
+      <Icon
         name={activeSheet === 'emoji' ? 'close-circle' : 'happy-outline'}
         size={26}
         color={colors.textLight}

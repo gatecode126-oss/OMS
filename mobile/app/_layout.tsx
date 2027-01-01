@@ -12,11 +12,11 @@ import { Slot, useRouter, useSegments } from 'expo-router';
 import * as ExpoSplashScreen from 'expo-splash-screen';
 import {
   useFonts,
-  Inter_400Regular,
-  Inter_500Medium,
-  Inter_600SemiBold,
-  Inter_700Bold,
-} from '@expo-google-fonts/inter';
+  InstrumentSans_400Regular,
+  InstrumentSans_500Medium,
+  InstrumentSans_600SemiBold,
+  InstrumentSans_700Bold,
+} from '@expo-google-fonts/instrument-sans';
 import RootProvider from '../src/shared/providers/RootProvider';
 import useAuthStore from '../src/shared/store/authStore';
 import useGlobalSockets from '../src/shared/hooks/useGlobalSockets';
@@ -283,10 +283,10 @@ function NavigationGate({ fontsReady }: { fontsReady: boolean }) {
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
-    'Inter-Regular': Inter_400Regular,
-    'Inter-Medium': Inter_500Medium,
-    'Inter-SemiBold': Inter_600SemiBold,
-    'Inter-Bold': Inter_700Bold,
+    'InstrumentSans-Regular': InstrumentSans_400Regular,
+    'InstrumentSans-Medium': InstrumentSans_500Medium,
+    'InstrumentSans-SemiBold': InstrumentSans_600SemiBold,
+    'InstrumentSans-Bold': InstrumentSans_700Bold,
   });
 
   const fontsReady = fontsLoaded || !!fontError;

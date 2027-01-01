@@ -9,6 +9,7 @@ import { createNotification } from '../notifications/notifications.service.js';
 import { getTenantConnection } from '../../utils/multidbConnection.js';
 import { runWithTenant } from '../../utils/tenantContext.js';
 import { emitEntitySync } from '../../services/sync.service.js';
+import { istNow } from '../../utils/istTime.js';
 
 const notifyAdminsAndManagers = async (companyId, title, message, data = {}) => {
   try {
@@ -57,12 +58,7 @@ export const findById = async (id) => {
 export const createRecord = async (data, currentUser) => {
   logger.info('Executing AttendanceService::createRecord by user: ' + currentUser?.id);
   
-  const d = new Date();
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  const todayStr = `${year}-${month}-${day}`;
-  const currentTimeStr = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  const { date: todayStr, time: currentTimeStr } = istNow();
 
   const empId = currentUser?.id || data?.employeeId;
 
@@ -116,8 +112,7 @@ export const updateRecord = async (id, data, currentUser) => {
   }
   id = existing.id || existing._id;
 
-  const d = new Date();
-  const currentTimeStr = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  const { time: currentTimeStr } = istNow();
 
   const punchInTime = new Date(existing.createdAt);
   const now = new Date();
@@ -164,7 +159,7 @@ export const deleteRecord = async (id, currentUser) => {
 
 export const findToday = async (employeeId) => {
   logger.info('Executing AttendanceService::findToday query for employee: ' + employeeId);
-  const todayStr = new Date().toISOString().split('T')[0];
+  const { date: todayStr } = istNow();
   const records = await repository.find({ employeeId, date: todayStr });
   return records[0] || null;
 };
@@ -221,13 +216,7 @@ export const qrPunch = async (employeeId, companyId) => {
       throw err;
     }
 
-    const d = new Date();
-    const year = d.getFullYear();
-    const month = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    const todayStr = `${year}-${month}-${day}`;
-
-    const currentTimeStr = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    const { date: todayStr, time: currentTimeStr } = istNow();
 
     // Find today's record
     const records = await repository.find({ employeeId, date: todayStr });

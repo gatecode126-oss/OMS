@@ -1,6 +1,7 @@
 import { View, Text, Pressable, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../shared/components/Icon';
 import useTheme from '../../../shared/hooks/useTheme';
+import { palette } from '../../../shared/theme/tokens';
 
 interface ScrollToBottomButtonProps {
   onPress: () => void;
@@ -24,7 +25,7 @@ export const ScrollToBottomButton: React.FC<ScrollToBottomButtonProps> = ({ onPr
         shadows.medium,
       ]}
     >
-      <Ionicons name="arrow-down" size={20} color={colors.primary} />
+      <Icon name="arrow-down" size={20} color={colors.primary} />
       {!!unreadCount && unreadCount > 0 && (
         <View style={[styles.badge, { backgroundColor: colors.danger }]}>
           <Text style={styles.badgeText}>{unreadCount}</Text>
@@ -54,13 +55,13 @@ const styles = StyleSheet.create({
     minWidth: 16,
     height: 16,
     borderRadius: 8,
-    backgroundColor: '#EF4444',
+    backgroundColor: palette.red,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 3,
   },
   badgeText: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 9,
     fontWeight: 'bold',
   },

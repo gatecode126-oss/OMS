@@ -12,7 +12,7 @@ import {
   ViewStyle,
 } from 'react-native';
 import useTheme from '../hooks/useTheme';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from './Icon';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 interface HeaderProps {
@@ -56,7 +56,7 @@ export const Header: React.FC<HeaderProps> = ({
             accessibilityRole="button"
             accessibilityLabel="Go back"
           >
-            <Ionicons name="arrow-back" size={24} color={colors.text} />
+            <Icon name="arrow-back" size={24} color={colors.text} />
           </Pressable>
         )}
         <Text

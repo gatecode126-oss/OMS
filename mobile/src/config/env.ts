@@ -52,7 +52,7 @@ const fallbacks: Record<Environment, Omit<Config, 'ENV'>> = {
     SECURE_STORE_KEY_PREFIX: 'oms_staging_',
   },
   production: {
-    API_URL: 'https://oms-xdcz.onrender.com',
+    API_URL: 'https://oms-yo-506c.vercel.app',
     TIMEOUT: 60000,
     APP_NAME: 'OMS',
     ENABLE_LOGGER: false,

@@ -1,8 +1,9 @@
 import React from 'react';
 import { Pressable } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../shared/components/Icon';
 import { ChatMessage } from '../types';
 import useTheme from '../../../shared/hooks/useTheme';
+import { palette } from '../../../shared/theme/tokens';
 
 interface MessageStatusProps {
   msg: ChatMessage;
@@ -28,30 +29,30 @@ export const MessageStatus: React.FC<MessageStatusProps> = ({ msg, currentUserId
   if (status === 'failed') {
     return (
       <Pressable onPress={() => onRetry(msg)} style={{ marginLeft: 4 }}>
-        <Ionicons name="alert-circle" size={16} color={colors.danger} />
+        <Icon name="alert-circle" size={16} color={colors.danger} />
       </Pressable>
     );
   }
 
   let iconName = 'checkmark';
-  let iconColor = 'rgba(255,255,255,0.6)';
+  let iconColor = palette.white + '99';
 
   if (status === 'pending' || status === 'sending') {
     iconName = 'time-outline';
-    iconColor = 'rgba(255,255,255,0.4)';
+    iconColor = palette.white + '66';
   } else if (status === 'delivered') {
     iconName = 'checkmark-done';
-    iconColor = 'rgba(255,255,255,0.6)';
+    iconColor = palette.white + '99';
   } else if (status === 'read') {
     iconName = 'checkmark-done';
-    iconColor = '#38BDF8';
+    iconColor = palette.blue;
   } else if (status === 'retrying') {
     iconName = 'refresh-outline';
-    iconColor = 'rgba(255,255,255,0.4)';
+    iconColor = palette.white + '66';
   }
 
   return (
-    <Ionicons
+    <Icon
       name={iconName as any}
       size={14}
       color={iconColor}

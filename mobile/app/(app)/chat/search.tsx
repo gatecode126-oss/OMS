@@ -18,12 +18,13 @@ import {
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../src/shared/components/Icon';
 import useTheme from '../../../src/shared/hooks/useTheme';
 import { useConversationSearch } from '../../../src/features/chat/hooks/useChat';
 import { Avatar } from '../../../src/shared/components/Avatar';
 import { toast } from '../../../src/shared/components';
 import secureStore from '../../../src/shared/services/secureStore';
+import { palette, lightColors, darkColors } from '../../../src/shared/theme/tokens';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -84,7 +85,7 @@ export default function SearchScreen() {
   };
 
   // Search execution via Query hook
-  const { data: searchResults = [], isLoading, isRefetching } = useConversationSearch(
+  const { data: searchResults = [], isLoading } = useConversationSearch(
     conversationId,
     debouncedQuery
   );
@@ -147,12 +148,12 @@ export default function SearchScreen() {
           },
         ]}
       >
-        <Ionicons name={icon as any} size={14} color={isSelected ? '#FFFFFF' : colors.textMuted} style={{ marginRight: 6 }} />
+        <Icon name={icon as any} size={14} color={isSelected ? palette.white : colors.textMuted} style={{ marginRight: 6 }} />
         <Text
           style={[
             styles.pillText,
             {
-              color: isSelected ? '#FFFFFF' : colors.text,
+              color: isSelected ? palette.white : colors.text,
               fontFamily: isSelected ? typography.fonts.semibold : typography.fonts.medium,
             },
           ]}
@@ -198,8 +199,8 @@ export default function SearchScreen() {
           </Text>
 
           {item.media && (
-            <View style={[styles.mediaIndicator, { backgroundColor: isDark ? '#1E293B' : '#F1F5F9', borderRadius: radius.sm }]}>
-              <Ionicons
+            <View style={[styles.mediaIndicator, { backgroundColor: isDark ? darkColors.surface : lightColors.neutralLight, borderRadius: radius.sm }]}>
+              <Icon
                 name={item.type === 'image' ? 'image-outline' : item.type === 'video' ? 'videocam-outline' : 'document-attach-outline'}
                 size={14}
                 color={colors.primary}
@@ -215,16 +216,16 @@ export default function SearchScreen() {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: isDark ? colors.background : '#F8FAFC' }]}>
+    <View style={[styles.container, { backgroundColor: isDark ? colors.background : lightColors.neutralLight }]}>
       {/* Search Header */}
       <View style={[styles.header, { paddingTop: insets.top + 8, backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
         <View style={styles.searchBarRow}>
           <Pressable onPress={() => router.back()} style={styles.backButton}>
-            <Ionicons name="arrow-back" size={24} color={colors.text} />
+            <Icon name="arrow-back" size={24} color={colors.text} />
           </Pressable>
 
-          <View style={[styles.searchInputWrapper, { backgroundColor: isDark ? '#1E293B' : '#F1F5F9', borderRadius: radius.lg }]}>
-            <Ionicons name="search" size={18} color={colors.textMuted} style={{ marginRight: spacing.sm }} />
+          <View style={[styles.searchInputWrapper, { backgroundColor: isDark ? darkColors.surface : lightColors.neutralLight, borderRadius: radius.lg }]}>
+            <Icon name="search" size={18} color={colors.textMuted} style={{ marginRight: spacing.sm }} />
             <TextInput
               style={[styles.searchInput, { color: colors.text, fontFamily: typography.fonts.regular }]}
               placeholder="Search messages, media, files..."
@@ -237,7 +238,7 @@ export default function SearchScreen() {
             />
             {searchQuery.length > 0 && (
               <Pressable onPress={() => setSearchQuery('')} style={{ padding: 4 }}>
-                <Ionicons name="close-circle" size={16} color={colors.textMuted} />
+                <Icon name="close-circle" size={16} color={colors.textMuted} />
               </Pressable>
             )}
           </View>
@@ -252,7 +253,7 @@ export default function SearchScreen() {
               },
             ]}
           >
-            <Ionicons name="options-outline" size={20} color={showFilters ? colors.primary : colors.text} />
+            <Icon name="options-outline" size={20} color={showFilters ? colors.primary : colors.text} />
           </Pressable>
         </View>
 
@@ -306,7 +307,7 @@ export default function SearchScreen() {
       )}
 
       {/* Search Content */}
-      {isLoading || isRefetching ? (
+      {isLoading ? (
         <View style={styles.centerContainer}>
           <ActivityIndicator size="large" color={colors.primary} />
           <Text style={[styles.loadingText, { color: colors.textMuted, fontFamily: typography.fonts.medium }]}>
@@ -335,18 +336,18 @@ export default function SearchScreen() {
                   onPress={() => setSearchQuery(historyQuery)}
                   style={[styles.historyItem, { borderBottomColor: colors.border }]}
                 >
-                  <Ionicons name="time-outline" size={16} color={colors.textMuted} style={{ marginRight: 10 }} />
+                  <Icon name="time-outline" size={16} color={colors.textMuted} style={{ marginRight: 10 }} />
                   <Text style={[styles.historyItemText, { color: colors.text, fontFamily: typography.fonts.regular }]}>
                     {historyQuery}
                   </Text>
-                  <Ionicons name="arrow-forward" size={14} color={colors.textMuted} style={{ marginLeft: 'auto' }} />
+                  <Icon name="arrow-forward" size={14} color={colors.textMuted} style={{ marginLeft: 'auto' }} />
                 </Pressable>
               ))}
             </View>
           ) : (
             <View style={styles.centerContainer}>
-              <View style={[styles.iconContainer, { backgroundColor: isDark ? '#1E293B' : '#E2E8F0' }]}>
-                <Ionicons name="search" size={40} color={colors.textMuted} />
+              <View style={[styles.iconContainer, { backgroundColor: isDark ? darkColors.surface : lightColors.border }]}>
+                <Icon name="search" size={40} color={colors.textMuted} />
               </View>
               <Text style={[styles.emptyTitle, { color: colors.text, fontFamily: typography.fonts.bold }]}>
                 Search Chat Content
@@ -367,8 +368,8 @@ export default function SearchScreen() {
         />
       ) : (
         <View style={styles.centerContainer}>
-          <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(239, 68, 68, 0.1)' : '#FEF2F2' }]}>
-            <Ionicons name="information-circle-outline" size={40} color={colors.danger} />
+          <View style={[styles.iconContainer, { backgroundColor: isDark ? palette.red + '1A' : palette.pink }]}>
+            <Icon name="information-circle-outline" size={40} color={colors.danger} />
           </View>
           <Text style={[styles.emptyTitle, { color: colors.text, fontFamily: typography.fonts.bold }]}>
             No Results Found

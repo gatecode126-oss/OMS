@@ -23,41 +23,72 @@ export interface ThemeColors {
 }
 
 export const lightColors: ThemeColors = {
-  primary: '#4F46E5', // Indigo 600 (default)
-  secondary: '#0EA5E9', // Sky 500
-  success: '#10B981', // Emerald 500
-  warning: '#F59E0B', // Amber 500
-  danger: '#EF4444', // Red 500
-  info: '#3B82F6', // Blue 500
-  background: '#F8FAFC', // Slate 50
+  primary: '#3D5BD9',
+  secondary: '#5670E0',
+  success: '#7BCBA4',
+  warning: '#F2D675',
+  danger: '#BB4444',
+  info: '#3D5BD9',
+  background: '#EEF0F6',
   surface: '#FFFFFF',
   card: '#FFFFFF',
-  border: '#E2E8F0', // Slate 200
-  text: '#0F172A', // Slate 900
-  textMuted: '#64748B', // Slate 500
-  textLight: '#94A3B8', // Slate 400
-  neutral: '#475569', // Slate 600
-  neutralLight: '#F1F5F9', // Slate 100
-  shadow: 'rgba(15, 23, 42, 0.08)',
+  border: '#ECEDF0',
+  text: '#17181D',
+  textMuted: '#55565E',
+  textLight: '#8A8B93',
+  neutral: '#55565E',
+  neutralLight: '#ECEDF0',
+  shadow: 'rgba(23,24,29,0.07)',
 };
 
 export const darkColors: ThemeColors = {
-  primary: '#6366F1', // Indigo 500
-  secondary: '#38BDF8', // Sky 400
-  success: '#34D399', // Emerald 400
-  warning: '#FBBF24', // Amber 400
-  danger: '#F87171', // Red 400
-  info: '#60A5FA', // Blue 400
-  background: '#090D16', // Dark background
-  surface: '#111827', // Gray 900
-  card: '#1F2937', // Gray 800
-  border: '#374151', // Gray 700
-  text: '#F9FAFB', // Gray 50
-  textMuted: '#9CA3AF', // Gray 400
-  textLight: '#6B7280', // Gray 500
-  neutral: '#9CA3AF',
-  neutralLight: '#1E293B',
-  shadow: 'rgba(0, 0, 0, 0.3)',
+  primary: '#6F86FF',
+  secondary: '#8FA2FF',
+  success: '#7BCBA4',
+  warning: '#F2D675',
+  danger: '#EC8A8A',
+  info: '#6F86FF',
+  background: '#0E0F13',
+  surface: '#1A1C23',
+  card: '#1A1C23',
+  border: '#2A2D36',
+  text: '#F2F3F7',
+  textMuted: '#B9BAC2',
+  textLight: '#8A8B93',
+  neutral: '#B9BAC2',
+  neutralLight: '#262932',
+  shadow: 'rgba(0,0,0,0.3)',
+};
+
+/** Fixed design accents. Same in light and dark; text on them is always `ink`. */
+export const palette = {
+  ink: '#17181D',
+  white: '#FFFFFF',
+  yellow: '#F2D675',
+  sky: '#C6DCF4',
+  green: '#7BCBA4',
+  pink: '#F7DCDC',
+  red: '#BB4444',
+  blue: '#3D5BD9',
+  onDarkMuted: '#B9BAC2',
+  ringIn: '#8C9FEA',
+  ringOut: '#EC8A8A',
+};
+
+export const gradients = {
+  background: { light: ['#EEF0F6', '#DEE0E7'], dark: ['#0E0F13', '#08090C'] },
+  blue: ['#5670E0', '#3348AE'],
+  dark: ['#2A2F4A', '#14151B'],
+};
+
+export const corner = { chip: 13, tile: 22, card: 24, hero: 28, pill: 999 };
+
+export const layout = { screenV: 20, screenH: 18, gap: 14, gridGap: 10, touch: 48 };
+
+export const elevation = {
+  card: '0px 8px 20px rgba(23,24,29,0.07)',
+  blue: '0px 14px 28px rgba(61,91,217,0.22)',
+  dark: '0px 14px 30px rgba(20,21,27,0.3)',
 };
 
 export const spacing = {
@@ -105,7 +136,7 @@ export const shadows = {
     elevation: 8,
   },
   fab: {
-    shadowColor: '#4F46E5',
+    shadowColor: '#3D5BD9',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 6,
@@ -115,10 +146,10 @@ export const shadows = {
 
 export const typography = {
   fonts: {
-    regular: 'Inter-Regular',
-    medium: 'Inter-Medium',
-    semibold: 'Inter-SemiBold',
-    bold: 'Inter-Bold',
+    regular: 'InstrumentSans-Regular',
+    medium: 'InstrumentSans-Medium',
+    semibold: 'InstrumentSans-SemiBold',
+    bold: 'InstrumentSans-Bold',
   },
   sizes: {
     display: 32,

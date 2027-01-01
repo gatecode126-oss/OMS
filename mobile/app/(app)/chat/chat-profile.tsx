@@ -22,7 +22,7 @@ import {
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../src/shared/components/Icon';
 import { useQuery } from '@tanstack/react-query';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
@@ -42,19 +42,20 @@ import {
   useBlockedUsers,
   useClearChat,
 } from '../../../src/features/chat';
+import { palette, lightColors, darkColors } from '../../../src/shared/theme/tokens';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 // ─── Status Color Map ────────────────────────────────────────────────────────
 const getStatusColor = (status: string) => {
   switch (status) {
-    case 'available': return '#10B981';
-    case 'away': return '#F59E0B';
-    case 'dnd': return '#EF4444';
-    case 'busy': return '#F97316';
-    case 'in_meeting': return '#8B5CF6';
-    case 'on_call': return '#3B82F6';
-    default: return '#94A3B8';
+    case 'available': return palette.green;
+    case 'away': return palette.yellow;
+    case 'dnd': return palette.red;
+    case 'busy': return palette.yellow;
+    case 'in_meeting': return palette.blue;
+    case 'on_call': return palette.blue;
+    default: return lightColors.textLight;
   }
 };
 
@@ -77,7 +78,7 @@ const SkeletonRow = ({ width, height = 14, style }: { width: number; height?: nu
   return (
     <View
       style={[
-        { width, height, borderRadius: 7, backgroundColor: isDark ? '#1E293B' : '#E2E8F0' },
+        { width, height, borderRadius: 7, backgroundColor: isDark ? darkColors.surface : lightColors.border },
         style,
       ]}
     />
@@ -134,7 +135,7 @@ const InfoRow = ({
       style={({ pressed }) => [
         styles.infoRow,
         {
-          backgroundColor: pressed ? (isDark ? '#1E293B' : '#F8FAFC') : 'transparent',
+          backgroundColor: pressed ? (isDark ? darkColors.surface : lightColors.neutralLight) : 'transparent',
           paddingHorizontal: spacing.lg,
           paddingVertical: 14,
         },
@@ -142,7 +143,7 @@ const InfoRow = ({
       accessibilityRole={onPress ? 'button' : 'text'}
     >
       <View style={[styles.infoIconCircle, { backgroundColor: `${iconClr}15` }]}>
-        <Ionicons name={icon as any} size={18} color={iconClr} />
+        <Icon name={icon as any} size={18} color={iconClr} />
       </View>
       <View style={{ flex: 1, marginLeft: 12 }}>
         <Text style={{ fontSize: 12, color: colors.textMuted, fontFamily: typography.fonts.medium }}>
@@ -157,7 +158,7 @@ const InfoRow = ({
       {rightElement
         ? rightElement
         : onPress
-          ? <Ionicons name="chevron-forward" size={16} color={colors.textLight} />
+          ? <Icon name="chevron-forward" size={16} color={colors.textLight} />
           : null}
     </Pressable>
   );
@@ -218,7 +219,7 @@ const QuickAction = ({
       accessibilityLabel={label}
     >
       <View style={[styles.quickActionCircle, { backgroundColor: `${clr}15` }]}>
-        <Ionicons name={icon as any} size={22} color={clr} />
+        <Icon name={icon as any} size={22} color={clr} />
       </View>
       <Text style={{ fontSize: 11, color: clr, fontFamily: typography.fonts.semibold, marginTop: 6, textAlign: 'center' }}>
         {label}
@@ -251,7 +252,6 @@ export default function ChatProfileScreen() {
   const [fullscreenPhoto, setFullscreenPhoto] = useState(false);
   const [blockSheetVisible, setBlockSheetVisible] = useState(false);
   const [clearSheetVisible, setClearSheetVisible] = useState(false);
-  const [reportSheetVisible, setReportSheetVisible] = useState(false);
 
   // ── Queries ─────────────────────────────────────────────────────────────────
   const { data: conversations = [] } = useConversations();
@@ -402,12 +402,12 @@ export default function ChatProfileScreen() {
   // ─── Loading State ────────────────────────────────────────────────────────────
   if (isEmployeeLoading) {
     return (
-      <View style={[styles.container, { backgroundColor: isDark ? colors.background : '#F8FAFC' }]}>
+      <View style={[styles.container, { backgroundColor: isDark ? colors.background : lightColors.neutralLight }]}>
         <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} backgroundColor="transparent" translucent />
         {/* Header skeleton */}
         <View style={[styles.header, { paddingTop: insets.top + spacing.sm, backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
           <Pressable onPress={() => router.back()} style={styles.headerBtn}>
-            <Ionicons name="arrow-back" size={24} color={colors.text} />
+            <Icon name="arrow-back" size={24} color={colors.text} />
           </Pressable>
           <Text style={{ fontSize: 17, fontFamily: typography.fonts.bold, color: colors.text }}>Chat Profile</Text>
           <View style={styles.headerBtn} />
@@ -425,7 +425,7 @@ export default function ChatProfileScreen() {
   }
 
   return (
-    <View style={[styles.container, { backgroundColor: isDark ? colors.background : '#F8FAFC' }]}>
+    <View style={[styles.container, { backgroundColor: isDark ? colors.background : lightColors.neutralLight }]}>
       <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} backgroundColor="transparent" translucent />
 
       {/* ─── HEADER ─────────────────────────────────────────────────────────── */}
@@ -440,13 +440,13 @@ export default function ChatProfileScreen() {
         ]}
       >
         <Pressable onPress={() => router.back()} style={styles.headerBtn} accessibilityRole="button" accessibilityLabel="Go back">
-          <Ionicons name="arrow-back" size={24} color={colors.text} />
+          <Icon name="arrow-back" size={24} color={colors.text} />
         </Pressable>
         <Text style={{ fontSize: 17, fontFamily: typography.fonts.bold, color: colors.text }}>
           Chat Profile
         </Text>
         <Pressable onPress={handleShareContact} style={styles.headerBtn} accessibilityRole="button" accessibilityLabel="Share contact">
-          <Ionicons name="share-outline" size={22} color={colors.text} />
+          <Icon name="share-outline" size={22} color={colors.text} />
         </Pressable>
       </View>
 
@@ -474,7 +474,7 @@ export default function ChatProfileScreen() {
               {displayName}
             </Text>
             {employee?.isVerified && (
-              <Ionicons name="checkmark-circle" size={20} color={colors.primary} />
+              <Icon name="checkmark-circle" size={20} color={colors.primary} />
             )}
           </View>
 
@@ -496,9 +496,9 @@ export default function ChatProfileScreen() {
           <Card>
             <View style={styles.quickActionsRow}>
               <QuickAction icon="chatbubble-outline" label="Message" onPress={handleMessage} color={colors.primary} />
-              <QuickAction icon="call-outline" label="Voice Call" onPress={handleVoiceCall} color="#10B981" />
-              <QuickAction icon="videocam-outline" label="Video Call" onPress={handleVideoCall} color="#6366F1" />
-              <QuickAction icon="search-outline" label="Search" onPress={handleSearch} color="#F59E0B" />
+              <QuickAction icon="call-outline" label="Voice Call" onPress={handleVoiceCall} color={palette.green} />
+              <QuickAction icon="videocam-outline" label="Video Call" onPress={handleVideoCall} color={palette.blue} />
+              <QuickAction icon="search-outline" label="Search" onPress={handleSearch} color={palette.yellow} />
             </View>
           </Card>
         </Animated.View>
@@ -509,7 +509,7 @@ export default function ChatProfileScreen() {
           <Card>
             <InfoRow
               icon="at-outline"
-              iconColor="#6366F1"
+              iconColor={palette.blue}
               label="Username"
               value={displayUsername}
               rightElement={
@@ -519,14 +519,14 @@ export default function ChatProfileScreen() {
                     toast.info(`Username: ${displayUsername}`);
                   }}
                 >
-                  <Ionicons name="copy-outline" size={16} color={colors.textLight} />
+                  <Icon name="copy-outline" size={16} color={colors.textLight} />
                 </Pressable>
               }
             />
             <Divider />
             <InfoRow
               icon="chatbubble-ellipses-outline"
-              iconColor="#8B5CF6"
+              iconColor={palette.blue}
               label="About"
               value={displayAbout}
               onPress={() => {}}
@@ -534,7 +534,7 @@ export default function ChatProfileScreen() {
             <Divider />
             <InfoRow
               icon="briefcase-outline"
-              iconColor="#F59E0B"
+              iconColor={palette.yellow}
               label="Department"
               value={displayDepartment}
               onPress={() => {}}
@@ -560,8 +560,8 @@ export default function ChatProfileScreen() {
                 { opacity: pressed ? 0.7 : 1, paddingHorizontal: spacing.lg, paddingVertical: 14 },
               ]}
             >
-              <View style={[styles.infoIconCircle, { backgroundColor: '#6366F115' }]}>
-                <Ionicons name="images-outline" size={18} color="#6366F1" />
+              <View style={[styles.infoIconCircle, { backgroundColor: palette.blue + '15' }]}>
+                <Icon name="images-outline" size={18} color={palette.blue} />
               </View>
               <Text style={{ flex: 1, fontSize: 15, fontFamily: typography.fonts.semibold, color: colors.text, marginLeft: 12 }}>
                 Media, Links & Docs
@@ -569,7 +569,7 @@ export default function ChatProfileScreen() {
               <Text style={{ fontSize: 14, fontFamily: typography.fonts.bold, color: colors.primary, marginRight: 8 }}>
                 {mediaTotalCount}
               </Text>
-              <Ionicons name="chevron-forward" size={16} color={colors.textLight} />
+              <Icon name="chevron-forward" size={16} color={colors.textLight} />
             </Pressable>
             <Divider />
             <Pressable
@@ -579,16 +579,16 @@ export default function ChatProfileScreen() {
                 { opacity: pressed ? 0.7 : 1, paddingHorizontal: spacing.lg, paddingVertical: 14 },
               ]}
             >
-              <View style={[styles.infoIconCircle, { backgroundColor: '#F59E0B15' }]}>
-                <Ionicons name="star-outline" size={18} color="#F59E0B" />
+              <View style={[styles.infoIconCircle, { backgroundColor: palette.yellow + '15' }]}>
+                <Icon name="star-outline" size={18} color={palette.yellow} />
               </View>
               <Text style={{ flex: 1, fontSize: 15, fontFamily: typography.fonts.semibold, color: colors.text, marginLeft: 12 }}>
                 Starred Messages
               </Text>
-              <Text style={{ fontSize: 14, fontFamily: typography.fonts.bold, color: '#F59E0B', marginRight: 8 }}>
+              <Text style={{ fontSize: 14, fontFamily: typography.fonts.bold, color: palette.yellow, marginRight: 8 }}>
                 {starredCount}
               </Text>
-              <Ionicons name="chevron-forward" size={16} color={colors.textLight} />
+              <Icon name="chevron-forward" size={16} color={colors.textLight} />
             </Pressable>
           </Card>
         </Animated.View>
@@ -601,30 +601,30 @@ export default function ChatProfileScreen() {
               <Card>
                 {displayCompany !== '—' && (
                   <>
-                    <InfoRow icon="business-outline" iconColor="#10B981" label="Company" value={displayCompany} />
+                    <InfoRow icon="business-outline" iconColor={palette.green} label="Company" value={displayCompany} />
                     <Divider />
                   </>
                 )}
                 {displayBranch !== '—' && (
                   <>
-                    <InfoRow icon="location-outline" iconColor="#3B82F6" label="Branch" value={displayBranch} />
+                    <InfoRow icon="location-outline" iconColor={palette.blue} label="Branch" value={displayBranch} />
                     <Divider />
                   </>
                 )}
                 {displayManager !== '—' && (
                   <>
-                    <InfoRow icon="person-outline" iconColor="#8B5CF6" label="Reporting Manager" value={displayManager} />
+                    <InfoRow icon="person-outline" iconColor={palette.blue} label="Reporting Manager" value={displayManager} />
                     <Divider />
                   </>
                 )}
                 {displayEmployeeCode !== '—' && (
                   <>
-                    <InfoRow icon="card-outline" iconColor="#6366F1" label="Employee ID" value={displayEmployeeCode} />
+                    <InfoRow icon="card-outline" iconColor={palette.blue} label="Employee ID" value={displayEmployeeCode} />
                     <Divider />
                   </>
                 )}
                 {displayJoinedDate !== '—' && (
-                  <InfoRow icon="calendar-outline" iconColor="#F59E0B" label="Joined Date" value={displayJoinedDate} />
+                  <InfoRow icon="calendar-outline" iconColor={palette.yellow} label="Joined Date" value={displayJoinedDate} />
                 )}
               </Card>
             </Animated.View>
@@ -637,8 +637,8 @@ export default function ChatProfileScreen() {
           <Card>
             {/* Mute Notifications */}
             <View style={[styles.summaryRow, { paddingHorizontal: spacing.lg, paddingVertical: 14 }]}>
-              <View style={[styles.infoIconCircle, { backgroundColor: '#6366F115' }]}>
-                <Ionicons name="notifications-outline" size={18} color="#6366F1" />
+              <View style={[styles.infoIconCircle, { backgroundColor: palette.blue + '15' }]}>
+                <Icon name="notifications-outline" size={18} color={palette.blue} />
               </View>
               <Text style={{ flex: 1, fontSize: 15, fontFamily: typography.fonts.semibold, color: colors.text, marginLeft: 12 }}>
                 Mute Notifications
@@ -652,7 +652,7 @@ export default function ChatProfileScreen() {
                   }
                 }}
                 trackColor={{ false: colors.border, true: colors.primary }}
-                thumbColor="#FFFFFF"
+                thumbColor={palette.white}
               />
             </View>
             <Divider />
@@ -665,8 +665,8 @@ export default function ChatProfileScreen() {
                 { opacity: pressed ? 0.7 : 1, paddingHorizontal: spacing.lg, paddingVertical: 14 },
               ]}
             >
-              <View style={[styles.infoIconCircle, { backgroundColor: '#10B98115' }]}>
-                <Ionicons name="time-outline" size={18} color="#10B981" />
+              <View style={[styles.infoIconCircle, { backgroundColor: palette.green + '15' }]}>
+                <Icon name="time-outline" size={18} color={palette.green} />
               </View>
               <Text style={{ flex: 1, fontSize: 15, fontFamily: typography.fonts.semibold, color: colors.text, marginLeft: 12 }}>
                 Disappearing Messages
@@ -674,7 +674,7 @@ export default function ChatProfileScreen() {
               <Text style={{ fontSize: 13, color: colors.textMuted, fontFamily: typography.fonts.medium, marginRight: 6 }}>
                 Off
               </Text>
-              <Ionicons name="chevron-forward" size={16} color={colors.textLight} />
+              <Icon name="chevron-forward" size={16} color={colors.textLight} />
             </Pressable>
             <Divider />
 
@@ -686,20 +686,20 @@ export default function ChatProfileScreen() {
                 { opacity: pressed ? 0.7 : 1, paddingHorizontal: spacing.lg, paddingVertical: 14 },
               ]}
             >
-              <View style={[styles.infoIconCircle, { backgroundColor: '#8B5CF615' }]}>
-                <Ionicons name="image-outline" size={18} color="#8B5CF6" />
+              <View style={[styles.infoIconCircle, { backgroundColor: palette.blue + '15' }]}>
+                <Icon name="image-outline" size={18} color={palette.blue} />
               </View>
               <Text style={{ flex: 1, fontSize: 15, fontFamily: typography.fonts.semibold, color: colors.text, marginLeft: 12 }}>
                 Chat Wallpaper
               </Text>
-              <Ionicons name="chevron-forward" size={16} color={colors.textLight} />
+              <Icon name="chevron-forward" size={16} color={colors.textLight} />
             </Pressable>
             <Divider />
 
             {/* Save to Camera Roll */}
             <View style={[styles.summaryRow, { paddingHorizontal: spacing.lg, paddingVertical: 14 }]}>
-              <View style={[styles.infoIconCircle, { backgroundColor: '#3B82F615' }]}>
-                <Ionicons name="download-outline" size={18} color="#3B82F6" />
+              <View style={[styles.infoIconCircle, { backgroundColor: palette.blue + '15' }]}>
+                <Icon name="download-outline" size={18} color={palette.blue} />
               </View>
               <Text style={{ flex: 1, fontSize: 15, fontFamily: typography.fonts.semibold, color: colors.text, marginLeft: 12 }}>
                 Save to Camera Roll
@@ -711,7 +711,7 @@ export default function ChatProfileScreen() {
                   toast.success(v ? 'Media will auto-save to gallery.' : 'Auto-save disabled.');
                 }}
                 trackColor={{ false: colors.border, true: colors.primary }}
-                thumbColor="#FFFFFF"
+                thumbColor={palette.white}
               />
             </View>
           </Card>
@@ -727,8 +727,8 @@ export default function ChatProfileScreen() {
                 { opacity: pressed ? 0.7 : 1, paddingHorizontal: spacing.lg, paddingVertical: 14 },
               ]}
             >
-              <View style={[styles.infoIconCircle, { backgroundColor: '#EF444415' }]}>
-                <Ionicons name="trash-outline" size={18} color={colors.danger} />
+              <View style={[styles.infoIconCircle, { backgroundColor: palette.red + '15' }]}>
+                <Icon name="trash-outline" size={18} color={colors.danger} />
               </View>
               <Text style={{ flex: 1, fontSize: 15, fontFamily: typography.fonts.semibold, color: colors.danger, marginLeft: 12 }}>
                 Clear Chat
@@ -742,26 +742,11 @@ export default function ChatProfileScreen() {
                 { opacity: pressed ? 0.7 : 1, paddingHorizontal: spacing.lg, paddingVertical: 14 },
               ]}
             >
-              <View style={[styles.infoIconCircle, { backgroundColor: '#EF444415' }]}>
-                <Ionicons name="ban-outline" size={18} color={colors.danger} />
+              <View style={[styles.infoIconCircle, { backgroundColor: palette.red + '15' }]}>
+                <Icon name="ban-outline" size={18} color={colors.danger} />
               </View>
               <Text style={{ flex: 1, fontSize: 15, fontFamily: typography.fonts.semibold, color: colors.danger, marginLeft: 12 }}>
                 {isBlocked ? 'Unblock User' : 'Block User'}
-              </Text>
-            </Pressable>
-            <Divider />
-            <Pressable
-              onPress={() => setReportSheetVisible(true)}
-              style={({ pressed }) => [
-                styles.summaryRow,
-                { opacity: pressed ? 0.7 : 1, paddingHorizontal: spacing.lg, paddingVertical: 14 },
-              ]}
-            >
-              <View style={[styles.infoIconCircle, { backgroundColor: '#EF444415' }]}>
-                <Ionicons name="flag-outline" size={18} color={colors.danger} />
-              </View>
-              <Text style={{ flex: 1, fontSize: 15, fontFamily: typography.fonts.semibold, color: colors.danger, marginLeft: 12 }}>
-                Report User
               </Text>
             </Pressable>
           </Card>
@@ -772,7 +757,7 @@ export default function ChatProfileScreen() {
       <Modal visible={fullscreenPhoto} transparent animationType="fade" onRequestClose={() => setFullscreenPhoto(false)}>
         <View style={styles.fullscreenBackdrop}>
           <Pressable style={styles.fullscreenClose} onPress={() => setFullscreenPhoto(false)}>
-            <Ionicons name="close" size={28} color="#FFFFFF" />
+            <Icon name="close" size={28} color={palette.white} />
           </Pressable>
           {displayAvatar ? (
             <Image
@@ -782,17 +767,17 @@ export default function ChatProfileScreen() {
             />
           ) : (
             <View style={[styles.fullscreenAvatarPlaceholder, { backgroundColor: colors.primary }]}>
-              <Text style={{ fontSize: 48, color: '#FFFFFF', fontFamily: typography.fonts.bold }}>
+              <Text style={{ fontSize: 48, color: palette.white, fontFamily: typography.fonts.bold }}>
                 {displayName.charAt(0).toUpperCase()}
               </Text>
             </View>
           )}
           <Pressable
             onPress={handleShareContact}
-            style={[styles.fullscreenActionBtn, { backgroundColor: 'rgba(255,255,255,0.2)' }]}
+            style={[styles.fullscreenActionBtn, { backgroundColor: palette.white + '33' }]}
           >
-            <Ionicons name="share-outline" size={18} color="#FFFFFF" style={{ marginRight: 6 }} />
-            <Text style={{ color: '#FFFFFF', fontFamily: typography.fonts.bold, fontSize: 14 }}>Share Contact</Text>
+            <Icon name="share-outline" size={18} color={palette.white} style={{ marginRight: 6 }} />
+            <Text style={{ color: palette.white, fontFamily: typography.fonts.bold, fontSize: 14 }}>Share Contact</Text>
           </Pressable>
         </View>
       </Modal>
@@ -819,9 +804,9 @@ export default function ChatProfileScreen() {
               style={[styles.sheetPrimaryBtn, { backgroundColor: colors.danger }]}
             >
               {(isBlocking || isUnblocking) ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={palette.white} />
               ) : (
-                <Text style={{ color: '#FFFFFF', fontFamily: typography.fonts.bold, fontSize: 15 }}>
+                <Text style={{ color: palette.white, fontFamily: typography.fonts.bold, fontSize: 15 }}>
                   {isBlocked ? 'Unblock' : 'Block'}
                 </Text>
               )}
@@ -855,9 +840,9 @@ export default function ChatProfileScreen() {
               style={[styles.sheetPrimaryBtn, { backgroundColor: colors.danger }]}
             >
               {isClearing ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={palette.white} />
               ) : (
-                <Text style={{ color: '#FFFFFF', fontFamily: typography.fonts.bold, fontSize: 15 }}>
+                <Text style={{ color: palette.white, fontFamily: typography.fonts.bold, fontSize: 15 }}>
                   Clear Chat
                 </Text>
               )}
@@ -871,46 +856,6 @@ export default function ChatProfileScreen() {
         </Pressable>
       </Modal>
 
-      {/* ─── REPORT USER SHEET ───────────────────────────────────────────── */}
-      <Modal visible={reportSheetVisible} transparent animationType="slide" onRequestClose={() => setReportSheetVisible(false)}>
-        <Pressable style={styles.sheetBackdrop} onPress={() => setReportSheetVisible(false)}>
-          <Pressable
-            style={[styles.bottomSheet, { backgroundColor: colors.card, borderRadius: radius.xl }]}
-            onPress={(e) => e.stopPropagation()}
-          >
-            <View style={[styles.sheetHandle, { backgroundColor: colors.border }]} />
-            <Text style={{ fontSize: 18, fontFamily: typography.fonts.bold, color: colors.text, marginBottom: 8 }}>
-              Report {displayName}?
-            </Text>
-            <Text style={{ fontSize: 14, color: colors.textMuted, fontFamily: typography.fonts.medium, marginBottom: 24 }}>
-              Your report will be reviewed by the admin team. {displayName} will not be notified.
-            </Text>
-            {['Spam or scam', 'Inappropriate content', 'Harassment', 'Other'].map((reason) => (
-              <Pressable
-                key={reason}
-                onPress={() => {
-                  setReportSheetVisible(false);
-                  toast.success(`Report submitted: "${reason}". Admin will review shortly.`);
-                }}
-                style={({ pressed }) => [
-                  styles.reportOption,
-                  { backgroundColor: pressed ? (isDark ? '#1E293B' : '#F8FAFC') : 'transparent', borderColor: colors.border },
-                ]}
-              >
-                <Text style={{ fontSize: 15, fontFamily: typography.fonts.medium, color: colors.text }}>
-                  {reason}
-                </Text>
-                <Ionicons name="chevron-forward" size={16} color={colors.textLight} />
-              </Pressable>
-            ))}
-            <Pressable onPress={() => setReportSheetVisible(false)} style={[styles.sheetCancelBtn, { marginTop: 8 }]}>
-              <Text style={{ color: colors.textMuted, fontFamily: typography.fonts.semibold, fontSize: 15 }}>
-                Cancel
-              </Text>
-            </Pressable>
-          </Pressable>
-        </Pressable>
-      </Modal>
     </View>
   );
 }
@@ -942,7 +887,7 @@ const styles = StyleSheet.create({
   },
   avatar: {
     borderWidth: 3,
-    borderColor: '#FFFFFF',
+    borderColor: palette.white,
   },
   presenceRing: {
     position: 'absolute',
@@ -952,7 +897,7 @@ const styles = StyleSheet.create({
     height: 18,
     borderRadius: 9,
     borderWidth: 2.5,
-    borderColor: '#FFFFFF',
+    borderColor: palette.white,
   },
   quickActionsRow: {
     flexDirection: 'row',
@@ -988,7 +933,7 @@ const styles = StyleSheet.create({
   },
   fullscreenBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.9)',
+    backgroundColor: palette.ink + 'E6',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -1015,7 +960,7 @@ const styles = StyleSheet.create({
   },
   sheetBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: palette.ink + '80',
     justifyContent: 'flex-end',
   },
   bottomSheet: {

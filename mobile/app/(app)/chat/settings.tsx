@@ -20,7 +20,7 @@ import {
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../src/shared/components/Icon';
 import dayjs from 'dayjs';
 import * as Sharing from 'expo-sharing';
 import * as FileSystem from 'expo-file-system/legacy';
@@ -43,17 +43,18 @@ import {
   useExportChat,
 } from '../../../src/features/chat';
 import { useChatSettingsStore } from '../../../src/shared/store/chatSettingsStore';
+import { palette, lightColors, darkColors } from '../../../src/shared/theme/tokens';
 
 type SettingsSheetType = 'mute' | 'wallpaper' | 'disappearing' | 'clear' | 'delete' | 'block' | 'report' | 'storage' | 'export_options' | null;
 
 const SOLID_WALLPAPERS = [
-  { name: 'Default', value: 'default', color: '#64748B' },
-  { name: 'Indigo Dream', value: '#312E81', color: '#4338CA' },
-  { name: 'Teal Forest', value: '#064E3B', color: '#047857' },
-  { name: 'Deep Crimson', value: '#4C0519', color: '#9F1239' },
-  { name: 'Dark Slate', value: '#0F172A', color: '#1E293B' },
-  { name: 'Warm Amber', value: '#451A03', color: '#B45309' },
-  { name: 'Classic Black', value: '#000000', color: '#171717' },
+  { name: 'Default', value: 'default', color: lightColors.textMuted },
+  { name: 'Indigo Dream', value: palette.blue, color: palette.blue },
+  { name: 'Teal Forest', value: palette.green, color: palette.green },
+  { name: 'Deep Crimson', value: palette.red, color: palette.red },
+  { name: 'Dark Slate', value: palette.ink, color: darkColors.surface },
+  { name: 'Warm Amber', value: palette.yellow, color: palette.yellow },
+  { name: 'Classic Black', value: palette.ink, color: palette.ink },
 ];
 
 export default function ChatSettingsScreen() {
@@ -120,17 +121,12 @@ export default function ChatSettingsScreen() {
 
   // ── UI States ───────────────────────────────────────────────────────────────
   const [activeSheet, setActiveSheet] = useState<SettingsSheetType>(null);
-  const [backingUp, setBackingUp] = useState(false);
   const [exporting, setExporting] = useState(false);
 
   // Report User States
   const [reportCategory, setReportCategory] = useState<'Spam' | 'Harassment' | 'Abuse' | 'Fake Account' | 'Scam' | 'Inappropriate Content' | 'Other'>('Spam');
   const [reportDescription, setReportDescription] = useState('');
   const [reportScreenshot, setReportScreenshot] = useState<string | null>(null);
-
-  // Storage Sizes States
-  const [cacheSize, setCacheSize] = useState(12.4 * 1024 * 1024); // 12.4 MB estimated cache
-  const [downloadsSize, setDownloadsSize] = useState(8.2 * 1024 * 1024); // 8.2 MB estimated downloads
 
   // Export States
   const [exportFormat, setExportFormat] = useState<'TXT' | 'PDF'>('TXT');
@@ -156,17 +152,15 @@ export default function ChatSettingsScreen() {
       }
     });
 
-    const total = imgSize + vidSize + audioSize + docSize + cacheSize + downloadsSize;
+    const total = imgSize + vidSize + audioSize + docSize;
     return {
       images: imgSize,
       videos: vidSize,
       audio: audioSize,
       docs: docSize,
-      cache: cacheSize,
-      downloads: downloadsSize,
       total,
     };
-  }, [messages, cacheSize, downloadsSize]);
+  }, [messages]);
 
   const formatSize = (bytes: number) => {
     if (!bytes) return '0 KB';
@@ -252,22 +246,6 @@ export default function ChatSettingsScreen() {
         },
       }
     );
-  };
-
-  // Clear Storage Cache
-  const handleClearCache = () => {
-    toast.info('Cache Will Be Removed');
-    setCacheSize(0);
-    setActiveSheet(null);
-    toast.success('Storage Cleaned');
-  };
-
-  // Delete Storage Downloads
-  const handleDeleteDownloads = () => {
-    toast.info('This Action Cannot Be Undone');
-    setDownloadsSize(0);
-    setActiveSheet(null);
-    toast.success('Storage Cleaned');
   };
 
   // Export Chat Workflow (called after format selection)
@@ -358,15 +336,6 @@ export default function ChatSettingsScreen() {
     }
   };
 
-  // Backup Chat
-  const handleBackupChat = () => {
-    setBackingUp(true);
-    setTimeout(() => {
-      setBackingUp(false);
-      toast.success('Cloud backup completed successfully!');
-    }, 2000);
-  };
-
   // Clear Chat History
   const handleClearChat = () => {
     if (!conversationId) return;
@@ -423,7 +392,7 @@ export default function ChatSettingsScreen() {
       {/* ─── HEADER ─── */}
       <View style={[styles.header, { borderBottomColor: colors.border }]}>
         <Pressable onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={24} color={colors.text} />
+          <Icon name="arrow-back" size={24} color={colors.text} />
         </Pressable>
         <View style={{ flex: 1, marginLeft: 8 }}>
           <Text style={[styles.headerTitle, { color: colors.text, fontFamily: typography.fonts.bold }]} numberOfLines={1}>
@@ -444,8 +413,8 @@ export default function ChatSettingsScreen() {
         </View>
         <View style={[styles.settingsCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <Pressable onPress={() => setActiveSheet('mute')} style={styles.optionRow}>
-            <View style={[styles.iconCircle, { backgroundColor: '#6366F115' }]}>
-              <Ionicons name="notifications-off-outline" size={18} color="#6366F1" />
+            <View style={[styles.iconCircle, { backgroundColor: palette.blue + '15' }]}>
+              <Icon name="notifications-off-outline" size={18} color={palette.blue} />
             </View>
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={[styles.optionLabel, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
@@ -455,14 +424,14 @@ export default function ChatSettingsScreen() {
                 {conversationMuted ? `Muted: ${customNotify.muteDuration || 'Always'}` : 'Unmuted'}
               </Text>
             </View>
-            <Ionicons name="chevron-forward" size={16} color={colors.textLight} />
+            <Icon name="chevron-forward" size={16} color={colors.textLight} />
           </Pressable>
 
           <View style={styles.divider} />
 
           <View style={styles.optionRow}>
-            <View style={[styles.iconCircle, { backgroundColor: '#F59E0B15' }]}>
-              <Ionicons name="volume-high-outline" size={18} color="#F59E0B" />
+            <View style={[styles.iconCircle, { backgroundColor: palette.yellow + '15' }]}>
+              <Icon name="volume-high-outline" size={18} color={palette.yellow} />
             </View>
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={[styles.optionLabel, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
@@ -476,7 +445,7 @@ export default function ChatSettingsScreen() {
               value={customNotify.priority ?? true}
               onValueChange={(val) => setNotificationConfig(conversationId || '', { priority: val })}
               trackColor={{ false: colors.border, true: colors.primary }}
-              thumbColor="#FFFFFF"
+              thumbColor={palette.white}
             />
           </View>
         </View>
@@ -489,8 +458,8 @@ export default function ChatSettingsScreen() {
         </View>
         <View style={[styles.settingsCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <Pressable onPress={() => setActiveSheet('wallpaper')} style={styles.optionRow}>
-            <View style={[styles.iconCircle, { backgroundColor: '#8B5CF615' }]}>
-              <Ionicons name="image-outline" size={18} color="#8B5CF6" />
+            <View style={[styles.iconCircle, { backgroundColor: palette.blue + '15' }]}>
+              <Icon name="image-outline" size={18} color={palette.blue} />
             </View>
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={[styles.optionLabel, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
@@ -500,14 +469,14 @@ export default function ChatSettingsScreen() {
                 {activeWallpaper.type === 'default' ? 'Default Solid Background' : 'Solid Color Active'}
               </Text>
             </View>
-            <Ionicons name="chevron-forward" size={16} color={colors.textLight} />
+            <Icon name="chevron-forward" size={16} color={colors.textLight} />
           </Pressable>
 
           <View style={styles.divider} />
 
           <View style={styles.optionRow}>
-            <View style={[styles.iconCircle, { backgroundColor: '#3B82F615' }]}>
-              <Ionicons name="cloud-download-outline" size={18} color="#3B82F6" />
+            <View style={[styles.iconCircle, { backgroundColor: palette.blue + '15' }]}>
+              <Icon name="cloud-download-outline" size={18} color={palette.blue} />
             </View>
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={[styles.optionLabel, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
@@ -521,15 +490,15 @@ export default function ChatSettingsScreen() {
               value={mediaAutoDownload === 'wifi'}
               onValueChange={(val) => setMediaAutoDownload(val ? 'wifi' : 'never')}
               trackColor={{ false: colors.border, true: colors.primary }}
-              thumbColor="#FFFFFF"
+              thumbColor={palette.white}
             />
           </View>
 
           <View style={styles.divider} />
 
           <View style={styles.optionRow}>
-            <View style={[styles.iconCircle, { backgroundColor: '#10B98115' }]}>
-              <Ionicons name="download-outline" size={18} color="#10B981" />
+            <View style={[styles.iconCircle, { backgroundColor: palette.green + '15' }]}>
+              <Icon name="download-outline" size={18} color={palette.green} />
             </View>
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={[styles.optionLabel, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
@@ -543,7 +512,7 @@ export default function ChatSettingsScreen() {
               value={saveToGallery}
               onValueChange={setSaveToGallery}
               trackColor={{ false: colors.border, true: colors.primary }}
-              thumbColor="#FFFFFF"
+              thumbColor={palette.white}
             />
           </View>
         </View>
@@ -556,8 +525,8 @@ export default function ChatSettingsScreen() {
         </View>
         <View style={[styles.settingsCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <Pressable onPress={() => setActiveSheet('disappearing')} style={styles.optionRow}>
-            <View style={[styles.iconCircle, { backgroundColor: '#EF444415' }]}>
-              <Ionicons name="time-outline" size={18} color="#EF4444" />
+            <View style={[styles.iconCircle, { backgroundColor: palette.red + '15' }]}>
+              <Icon name="time-outline" size={18} color={palette.red} />
             </View>
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={[styles.optionLabel, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
@@ -567,37 +536,21 @@ export default function ChatSettingsScreen() {
                 {disappearDuration === 'off' ? 'Off' : `Expired: ${disappearDuration}`}
               </Text>
             </View>
-            <Ionicons name="chevron-forward" size={16} color={colors.textLight} />
+            <Icon name="chevron-forward" size={16} color={colors.textLight} />
           </Pressable>
 
-          <View style={styles.divider} />
-
-          <View style={styles.optionRow}>
-            <View style={[styles.iconCircle, { backgroundColor: '#14B8A615' }]}>
-              <Ionicons name="shield-checkmark-outline" size={18} color="#14B8A6" />
-            </View>
-            <View style={{ flex: 1, marginLeft: 12 }}>
-              <Text style={[styles.optionLabel, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
-                Encryption Verification
-              </Text>
-              <Text style={{ fontSize: 11, color: colors.textLight, marginTop: 1 }} numberOfLines={1}>
-                Fingerprint hash: 884-219-096-728-441-236
-              </Text>
-            </View>
-            <Ionicons name="checkmark-circle" size={16} color={colors.success} />
-          </View>
         </View>
 
         {/* ─── STORAGE & CLOUD BACKUPS ─── */}
         <View style={styles.cardHeader}>
           <Text style={[styles.cardHeaderText, { color: colors.textMuted, fontFamily: typography.fonts.bold }]}>
-            Storage & Cloud Backups
+            Storage
           </Text>
         </View>
         <View style={[styles.settingsCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <Pressable onPress={() => setActiveSheet('storage')} style={styles.optionRow}>
-            <View style={[styles.iconCircle, { backgroundColor: '#47556915' }]}>
-              <Ionicons name="server-outline" size={18} color="#475569" />
+            <View style={[styles.iconCircle, { backgroundColor: lightColors.textMuted + '15' }]}>
+              <Icon name="server-outline" size={18} color={lightColors.textMuted} />
             </View>
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={[styles.optionLabel, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
@@ -610,29 +563,9 @@ export default function ChatSettingsScreen() {
             <Text style={{ fontSize: 12, fontFamily: typography.fonts.bold, color: colors.textMuted, marginRight: 8 }}>
               {formatSize(storageDetails.total)}
             </Text>
-            <Ionicons name="chevron-forward" size={16} color={colors.textLight} />
+            <Icon name="chevron-forward" size={16} color={colors.textLight} />
           </Pressable>
 
-          <View style={styles.divider} />
-
-          <Pressable onPress={handleBackupChat} style={styles.optionRow}>
-            <View style={[styles.iconCircle, { backgroundColor: '#0EA5E915' }]}>
-              <Ionicons name="cloud-upload-outline" size={18} color="#0EA5E9" />
-            </View>
-            <View style={{ flex: 1, marginLeft: 12 }}>
-              <Text style={[styles.optionLabel, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
-                Backup chat to Cloud
-              </Text>
-              <Text style={{ fontSize: 11, color: colors.textLight, marginTop: 1 }}>
-                Last synced backup: Today 12:45 PM
-              </Text>
-            </View>
-            {backingUp ? (
-              <ActivityIndicator size="small" color={colors.primary} />
-            ) : (
-              <Ionicons name="refresh-outline" size={16} color={colors.textLight} />
-            )}
-          </Pressable>
         </View>
 
         {/* ─── DANGER PRIVACY ACTIONS ─── */}
@@ -643,8 +576,8 @@ export default function ChatSettingsScreen() {
         </View>
         <View style={[styles.settingsCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <Pressable onPress={() => setActiveSheet('export_options')} style={styles.optionRow}>
-            <View style={[styles.iconCircle, { backgroundColor: '#E0F2FE' }]}>
-              <Ionicons name="share-social-outline" size={18} color="#0284C7" />
+            <View style={[styles.iconCircle, { backgroundColor: palette.sky }]}>
+              <Icon name="share-social-outline" size={18} color={palette.blue} />
             </View>
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={[styles.optionLabel, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
@@ -657,15 +590,15 @@ export default function ChatSettingsScreen() {
             {exporting ? (
               <ActivityIndicator size="small" color={colors.primary} />
             ) : (
-              <Ionicons name="chevron-forward" size={16} color={colors.textLight} />
+              <Icon name="chevron-forward" size={16} color={colors.textLight} />
             )}
           </Pressable>
 
           <View style={styles.divider} />
 
           <Pressable onPress={() => setActiveSheet('clear')} style={styles.optionRow}>
-            <View style={[styles.iconCircle, { backgroundColor: '#FEE2E2' }]}>
-              <Ionicons name="trash-bin-outline" size={18} color={colors.danger} />
+            <View style={[styles.iconCircle, { backgroundColor: palette.pink }]}>
+              <Icon name="trash-bin-outline" size={18} color={colors.danger} />
             </View>
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={[styles.optionLabel, { color: colors.danger, fontFamily: typography.fonts.semibold }]}>
@@ -680,8 +613,8 @@ export default function ChatSettingsScreen() {
           <View style={styles.divider} />
 
           <Pressable onPress={() => setActiveSheet('delete')} style={styles.optionRow}>
-            <View style={[styles.iconCircle, { backgroundColor: '#FEE2E2' }]}>
-              <Ionicons name="trash-outline" size={18} color={colors.danger} />
+            <View style={[styles.iconCircle, { backgroundColor: palette.pink }]}>
+              <Icon name="trash-outline" size={18} color={colors.danger} />
             </View>
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={[styles.optionLabel, { color: colors.danger, fontFamily: typography.fonts.semibold }]}>
@@ -697,8 +630,8 @@ export default function ChatSettingsScreen() {
             <>
               <View style={styles.divider} />
               <Pressable onPress={() => setActiveSheet('block')} style={styles.optionRow}>
-                <View style={[styles.iconCircle, { backgroundColor: '#FEE2E2' }]}>
-                  <Ionicons name="ban-outline" size={18} color={colors.danger} />
+                <View style={[styles.iconCircle, { backgroundColor: palette.pink }]}>
+                  <Icon name="ban-outline" size={18} color={colors.danger} />
                 </View>
                 <View style={{ flex: 1, marginLeft: 12 }}>
                   <Text style={[styles.optionLabel, { color: colors.danger, fontFamily: typography.fonts.semibold }]}>
@@ -712,8 +645,8 @@ export default function ChatSettingsScreen() {
 
               <View style={styles.divider} />
               <Pressable onPress={() => setActiveSheet('report')} style={styles.optionRow}>
-                <View style={[styles.iconCircle, { backgroundColor: '#FEE2E2' }]}>
-                  <Ionicons name="alert-circle-outline" size={18} color={colors.danger} />
+                <View style={[styles.iconCircle, { backgroundColor: palette.pink }]}>
+                  <Icon name="alert-circle-outline" size={18} color={colors.danger} />
                 </View>
                 <View style={{ flex: 1, marginLeft: 12 }}>
                   <Text style={[styles.optionLabel, { color: colors.danger, fontFamily: typography.fonts.semibold }]}>
@@ -736,8 +669,8 @@ export default function ChatSettingsScreen() {
         </View>
         <View style={[styles.settingsCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <View style={styles.optionRow}>
-            <View style={[styles.iconCircle, { backgroundColor: '#3B82F615' }]}>
-              <Ionicons name="document-text-outline" size={18} color="#3B82F6" />
+            <View style={[styles.iconCircle, { backgroundColor: palette.blue + '15' }]}>
+              <Icon name="document-text-outline" size={18} color={palette.blue} />
             </View>
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={[styles.optionLabel, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
@@ -752,43 +685,43 @@ export default function ChatSettingsScreen() {
           <View style={styles.divider} />
 
           <Pressable onPress={() => toast.info('Opening Privacy Policy...')} style={styles.optionRow}>
-            <View style={[styles.iconCircle, { backgroundColor: '#10B98115' }]}>
-              <Ionicons name="lock-closed-outline" size={18} color="#10B981" />
+            <View style={[styles.iconCircle, { backgroundColor: palette.green + '15' }]}>
+              <Icon name="lock-closed-outline" size={18} color={palette.green} />
             </View>
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={[styles.optionLabel, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
                 Privacy Policy & Compliance
               </Text>
             </View>
-            <Ionicons name="chevron-forward" size={16} color={colors.textLight} />
+            <Icon name="chevron-forward" size={16} color={colors.textLight} />
           </Pressable>
 
           <View style={styles.divider} />
 
           <Pressable onPress={() => toast.info('Opening Terms of Service...')} style={styles.optionRow}>
-            <View style={[styles.iconCircle, { backgroundColor: '#F59E0B15' }]}>
-              <Ionicons name="information-circle-outline" size={18} color="#F59E0B" />
+            <View style={[styles.iconCircle, { backgroundColor: palette.yellow + '15' }]}>
+              <Icon name="information-circle-outline" size={18} color={palette.yellow} />
             </View>
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={[styles.optionLabel, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
                 Terms of Service
               </Text>
             </View>
-            <Ionicons name="chevron-forward" size={16} color={colors.textLight} />
+            <Icon name="chevron-forward" size={16} color={colors.textLight} />
           </Pressable>
 
           <View style={styles.divider} />
 
           <Pressable onPress={() => toast.info('Opening compliance audit logs...')} style={styles.optionRow}>
-            <View style={[styles.iconCircle, { backgroundColor: '#8B5CF615' }]}>
-              <Ionicons name="shield-outline" size={18} color="#8B5CF6" />
+            <View style={[styles.iconCircle, { backgroundColor: palette.blue + '15' }]}>
+              <Icon name="shield-outline" size={18} color={palette.blue} />
             </View>
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={[styles.optionLabel, { color: colors.text, fontFamily: typography.fonts.semibold }]}>
                 Audit & Compliance Logs
               </Text>
             </View>
-            <Ionicons name="chevron-forward" size={16} color={colors.textLight} />
+            <Icon name="chevron-forward" size={16} color={colors.textLight} />
           </Pressable>
         </View>
       </ScrollView>
@@ -815,7 +748,7 @@ export default function ChatSettingsScreen() {
                   <Text style={{ fontSize: 14, color: isSel ? colors.primary : colors.text, fontFamily: isSel ? typography.fonts.bold : typography.fonts.regular }}>
                     {opt.label}
                   </Text>
-                  {isSel && <Ionicons name="checkmark" size={18} color={colors.primary} />}
+                  {isSel && <Icon name="checkmark" size={18} color={colors.primary} />}
                 </Pressable>
               );
             })}
@@ -881,7 +814,7 @@ export default function ChatSettingsScreen() {
                   <Text style={{ fontSize: 14, color: isSel ? colors.primary : colors.text, fontFamily: isSel ? typography.fonts.bold : typography.fonts.regular }}>
                     {opt.label}
                   </Text>
-                  {isSel && <Ionicons name="checkmark" size={18} color={colors.primary} />}
+                  {isSel && <Icon name="checkmark" size={18} color={colors.primary} />}
                 </Pressable>
               );
             })}
@@ -902,9 +835,9 @@ export default function ChatSettingsScreen() {
             </Text>
             <Pressable onPress={handleClearChat} style={[styles.dangerBtn, { backgroundColor: colors.danger }]}>
               {isClearing ? (
-                <ActivityIndicator size="small" color="#FFF" />
+                <ActivityIndicator size="small" color={palette.white} />
               ) : (
-                <Text style={{ color: '#FFF', fontFamily: typography.fonts.bold, fontSize: 14 }}>Clear Chat History</Text>
+                <Text style={{ color: palette.white, fontFamily: typography.fonts.bold, fontSize: 14 }}>Clear Chat History</Text>
               )}
             </Pressable>
             <Pressable onPress={() => setActiveSheet(null)} style={[styles.cancelBtn, { borderColor: colors.border }]}>
@@ -927,9 +860,9 @@ export default function ChatSettingsScreen() {
             </Text>
             <Pressable onPress={handleDeleteChat} style={[styles.dangerBtn, { backgroundColor: colors.danger }]}>
               {isDeleting ? (
-                <ActivityIndicator size="small" color="#FFF" />
+                <ActivityIndicator size="small" color={palette.white} />
               ) : (
-                <Text style={{ color: '#FFF', fontFamily: typography.fonts.bold, fontSize: 14 }}>Delete Conversation</Text>
+                <Text style={{ color: palette.white, fontFamily: typography.fonts.bold, fontSize: 14 }}>Delete Conversation</Text>
               )}
             </Pressable>
             <Pressable onPress={() => setActiveSheet(null)} style={[styles.cancelBtn, { borderColor: colors.border }]}>
@@ -951,7 +884,7 @@ export default function ChatSettingsScreen() {
               {isBlocked ? 'You will be able to receive calls and messages from this contact again.' : 'Blocked users will not be able to call you, send you messages, or see your online presence status.'}
             </Text>
             <Pressable onPress={handleBlockUser} style={[styles.dangerBtn, { backgroundColor: isBlocked ? colors.primary : colors.danger }]}>
-              <Text style={{ color: '#FFF', fontFamily: typography.fonts.bold, fontSize: 14 }}>
+              <Text style={{ color: palette.white, fontFamily: typography.fonts.bold, fontSize: 14 }}>
                 {isBlocked ? 'Unblock User' : 'Block User'}
               </Text>
             </Pressable>
@@ -988,7 +921,7 @@ export default function ChatSettingsScreen() {
                       },
                     ]}
                   >
-                    <Text style={{ fontSize: 11, color: isSel ? '#FFF' : colors.text, fontFamily: isSel ? typography.fonts.bold : typography.fonts.regular }}>
+                    <Text style={{ fontSize: 11, color: isSel ? palette.white : colors.text, fontFamily: isSel ? typography.fonts.bold : typography.fonts.regular }}>
                       {cat}
                     </Text>
                   </Pressable>
@@ -1015,7 +948,7 @@ export default function ChatSettingsScreen() {
             
             {/* Screenshot attachments */}
             <Pressable onPress={handleSelectScreenshot} style={[styles.attachmentRow, { borderColor: colors.border }]}>
-              <Ionicons name="camera-outline" size={18} color={colors.primary} />
+              <Icon name="camera-outline" size={18} color={colors.primary} />
               <Text style={{ fontSize: 13, color: colors.primary, fontFamily: typography.fonts.semibold, marginLeft: 8 }}>
                 {reportScreenshot ? 'Change Screenshot' : 'Attach Screenshot'}
               </Text>
@@ -1027,16 +960,16 @@ export default function ChatSettingsScreen() {
                   Attached: {reportScreenshot.split('/').pop()}
                 </Text>
                 <Pressable onPress={() => setReportScreenshot(null)} hitSlop={8}>
-                  <Ionicons name="close-circle" size={16} color={colors.danger} />
+                  <Icon name="close-circle" size={16} color={colors.danger} />
                 </Pressable>
               </View>
             )}
 
             <Pressable onPress={handleReportUser} style={[styles.submitBtn, { backgroundColor: colors.danger }]}>
               {isReporting ? (
-                <ActivityIndicator size="small" color="#FFF" />
+                <ActivityIndicator size="small" color={palette.white} />
               ) : (
-                <Text style={{ color: '#FFF', fontFamily: typography.fonts.bold, fontSize: 14 }}>Submit Report</Text>
+                <Text style={{ color: palette.white, fontFamily: typography.fonts.bold, fontSize: 14 }}>Submit Report</Text>
               )}
             </Pressable>
             <Pressable onPress={() => setActiveSheet(null)} style={[styles.cancelBtn, { borderColor: colors.border }]}>
@@ -1046,16 +979,16 @@ export default function ChatSettingsScreen() {
         </View>
       )}
 
-      {/* Storage Management Sheet */}
+      {/* Chat storage Sheet */}
       {activeSheet === 'storage' && (
         <View style={styles.sheetOverlay}>
           <Pressable style={styles.sheetBackdrop} onPress={() => setActiveSheet(null)} />
           <Animated.View entering={FadeInDown.duration(200)} style={[styles.sheetContent, { backgroundColor: colors.surface }]}>
             <Text style={[styles.sheetTitle, { color: colors.text, fontFamily: typography.fonts.bold }]}>
-              Storage Management
+              Chat storage
             </Text>
             <Text style={{ fontSize: 13, color: colors.textMuted, marginBottom: 16 }}>
-              Breakdown of cached files and local downloads.
+              Files shared in this chat.
             </Text>
             
             <View style={[styles.storageContainer, { borderColor: colors.border }]}>
@@ -1068,30 +1001,12 @@ export default function ChatSettingsScreen() {
                 <Text style={{ fontSize: 13, color: colors.text, fontFamily: typography.fonts.regular }}>Audio & Documents</Text>
                 <Text style={{ fontSize: 13, color: colors.text, fontFamily: typography.fonts.semibold }}>{formatSize(storageDetails.audio + storageDetails.docs)}</Text>
               </View>
-              <View style={styles.divider} />
-              <View style={styles.storageRow}>
-                <Text style={{ fontSize: 13, color: colors.text, fontFamily: typography.fonts.regular }}>Local App Cache</Text>
-                <Text style={{ fontSize: 13, color: colors.text, fontFamily: typography.fonts.semibold }}>{formatSize(storageDetails.cache)}</Text>
-              </View>
-              <View style={styles.divider} />
-              <View style={styles.storageRow}>
-                <Text style={{ fontSize: 13, color: colors.text, fontFamily: typography.fonts.regular }}>App Downloads</Text>
-                <Text style={{ fontSize: 13, color: colors.text, fontFamily: typography.fonts.semibold }}>{formatSize(storageDetails.downloads)}</Text>
-              </View>
               <View style={[styles.divider, { backgroundColor: colors.primary, height: 1.5 }]} />
               <View style={styles.storageRow}>
                 <Text style={{ fontSize: 13, color: colors.text, fontFamily: typography.fonts.bold }}>Total Size</Text>
                 <Text style={{ fontSize: 13, color: colors.primary, fontFamily: typography.fonts.bold }}>{formatSize(storageDetails.total)}</Text>
               </View>
             </View>
-
-            <Pressable onPress={handleClearCache} style={[styles.submitBtn, { backgroundColor: colors.primary, marginBottom: 8 }]} accessibilityLabel="Clear Cache button" accessibilityRole="button" accessible>
-              <Text style={{ color: '#FFF', fontFamily: typography.fonts.bold, fontSize: 14 }}>Clear App Cache</Text>
-            </Pressable>
-            
-            <Pressable onPress={handleDeleteDownloads} style={[styles.submitBtn, { backgroundColor: colors.danger }]} accessibilityLabel="Delete Downloads button" accessibilityRole="button" accessible>
-              <Text style={{ color: '#FFF', fontFamily: typography.fonts.bold, fontSize: 14 }}>Delete Local Downloads</Text>
-            </Pressable>
 
             <Pressable onPress={() => setActiveSheet(null)} style={[styles.cancelBtn, { borderColor: colors.border, marginTop: 8 }]}>
               <Text style={{ color: colors.text, fontFamily: typography.fonts.semibold, fontSize: 14 }}>Close</Text>
@@ -1129,7 +1044,7 @@ export default function ChatSettingsScreen() {
                       },
                     ]}
                   >
-                    <Text style={{ fontSize: 11, color: isSel ? '#FFF' : colors.text, fontFamily: isSel ? typography.fonts.bold : typography.fonts.regular }}>
+                    <Text style={{ fontSize: 11, color: isSel ? palette.white : colors.text, fontFamily: isSel ? typography.fonts.bold : typography.fonts.regular }}>
                       {fmt}
                     </Text>
                   </Pressable>
@@ -1150,15 +1065,15 @@ export default function ChatSettingsScreen() {
                 value={exportWithMedia}
                 onValueChange={setExportWithMedia}
                 trackColor={{ false: colors.border, true: colors.primary }}
-                thumbColor="#FFFFFF"
+                thumbColor={palette.white}
               />
             </View>
 
             <Pressable onPress={handleGenerateExport} style={[styles.submitBtn, { backgroundColor: colors.primary }]}>
               {exporting ? (
-                <ActivityIndicator size="small" color="#FFF" />
+                <ActivityIndicator size="small" color={palette.white} />
               ) : (
-                <Text style={{ color: '#FFF', fontFamily: typography.fonts.bold, fontSize: 14 }}>Generate & Share Export</Text>
+                <Text style={{ color: palette.white, fontFamily: typography.fonts.bold, fontSize: 14 }}>Generate & Share Export</Text>
               )}
             </Pressable>
             <Pressable onPress={() => setActiveSheet(null)} style={[styles.cancelBtn, { borderColor: colors.border }]}>
@@ -1222,7 +1137,7 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: StyleSheet.hairlineWidth,
-    backgroundColor: '#E2E8F0',
+    backgroundColor: lightColors.border,
     marginLeft: 64,
   },
   sheetOverlay: {
@@ -1239,7 +1154,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: palette.ink + '80',
   },
   sheetContent: {
     position: 'absolute',
@@ -1261,7 +1176,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 14,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#E2E8F0',
+    borderBottomColor: lightColors.border,
   },
   wallpaperCircle: {
     width: 56,
@@ -1315,7 +1230,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 8,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: lightColors.neutralLight,
     marginBottom: 16,
   },
   submitBtn: {

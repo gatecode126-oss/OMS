@@ -3,7 +3,7 @@
  * @description React Query hooks for active/archived conversations, calls, threads, and message interactions.
  */
 
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import chatApi from '../api/chatApi';
 import useOfflineStore from '../../../shared/store/offlineStore';
 
@@ -69,6 +69,7 @@ export const useSearchEmployees = (query: string) => {
   const isConnected = useOfflineStore((s) => s.isConnected);
   return useQuery({
     queryKey: ['chat', 'employees', query],
+    placeholderData: keepPreviousData,
     queryFn: () => chatApi.searchEmployees(query),
     enabled: isConnected,
     staleTime: 60 * 1000, // Cache search results for 1 minute
@@ -218,6 +219,7 @@ export const useGlobalSearch = (query: string, category: string = 'all') => {
   const isConnected = useOfflineStore((s) => s.isConnected);
   return useQuery({
     queryKey: ['chat', 'global-search', query, category],
+    placeholderData: keepPreviousData,
     queryFn: () => chatApi.globalSearch(query, category),
     enabled: isConnected && !!query.trim(),
     staleTime: 10 * 1000,

@@ -21,7 +21,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../src/shared/components/Icon';
 import * as ImagePicker from 'expo-image-picker';
 import Animated, {
   FadeIn,
@@ -41,6 +41,7 @@ import {
 import { connectSocket, getSocket } from '../../../src/shared/services/socketManager';
 import ImageKitUploadService from '../../../src/shared/services/imagekitUploadService';
 import { usePresenceStore } from '../../../src/shared/store/presenceStore';
+import { palette, lightColors, darkColors } from '../../../src/shared/theme/tokens';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -233,10 +234,10 @@ export default function CreateGroupScreen() {
       const presence = statuses[empId];
       const currentStatus = presence?.status || 'available';
       switch (currentStatus) {
-        case 'available': return '#10B981';
-        case 'away': return '#F59E0B';
-        case 'dnd': return '#EF4444';
-        default: return '#10B981';
+        case 'available': return palette.green;
+        case 'away': return palette.yellow;
+        case 'dnd': return palette.red;
+        default: return palette.green;
       }
     }
     return colors.textLight;
@@ -245,13 +246,13 @@ export default function CreateGroupScreen() {
   const isFormValid = groupName.trim().length >= 3;
 
   return (
-    <View style={[styles.container, { backgroundColor: isDark ? colors.background : '#F8F9FA' }]}>
+    <View style={[styles.container, { backgroundColor: isDark ? colors.background : lightColors.neutralLight }]}>
       <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} backgroundColor="transparent" translucent />
 
       {/* ─── HEADER ─── */}
       <View style={[styles.header, { paddingTop: insets.top + spacing.sm, backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
         <Pressable onPress={() => router.back()} style={styles.backBtn} accessibilityLabel="Back" accessible>
-          <Ionicons name="chevron-back" size={24} color={colors.text} />
+          <Icon name="chevron-back" size={24} color={colors.text} />
         </Pressable>
 
         <View style={{ flex: 1, marginLeft: 8 }}>
@@ -272,13 +273,13 @@ export default function CreateGroupScreen() {
             style={[
               styles.createBtn,
               {
-                backgroundColor: isFormValid ? colors.primary : isDark ? '#1E293B' : '#EEF2FF',
+                backgroundColor: isFormValid ? colors.primary : isDark ? darkColors.surface : palette.sky,
               },
             ]}
           >
             <Text
               style={{
-                color: isFormValid ? '#FFFFFF' : isDark ? colors.textMuted : `${colors.primary}60`,
+                color: isFormValid ? palette.white : isDark ? colors.textMuted : `${colors.primary}60`,
                 fontFamily: typography.fonts.bold,
                 fontSize: 14,
               }}
@@ -298,23 +299,23 @@ export default function CreateGroupScreen() {
               {groupAvatar ? (
                 <Avatar name={groupName || 'Group'} size={72} source={groupAvatar} />
               ) : (
-                <View style={[styles.avatarPlaceholder, { backgroundColor: isDark ? '#1E293B' : '#EEF2FF' }]}>
-                  <Ionicons name="people-outline" size={32} color={colors.primary} />
+                <View style={[styles.avatarPlaceholder, { backgroundColor: isDark ? darkColors.surface : palette.sky }]}>
+                  <Icon name="people-outline" size={32} color={colors.primary} />
                 </View>
               )}
               {uploadingAvatar && (
                 <View style={styles.uploadSpinnerOverlay}>
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={palette.white} />
                 </View>
               )}
               <View style={[styles.cameraBtn, { backgroundColor: colors.primary }]}>
-                <Ionicons name="camera" size={12} color="#FFFFFF" />
+                <Icon name="camera" size={12} color={palette.white} />
               </View>
             </Pressable>
 
             <View style={{ flex: 1, marginLeft: 16 }}>
               <Text style={{ fontSize: 13, fontFamily: typography.fonts.bold, color: colors.text, marginBottom: 6 }}>
-                Group Name <Text style={{ color: '#EF4444' }}>*</Text>
+                Group Name <Text style={{ color: palette.red }}>*</Text>
               </Text>
               <View style={[styles.inputBox, { borderColor: colors.border }]}>
                 <TextInput
@@ -361,8 +362,8 @@ export default function CreateGroupScreen() {
 
           {/* Search box & filter button */}
           <View style={styles.searchRow}>
-            <View style={[styles.searchBox, { backgroundColor: isDark ? colors.card : '#F3F4F6', borderColor: colors.border, borderRadius: 24 }]}>
-              <Ionicons name="search-outline" size={18} color={colors.textLight} style={{ marginRight: 8 }} />
+            <View style={[styles.searchBox, { backgroundColor: isDark ? colors.card : lightColors.neutralLight, borderColor: colors.border, borderRadius: 24 }]}>
+              <Icon name="search-outline" size={18} color={colors.textLight} style={{ marginRight: 8 }} />
               <TextInput
                 placeholder="Search by name, department or employee ID..."
                 placeholderTextColor={colors.textLight}
@@ -372,7 +373,7 @@ export default function CreateGroupScreen() {
               />
             </View>
             <Pressable onPress={() => setFilterSheetVisible(true)} style={[styles.filterBtn, { borderColor: colors.border, backgroundColor: colors.card, borderRadius: radius.md }]}>
-              <Ionicons name="funnel-outline" size={18} color={colors.text} />
+              <Icon name="funnel-outline" size={18} color={colors.text} />
             </Pressable>
           </View>
 
@@ -388,7 +389,7 @@ export default function CreateGroupScreen() {
                       <View style={{ position: 'relative' }}>
                         <Avatar name={emp.name} size={48} source={emp.avatar || undefined} />
                         <Pressable onPress={() => toggleMemberSelection(id)} style={styles.removeMemberBtn}>
-                          <Ionicons name="close" size={11} color={colors.text} />
+                          <Icon name="close" size={11} color={colors.text} />
                         </Pressable>
                       </View>
                       <Text style={[styles.selectedMemberName, { color: colors.text, fontFamily: typography.fonts.semibold }]} numberOfLines={1}>
@@ -404,7 +405,7 @@ export default function CreateGroupScreen() {
                   style={styles.addMoreCard}
                 >
                   <View style={[styles.addMoreCircle, { borderColor: colors.primary, backgroundColor: `${colors.primary}0D` }]}>
-                    <Ionicons name="add" size={24} color={colors.primary} />
+                    <Icon name="add" size={24} color={colors.primary} />
                   </View>
                   <Text style={[styles.addMoreText, { color: colors.primary, fontFamily: typography.fonts.bold }]}>
                     Add More
@@ -425,7 +426,7 @@ export default function CreateGroupScreen() {
                   style={[
                     styles.categoryChip,
                     {
-                      backgroundColor: isActive ? `${colors.primary}1A` : isDark ? colors.card : '#E2E8F0',
+                      backgroundColor: isActive ? `${colors.primary}1A` : isDark ? colors.card : lightColors.border,
                       borderColor: isActive ? colors.primary : 'transparent',
                     },
                   ]}
@@ -487,7 +488,7 @@ export default function CreateGroupScreen() {
                           },
                         ]}
                       >
-                        {isSelected && <Ionicons name="checkmark" size={14} color="#FFFFFF" />}
+                        {isSelected && <Icon name="checkmark" size={14} color={palette.white} />}
                       </View>
                     </Pressable>
                   );
@@ -506,8 +507,8 @@ export default function CreateGroupScreen() {
           <View style={[styles.settingsCard, { backgroundColor: colors.card, borderColor: colors.border }, shadows.light]}>
             {/* Setting 1: Who can send messages */}
             <Pressable onPress={() => setWhoCanSendSheetVisible(true)} style={styles.settingsRow}>
-              <View style={[styles.settingsIconCircle, { backgroundColor: '#F3E8FF' }]}>
-                <Ionicons name="lock-closed" size={18} color="#8B5CF6" />
+              <View style={[styles.settingsIconCircle, { backgroundColor: palette.sky }]}>
+                <Icon name="lock-closed" size={18} color={palette.blue} />
               </View>
               <View style={{ flex: 1, marginLeft: 12 }}>
                 <Text style={{ fontSize: 14, fontFamily: typography.fonts.bold, color: colors.text }}>
@@ -517,15 +518,15 @@ export default function CreateGroupScreen() {
                   {whoCanSend}
                 </Text>
               </View>
-              <Ionicons name="chevron-forward" size={16} color={colors.textLight} />
+              <Icon name="chevron-forward" size={16} color={colors.textLight} />
             </Pressable>
 
             <View style={[styles.separator, { backgroundColor: colors.border, marginLeft: 64 }]} />
 
             {/* Setting 2: Who can add members */}
             <Pressable onPress={() => setWhoCanAddSheetVisible(true)} style={styles.settingsRow}>
-              <View style={[styles.settingsIconCircle, { backgroundColor: '#D1FAE5' }]}>
-                <Ionicons name="person-add" size={18} color="#10B981" />
+              <View style={[styles.settingsIconCircle, { backgroundColor: palette.green + '40' }]}>
+                <Icon name="person-add" size={18} color={palette.green} />
               </View>
               <View style={{ flex: 1, marginLeft: 12 }}>
                 <Text style={{ fontSize: 14, fontFamily: typography.fonts.bold, color: colors.text }}>
@@ -535,7 +536,7 @@ export default function CreateGroupScreen() {
                   {whoCanAdd}
                 </Text>
               </View>
-              <Ionicons name="chevron-forward" size={16} color={colors.textLight} />
+              <Icon name="chevron-forward" size={16} color={colors.textLight} />
             </Pressable>
           </View>
         </View>
@@ -557,7 +558,7 @@ export default function CreateGroupScreen() {
               <Text style={{ flex: 1, fontSize: 15, color: colors.text, fontFamily: isSelected ? typography.fonts.bold : typography.fonts.medium }}>
                 {option}
               </Text>
-              {isSelected && <Ionicons name="checkmark-circle" size={20} color={colors.primary} />}
+              {isSelected && <Icon name="checkmark-circle" size={20} color={colors.primary} />}
             </Pressable>
           );
         })}
@@ -579,7 +580,7 @@ export default function CreateGroupScreen() {
               <Text style={{ flex: 1, fontSize: 15, color: colors.text, fontFamily: isSelected ? typography.fonts.bold : typography.fonts.medium }}>
                 {option}
               </Text>
-              {isSelected && <Ionicons name="checkmark-circle" size={20} color={colors.primary} />}
+              {isSelected && <Icon name="checkmark-circle" size={20} color={colors.primary} />}
             </Pressable>
           );
         })}
@@ -645,7 +646,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 2,
-    borderColor: '#FFFFFF',
+    borderColor: palette.white,
   },
   uploadSpinnerOverlay: {
     position: 'absolute',
@@ -653,7 +654,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor: palette.ink + '66',
     borderRadius: 36,
     justifyContent: 'center',
     alignItems: 'center',
@@ -715,14 +716,14 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: -2,
     right: -2,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: lightColors.neutralLight,
     width: 18,
     height: 18,
     borderRadius: 9,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: lightColors.border,
   },
   selectedMemberName: {
     fontSize: 10.5,

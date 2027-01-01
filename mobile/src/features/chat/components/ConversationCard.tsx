@@ -1,11 +1,12 @@
 import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/Swipeable';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, IconName } from '../../../shared/components/Icon';
 import { Avatar } from '../../../shared/components/Avatar';
 import { ChatConversation } from '../types';
 import { useDraftStore } from '../../../shared/store/draftStore';
 import useTheme from '../../../shared/hooks/useTheme';
+import { palette } from '../../../shared/theme/tokens';
 
 interface ConversationCardProps {
   conv: ChatConversation;
@@ -23,7 +24,7 @@ interface ConversationCardProps {
   onMarkRead: (conv: ChatConversation) => void;
   onQuickReply: (conv: ChatConversation) => void;
   renderDeliveryStatus: (conv: ChatConversation) => React.ReactNode;
-  getMessagePreview: (conv: ChatConversation) => { text: string; icon: keyof typeof Ionicons.glyphMap | null };
+  getMessagePreview: (conv: ChatConversation) => { text: string; icon: IconName | null };
   getTypingPreview: (state: any) => { text: string; isRecording: boolean } | null;
   formatMessageTime: (date: string | Date) => string;
 }
@@ -91,21 +92,21 @@ export const ConversationCard: React.FC<ConversationCardProps> = React.memo(({
           onPress={() => handleLeftPress(() => onTogglePin(conv))}
           style={[styles.swipeActionBtn, { backgroundColor: colors.primary }]}
         >
-          <Ionicons name={isPinned ? 'pin-outline' : 'pin'} size={20} color="#FFFFFF" />
+          <Icon name={isPinned ? 'pin-outline' : 'pin'} size={20} color={palette.white} />
           <Text style={styles.swipeActionText}>{isPinned ? 'Unpin' : 'Pin'}</Text>
         </Pressable>
         <Pressable
           onPress={() => handleLeftPress(() => onMarkRead(conv))}
           style={[styles.swipeActionBtn, { backgroundColor: colors.success }]}
         >
-          <Ionicons name="mail-open-outline" size={20} color="#FFFFFF" />
+          <Icon name="mail-open-outline" size={20} color={palette.white} />
           <Text style={styles.swipeActionText}>Read</Text>
         </Pressable>
         <Pressable
           onPress={() => handleLeftPress(() => onQuickReply(conv))}
-          style={[styles.swipeActionBtn, { backgroundColor: '#A855F7' }]}
+          style={[styles.swipeActionBtn, { backgroundColor: palette.blue }]}
         >
-          <Ionicons name="chatbubble-outline" size={20} color="#FFFFFF" />
+          <Icon name="chatbubble-outline" size={20} color={palette.white} />
           <Text style={styles.swipeActionText}>Reply</Text>
         </Pressable>
       </View>
@@ -119,7 +120,7 @@ export const ConversationCard: React.FC<ConversationCardProps> = React.memo(({
           onPress={() => handleLeftPress(() => onToggleMute(conv))}
           style={[styles.swipeActionBtn, { backgroundColor: colors.warning }]}
         >
-          <Ionicons name={isMuted ? 'volume-high-outline' : 'volume-mute-outline'} size={20} color="#FFFFFF" />
+          <Icon name={isMuted ? 'volume-high-outline' : 'volume-mute-outline'} size={20} color={palette.white} />
           <Text style={styles.swipeActionText}>{isMuted ? 'Unmute' : 'Mute'}</Text>
         </Pressable>
       </View>
@@ -154,9 +155,9 @@ export const ConversationCard: React.FC<ConversationCardProps> = React.memo(({
                   backgroundColor: (() => {
                     const currentStatus = userStatus || (isOnline ? 'available' : 'offline');
                     switch (currentStatus) {
-                      case 'available': return '#10B981';
-                      case 'away': return '#F59E0B';
-                      case 'dnd': return '#EF4444';
+                      case 'available': return palette.green;
+                      case 'away': return palette.yellow;
+                      case 'dnd': return palette.red;
                       case 'offline':
                       default: return colors.textLight;
                     }
@@ -197,7 +198,7 @@ export const ConversationCard: React.FC<ConversationCardProps> = React.memo(({
           <View style={styles.cardFooter}>
             <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1, marginRight: 12 }}>
               {!draftText && isMe && (!typingState || Object.keys(typingState).length === 0) && renderDeliveryStatus(conv)}
-              {!draftText && previewIcon && <Ionicons name={previewIcon} size={14} color={colors.textLight} style={{ marginRight: 4 }} />}
+              {!draftText && previewIcon && <Icon name={previewIcon} size={14} color={colors.textLight} style={{ marginRight: 4 }} />}
               {draftText ? (
                 <Text
                   style={[
@@ -210,7 +211,7 @@ export const ConversationCard: React.FC<ConversationCardProps> = React.memo(({
                   ]}
                   numberOfLines={1}
                 >
-                  <Text style={{ color: '#EF4444', fontFamily: typography.fonts.bold }}>Draft: </Text>
+                  <Text style={{ color: palette.red, fontFamily: typography.fonts.bold }}>Draft: </Text>
                   {draftText}
                 </Text>
               ) : (
@@ -218,7 +219,7 @@ export const ConversationCard: React.FC<ConversationCardProps> = React.memo(({
                   style={[
                     styles.cardSnippetText,
                     {
-                      color: (typingState && Object.keys(typingState).length > 0) ? '#10B981' : colors.textMuted,
+                      color: (typingState && Object.keys(typingState).length > 0) ? palette.green : colors.textMuted,
                       fontFamily: hasUnread ? typography.fonts.bold : typography.fonts.regular,
                       fontSize: 13,
                     },
@@ -232,7 +233,7 @@ export const ConversationCard: React.FC<ConversationCardProps> = React.memo(({
 
             <View style={styles.cardFooterRight}>
               {isMuted && (
-                <Ionicons name="volume-mute-outline" size={14} color={colors.textLight} style={{ marginRight: 6 }} />
+                <Icon name="volume-mute-outline" size={14} color={colors.textLight} style={{ marginRight: 6 }} />
               )}
               {hasUnread ? (
                 <View style={[styles.unreadBadge, { backgroundColor: colors.primary }]}>
@@ -240,7 +241,7 @@ export const ConversationCard: React.FC<ConversationCardProps> = React.memo(({
                 </View>
               ) : null}
               {isPinned && (
-                <Ionicons name="pin" size={14} color={colors.primary} style={{ marginLeft: 6 }} />
+                <Icon name="pin" size={14} color={colors.primary} style={{ marginLeft: 6 }} />
               )}
             </View>
           </View>
@@ -259,7 +260,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   unreadChatCard: {
-    backgroundColor: 'rgba(56, 189, 248, 0.05)',
+    backgroundColor: palette.sky + '0D',
   },
   avatarWrapper: {
     position: 'relative',
@@ -308,7 +309,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 5,
   },
   unreadBadgeText: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 10,
     fontWeight: 'bold',
   },
@@ -325,7 +326,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   swipeActionText: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 10,
     marginTop: 4,
     fontWeight: 'bold',

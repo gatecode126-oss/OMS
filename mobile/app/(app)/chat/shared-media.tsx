@@ -20,7 +20,7 @@ import {
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../src/shared/components/Icon';
 import { FlashList } from '@shopify/flash-list';
 import dayjs from 'dayjs';
 import * as Sharing from 'expo-sharing';
@@ -33,6 +33,7 @@ import { toast } from '../../../src/shared/components/Toast';
 import { useChatMessages, useConversations } from '../../../src/features/chat';
 import useAuthStore from '../../../src/shared/store/authStore';
 import useVoicePlayer from '../../../src/features/chat/hooks/useVoicePlayer';
+import { palette } from '../../../src/shared/theme/tokens';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -83,7 +84,7 @@ const VoicePlaybackItem: React.FC<{ item: MediaItem; colors: any; typography: an
   return (
     <View style={[styles.voiceCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       <Pressable onPress={playPause} style={[styles.voicePlayBtn, { backgroundColor: colors.primary }]}>
-        <Ionicons name={isPlaying ? 'pause' : 'play'} size={20} color="#FFF" />
+        <Icon name={isPlaying ? 'pause' : 'play'} size={20} color={palette.white} />
       </Pressable>
 
       <View style={{ flex: 1, marginLeft: 12 }}>
@@ -248,12 +249,6 @@ export default function SharedMediaScreen() {
     return `${mb.toFixed(1)} MB`;
   }, [totalStorage]);
 
-  // Quota simulation (100 MB per direct/group chat as simulated company soft ceiling)
-  const quotaProgress = useMemo(() => {
-    const limit = 100 * 1024 * 1024; // 100MB
-    return Math.min(1, totalStorage / limit);
-  }, [totalStorage]);
-
   // ── Actions & Helpers ───────────────────────────────────────────────────────
   const startDownloadFile = async (item: MediaItem) => {
     try {
@@ -401,7 +396,7 @@ export default function SharedMediaScreen() {
         }}
         style={[styles.tabBtn, isSel && { borderBottomColor: colors.primary }]}
       >
-        <Ionicons name={icon as any} size={18} color={isSel ? colors.primary : colors.textMuted} />
+        <Icon name={icon as any} size={18} color={isSel ? colors.primary : colors.textMuted} />
         <Text
           style={[
             styles.tabText,
@@ -445,7 +440,7 @@ export default function SharedMediaScreen() {
       {/* ─── HEADER ─── */}
       <View style={[styles.header, { borderBottomColor: colors.border }]}>
         <Pressable onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={24} color={colors.text} />
+          <Icon name="arrow-back" size={24} color={colors.text} />
         </Pressable>
         <View style={{ flex: 1, marginLeft: 8 }}>
           <Text style={[styles.headerTitle, { color: colors.text, fontFamily: typography.fonts.bold }]}>
@@ -467,12 +462,6 @@ export default function SharedMediaScreen() {
             {formattedStorage} used
           </Text>
         </View>
-        <View style={[styles.storageBarBg, { backgroundColor: colors.neutralLight }]}>
-          <View style={[styles.storageBarFill, { width: `${quotaProgress * 100}%`, backgroundColor: colors.primary }]} />
-        </View>
-        <Text style={{ fontSize: 10, color: colors.textLight, marginTop: 4 }}>
-          Soft ceiling quota simulated at 100 MB per chat room
-        </Text>
       </View>
 
       {/* ─── TABS ─── */}
@@ -487,7 +476,7 @@ export default function SharedMediaScreen() {
       {/* ─── FILTER & SORT ROW ─── */}
       <View style={styles.actionRow}>
         <View style={[styles.searchBox, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-          <Ionicons name="search-outline" size={16} color={colors.textLight} />
+          <Icon name="search-outline" size={16} color={colors.textLight} />
           <TextInput
             placeholder="Search shared media..."
             placeholderTextColor={colors.textLight}
@@ -500,7 +489,7 @@ export default function SharedMediaScreen() {
           onPress={() => setShowSortSheet(true)}
           style={[styles.actionBtn, { backgroundColor: colors.surface, borderColor: colors.border }]}
         >
-          <Ionicons name="funnel-outline" size={16} color={colors.text} />
+          <Icon name="funnel-outline" size={16} color={colors.text} />
         </Pressable>
         {activeTab === 'documents' && (
           <Pressable
@@ -510,7 +499,7 @@ export default function SharedMediaScreen() {
               { backgroundColor: selectedFilterExt ? `${colors.primary}15` : colors.surface, borderColor: colors.border },
             ]}
           >
-            <Ionicons name="options-outline" size={16} color={selectedFilterExt ? colors.primary : colors.text} />
+            <Icon name="options-outline" size={16} color={selectedFilterExt ? colors.primary : colors.text} />
           </Pressable>
         )}
       </View>
@@ -519,7 +508,7 @@ export default function SharedMediaScreen() {
       <View style={{ flex: 1 }}>
         {flatData.length === 0 ? (
           <View style={styles.emptyView}>
-            <Ionicons name="folder-open-outline" size={48} color={colors.textLight} />
+            <Icon name="folder-open-outline" size={48} color={colors.textLight} />
             <Text style={{ fontSize: 14, color: colors.textMuted, marginTop: 12 }}>
               No shared items found in this section
             </Text>
@@ -558,7 +547,7 @@ export default function SharedMediaScreen() {
                         >
                           <ExpoImage source={{ uri: img.url }} style={{ width: '100%', height: '100%' }} contentFit="cover" />
                           <View style={styles.gridImageMeta}>
-                            <Text style={{ fontSize: 8, color: '#FFF' }} numberOfLines={1}>
+                            <Text style={{ fontSize: 8, color: palette.white }} numberOfLines={1}>
                               {img.senderName}
                             </Text>
                           </View>
@@ -586,18 +575,18 @@ export default function SharedMediaScreen() {
                             )
                           }
                         >
-                          <View style={[styles.videoOverlay, { backgroundColor: 'rgba(0,0,0,0.3)' }]}>
-                            <Ionicons name="play-circle-outline" size={24} color="#FFF" />
+                          <View style={[styles.videoOverlay, { backgroundColor: palette.ink + '4C' }]}>
+                            <Icon name="play-circle-outline" size={24} color={palette.white} />
                           </View>
                           {vid.duration && (
                             <View style={styles.durationBadge}>
-                              <Text style={{ fontSize: 7, color: '#FFF' }}>
+                              <Text style={{ fontSize: 7, color: palette.white }}>
                                 {Math.floor(vid.duration)}s
                               </Text>
                             </View>
                           )}
                           <View style={styles.gridImageMeta}>
-                            <Text style={{ fontSize: 8, color: '#FFF' }} numberOfLines={1}>
+                            <Text style={{ fontSize: 8, color: palette.white }} numberOfLines={1}>
                               {vid.senderName}
                             </Text>
                           </View>
@@ -619,7 +608,7 @@ export default function SharedMediaScreen() {
                 return (
                   <View style={[styles.docCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
                     <View style={[styles.docIconCircle, { backgroundColor: `${colors.primary}12` }]}>
-                      <Ionicons name="document-attach-outline" size={24} color={colors.primary} />
+                      <Icon name="document-attach-outline" size={24} color={colors.primary} />
                       <Text style={[styles.docExtLabel, { color: colors.primary, fontFamily: typography.fonts.bold }]}>
                         {ext}
                       </Text>
@@ -636,7 +625,7 @@ export default function SharedMediaScreen() {
                       {progress !== undefined ? (
                         <ActivityIndicator size="small" color={colors.primary} />
                       ) : (
-                        <Ionicons name="download-outline" size={20} color={colors.text} />
+                        <Icon name="download-outline" size={20} color={colors.text} />
                       )}
                     </Pressable>
                   </View>
@@ -666,7 +655,7 @@ export default function SharedMediaScreen() {
                       </Text>
                     </View>
                     <Pressable onPress={() => copyToClipboard(dataVal.url)} style={styles.docActionBtn}>
-                      <Ionicons name="copy-outline" size={18} color={colors.textLight} />
+                      <Icon name="copy-outline" size={18} color={colors.textLight} />
                     </Pressable>
                   </View>
                 );
@@ -704,7 +693,7 @@ export default function SharedMediaScreen() {
                   <Text style={{ fontSize: 14, color: isSel ? colors.primary : colors.text, fontFamily: isSel ? typography.fonts.bold : typography.fonts.regular }}>
                     {opt.charAt(0).toUpperCase() + opt.slice(1)} first
                   </Text>
-                  {isSel && <Ionicons name="checkmark" size={18} color={colors.primary} />}
+                  {isSel && <Icon name="checkmark" size={18} color={colors.primary} />}
                 </Pressable>
               );
             })}
@@ -735,7 +724,7 @@ export default function SharedMediaScreen() {
                   <Text style={{ fontSize: 14, color: isSel ? colors.primary : colors.text, fontFamily: isSel ? typography.fonts.bold : typography.fonts.regular }}>
                     {opt} files
                   </Text>
-                  {isSel && <Ionicons name="checkmark" size={18} color={colors.primary} />}
+                  {isSel && <Icon name="checkmark" size={18} color={colors.primary} />}
                 </Pressable>
               );
             })}
@@ -875,7 +864,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: 'rgba(0,0,0,0.45)',
+    backgroundColor: palette.ink + '73',
     paddingHorizontal: 8,
     paddingVertical: 4,
   },
@@ -893,7 +882,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 8,
     right: 8,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    backgroundColor: palette.ink + '99',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
@@ -990,7 +979,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: palette.ink + '80',
   },
   sheetContent: {
     position: 'absolute',

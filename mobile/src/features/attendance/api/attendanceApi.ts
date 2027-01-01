@@ -22,6 +22,9 @@ const mapRecords = (records: any[]): AttendanceRecord[] => {
   return records.map(mapRecord);
 };
 
+// A retried punch is not safe: the server treats a second POST on the same day as punch-out.
+const NO_RETRY = { _retryCount: 2 } as object;
+
 export const attendanceApi = {
   /**
    * Fetch today's check-in record status
@@ -35,7 +38,7 @@ export const attendanceApi = {
    * Create an attendance record (Clock In)
    */
   async clockIn(payload: ClockInPayload): Promise<AttendanceRecord> {
-    const response = await apiClient.post('/api/v1/attendance', payload);
+    const response = await apiClient.post('/api/v1/attendance', payload, NO_RETRY);
     return mapRecord(response.data?.data);
   },
 
@@ -43,7 +46,7 @@ export const attendanceApi = {
    * Update an attendance record (Clock Out)
    */
   async clockOut(id: string, payload: ClockOutPayload): Promise<AttendanceRecord> {
-    const response = await apiClient.put(`/api/v1/attendance/${id}`, payload);
+    const response = await apiClient.put(`/api/v1/attendance/${id}`, payload, NO_RETRY);
     return mapRecord(response.data?.data);
   },
 

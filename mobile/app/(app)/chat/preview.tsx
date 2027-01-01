@@ -20,7 +20,7 @@ import {
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../src/shared/components/Icon';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import * as Sharing from 'expo-sharing';
 import * as FileSystem from 'expo-file-system/legacy';
@@ -28,6 +28,7 @@ import { useQueryClient } from '@tanstack/react-query';
 
 import useTheme from '../../../src/shared/hooks/useTheme';
 import { toast } from '../../../src/shared/components/Toast';
+import { palette, lightColors } from '../../../src/shared/theme/tokens';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
@@ -211,13 +212,13 @@ export default function MediaPreviewScreen() {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: '#090D16' }]}>
+    <View style={[styles.container, { backgroundColor: palette.ink }]}>
       <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
 
       {/* HEADER */}
       <View style={[styles.header, { paddingTop: insets.top + spacing.sm }]}>
         <Pressable onPress={() => router.back()} style={styles.headerBtn}>
-          <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
+          <Icon name="arrow-back" size={24} color={palette.white} />
         </Pressable>
         <View style={styles.headerTitleContainer}>
           <Text style={styles.headerTitle} numberOfLines={1}>
@@ -230,7 +231,7 @@ export default function MediaPreviewScreen() {
           )}
         </View>
         <Pressable onPress={() => startDownload(activeItem)} style={styles.headerBtn}>
-          <Ionicons name="download-outline" size={22} color="#FFFFFF" />
+          <Icon name="download-outline" size={22} color={palette.white} />
         </Pressable>
       </View>
 
@@ -295,7 +296,7 @@ export default function MediaPreviewScreen() {
                 <VideoPlayerItem url={item.url} style={styles.videoPreview} />
               ) : (
                 <View style={styles.docWrapper}>
-                  <Ionicons name="document-attach" size={80} color="#3B82F6" />
+                  <Icon name="document-attach" size={80} color={palette.blue} />
                   <Text style={styles.docTitle}>{item.name}</Text>
                   {item.size && <Text style={styles.docSize}>{formatBytes(item.size)}</Text>}
                 </View>
@@ -311,17 +312,17 @@ export default function MediaPreviewScreen() {
                   <View style={styles.progressActionsRow}>
                     {isPaused ? (
                       <Pressable onPress={() => resumeDownload(item.id)} style={styles.progBtn}>
-                        <Ionicons name="play" size={16} color="#FFFFFF" />
+                        <Icon name="play" size={16} color={palette.white} />
                         <Text style={styles.progBtnText}>Resume</Text>
                       </Pressable>
                     ) : (
                       <Pressable onPress={() => pauseDownload(item.id)} style={styles.progBtn}>
-                        <Ionicons name="pause" size={16} color="#FFFFFF" />
+                        <Icon name="pause" size={16} color={palette.white} />
                         <Text style={styles.progBtnText}>Pause</Text>
                       </Pressable>
                     )}
                     <Pressable onPress={() => cancelDownload(item.id)} style={[styles.progBtn, { backgroundColor: colors.danger }]}>
-                      <Ionicons name="close" size={16} color="#FFFFFF" />
+                      <Icon name="close" size={16} color={palette.white} />
                       <Text style={styles.progBtnText}>Cancel</Text>
                     </Pressable>
                   </View>
@@ -345,9 +346,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingBottom: 12,
-    backgroundColor: 'rgba(15, 23, 42, 0.95)',
+    backgroundColor: palette.ink + 'F2',
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255, 255, 255, 0.1)',
+    borderBottomColor: palette.white + '1A',
     zIndex: 99,
   },
   headerBtn: {
@@ -358,12 +359,12 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
   },
   headerTitle: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 16,
     fontWeight: 'bold',
   },
   headerSubtitle: {
-    color: '#94A3B8',
+    color: lightColors.textLight,
     fontSize: 12,
     marginTop: 2,
   },
@@ -380,14 +381,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   docTitle: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 18,
     fontWeight: 'bold',
     textAlign: 'center',
     marginTop: 16,
   },
   docSize: {
-    color: '#94A3B8',
+    color: lightColors.textLight,
     fontSize: 14,
     marginTop: 8,
   },
@@ -395,21 +396,21 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 40,
     width: '80%',
-    backgroundColor: 'rgba(15, 23, 42, 0.95)',
+    backgroundColor: palette.ink + 'F2',
     padding: 16,
     borderRadius: 12,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
+    borderColor: palette.white + '1A',
   },
   progressTitle: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 12,
     marginBottom: 8,
   },
   progressBgBar: {
     height: 4,
-    backgroundColor: 'rgba(255,255,255,0.2)',
+    backgroundColor: palette.white + '33',
     width: '100%',
     borderRadius: 2,
     overflow: 'hidden',
@@ -424,14 +425,14 @@ const styles = StyleSheet.create({
   progBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255,255,255,0.15)',
+    backgroundColor: palette.white + '26',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 6,
     marginHorizontal: 6,
   },
   progBtnText: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 11,
     marginLeft: 4,
   },

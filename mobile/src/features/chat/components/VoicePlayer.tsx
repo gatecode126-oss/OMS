@@ -1,8 +1,9 @@
 import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../shared/components/Icon';
 import useTheme from '../../../shared/hooks/useTheme';
 import { useVoicePlayer } from '../hooks/useVoicePlayer';
+import { palette } from '../../../shared/theme/tokens';
 
 interface VoicePlayerProps {
   url: string;
@@ -28,10 +29,10 @@ export const VoicePlayer: React.FC<VoicePlayerProps> = ({ url, duration, isMe })
         onPress={playPause}
         style={[
           styles.voicePlayBtn,
-          { backgroundColor: isMe ? 'rgba(255,255,255,0.2)' : colors.neutralLight },
+          { backgroundColor: isMe ? palette.white + '33' : colors.neutralLight },
         ]}
       >
-        <Ionicons name={isPlaying ? 'pause' : 'play'} size={20} color={isMe ? '#FFFFFF' : colors.primary} />
+        <Icon name={isPlaying ? 'pause' : 'play'} size={20} color={isMe ? palette.white : colors.primary} />
       </Pressable>
 
       <View style={styles.voiceWaveformContainer}>
@@ -54,24 +55,24 @@ export const VoicePlayer: React.FC<VoicePlayerProps> = ({ url, duration, isMe })
                   {
                     height,
                     backgroundColor: isActive
-                      ? (isMe ? '#FFFFFF' : colors.primary)
-                      : (isMe ? 'rgba(255,255,255,0.3)' : colors.border),
+                      ? (isMe ? palette.white : colors.primary)
+                      : (isMe ? palette.white + '4C' : colors.border),
                   },
                 ]}
               />
             );
           })}
         </Pressable>
-        <Text style={[styles.voiceDurationText, { color: isMe ? 'rgba(255,255,255,0.7)' : colors.textMuted }]}>
+        <Text style={[styles.voiceDurationText, { color: isMe ? palette.white + 'B2' : colors.textMuted }]}>
           {formatTime(loadedDuration * (1 - position))}
         </Text>
       </View>
 
       <Pressable
         onPress={changeSpeed}
-        style={[styles.speedBtn, { borderColor: isMe ? 'rgba(255,255,255,0.4)' : colors.border }]}
+        style={[styles.speedBtn, { borderColor: isMe ? palette.white + '66' : colors.border }]}
       >
-        <Text style={[styles.speedText, { color: isMe ? '#FFFFFF' : colors.text, fontFamily: typography.fonts.bold }]}>
+        <Text style={[styles.speedText, { color: isMe ? palette.white : colors.text, fontFamily: typography.fonts.bold }]}>
           {speed}x
         </Text>
       </Pressable>

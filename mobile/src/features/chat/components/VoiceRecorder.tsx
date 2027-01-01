@@ -7,8 +7,9 @@
 
 import React, { useEffect, useRef } from 'react';
 import { View, Text, Pressable, StyleSheet, Animated } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../shared/components/Icon';
 import useTheme from '../../../shared/hooks/useTheme';
+import { palette } from '../../../shared/theme/tokens';
 
 const NUM_BARS = 20;
 const CYCLE_MS = 180;
@@ -155,7 +156,7 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
         </Text>
       ) : (
         <Animated.View style={{ opacity: slideHintAnim, flexDirection: 'row', alignItems: 'center' }}>
-          <Ionicons name="chevron-back" size={12} color={colors.textMuted} />
+          <Icon name="chevron-back" size={12} color={colors.textMuted} />
           <Text style={[styles.slideHintText, { color: colors.textMuted }]}>Slide to cancel</Text>
         </Animated.View>
       )}
@@ -164,7 +165,7 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
       {!recordingLocked && (
         <View style={styles.lockTrack}>
           <Animated.View style={[styles.lockFill, { height: lockHeight }]} />
-          <Ionicons
+          <Icon
             name="lock-closed"
             size={14}
             color={lockProgress > 0.5 ? colors.primary : colors.textLight}
@@ -176,7 +177,7 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
       {/* Cancel button (visible when NOT locked) */}
       {!recordingLocked && (
         <Pressable onPress={onCancel} style={styles.cancelBtn} hitSlop={10}>
-          <Ionicons name="close-circle" size={22} color={colors.danger} />
+          <Icon name="close-circle" size={22} color={colors.danger} />
         </Pressable>
       )}
     </View>
@@ -195,7 +196,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#EF4444',
+    backgroundColor: palette.red,
     marginRight: 6,
   },
   timerText: {
@@ -228,7 +229,7 @@ const styles = StyleSheet.create({
     height: 28,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'rgba(100,116,139,0.4)',
+    borderColor: palette.onDarkMuted + '66',
     overflow: 'hidden',
     justifyContent: 'flex-end',
     marginLeft: 8,
@@ -239,7 +240,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: '#6366F1',
+    backgroundColor: palette.blue,
     borderRadius: 8,
   },
   lockIcon: {

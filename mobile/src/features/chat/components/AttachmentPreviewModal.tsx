@@ -24,11 +24,12 @@ import {
   Animated,
   KeyboardAvoidingView,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../shared/components/Icon';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import useTheme from '../../../shared/hooks/useTheme';
 import { formatBytes, getFileIcon, getFileExtension } from '../utils/fileUtils';
+import { palette, lightColors, darkColors } from '../../../shared/theme/tokens';
 
 /**
  * Isolated video player component.
@@ -177,14 +178,14 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
   return (
     <Modal visible={visible} animationType="slide" transparent={false} statusBarTranslucent>
       <KeyboardAvoidingView
-        style={{ flex: 1, backgroundColor: '#090D16' }}
+        style={{ flex: 1, backgroundColor: palette.ink }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={0}
       >
         {/* ─── Header ─── */}
         <View style={[styles.headerRow, { paddingTop: insets.top + 8 }]}>
           <Pressable onPress={onCancel} style={styles.headerBtn} hitSlop={10}>
-            <Ionicons name="close" size={24} color="#FFFFFF" />
+            <Icon name="close" size={24} color={palette.white} />
           </Pressable>
 
           <View style={styles.headerCenter}>
@@ -205,7 +206,7 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
           </View>
 
           <Pressable onPress={onRetry} style={styles.headerBtn} hitSlop={10}>
-            <Ionicons name="refresh" size={22} color="#FFFFFF" />
+            <Icon name="refresh" size={22} color={palette.white} />
           </Pressable>
         </View>
 
@@ -236,8 +237,8 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
             ) : null
           ) : (
             <View style={styles.docPlaceholder}>
-              <View style={[styles.docIconCircle, { backgroundColor: fileInfo?.bgColor ?? 'rgba(100,116,139,0.15)' }]}>
-                <Ionicons name={(fileInfo?.icon ?? 'document-attach') as any} size={52} color={fileInfo?.color ?? '#64748B'} />
+              <View style={[styles.docIconCircle, { backgroundColor: fileInfo?.bgColor ?? palette.onDarkMuted + '26' }]}>
+                <Icon name={(fileInfo?.icon ?? 'document-attach') as any} size={52} color={fileInfo?.color ?? lightColors.textMuted} />
               </View>
               <Text style={[styles.docNameText, { fontFamily: typography.fonts.semibold }]} numberOfLines={2}>
                 {currentItem.name}
@@ -246,7 +247,7 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
                 <Text style={styles.docSizeText}>{formatBytes(currentItem.size)}</Text>
               ) : null}
               {ext ? (
-                <View style={[styles.docExtBadge, { backgroundColor: fileInfo?.color ?? '#64748B' }]}>
+                <View style={[styles.docExtBadge, { backgroundColor: fileInfo?.color ?? lightColors.textMuted }]}>
                   <Text style={styles.docExtText}>{ext}</Text>
                 </View>
               ) : null}
@@ -265,7 +266,7 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
             <View style={styles.editorToolsRow}>
               {/* Rotate */}
               <Pressable onPress={handleRotate} style={styles.toolBtn}>
-                <Ionicons name="refresh-outline" size={22} color="#FFFFFF" />
+                <Icon name="refresh-outline" size={22} color={palette.white} />
                 <Text style={styles.toolText}>Rotate</Text>
               </Pressable>
 
@@ -274,8 +275,8 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
                 onPress={handleToggleCrop}
                 style={[styles.toolBtn, currentCrop && styles.activeTool]}
               >
-                <Ionicons name="crop-outline" size={22} color={currentCrop ? '#6366F1' : '#FFFFFF'} />
-                <Text style={[styles.toolText, currentCrop && { color: '#6366F1' }]}>Crop Box</Text>
+                <Icon name="crop-outline" size={22} color={currentCrop ? palette.blue : palette.white} />
+                <Text style={[styles.toolText, currentCrop && { color: palette.blue }]}>Crop Box</Text>
               </Pressable>
 
               {/* Quality */}
@@ -290,10 +291,10 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
                       onPress={() => handleSetQuality(q)}
                       style={[
                         styles.qualityBtn,
-                        currentQuality === q && { backgroundColor: '#6366F1', borderColor: '#6366F1' },
+                        currentQuality === q && { backgroundColor: palette.blue, borderColor: palette.blue },
                       ]}
                     >
-                      <Text style={[styles.qualityBtnText, currentQuality === q && { color: '#FFFFFF' }]}>
+                      <Text style={[styles.qualityBtnText, currentQuality === q && { color: palette.white }]}>
                         {q === 0.3 ? 'L' : q === 0.7 ? 'M' : 'H'}
                       </Text>
                     </Pressable>
@@ -345,10 +346,10 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
                     <Image source={{ uri: item.uri }} style={styles.thumbnailImg} />
                   ) : (
                     <View style={styles.thumbnailPlaceholder}>
-                      <Ionicons
+                      <Icon
                         name={item.type === 'video' ? 'videocam-outline' : 'document-text-outline'}
                         size={18}
-                        color="#FFFFFF"
+                        color={palette.white}
                       />
                     </View>
                   )}
@@ -366,7 +367,7 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
             value={caption}
             onChangeText={setCaption}
             placeholder="Add a caption…"
-            placeholderTextColor="rgba(255,255,255,0.35)"
+            placeholderTextColor={palette.white + '59'}
             style={[styles.captionInput, { fontFamily: typography.fonts.regular }]}
             multiline
             maxLength={500}
@@ -379,7 +380,7 @@ export const AttachmentPreviewModal: React.FC<AttachmentPreviewModalProps> = ({
               <Text style={styles.actionBtnTextPrimary}>
                 Send{items.length > 1 ? ` (${items.length})` : ''}
               </Text>
-              <Ionicons name="send" size={14} color="#FFFFFF" style={{ marginLeft: 6 }} />
+              <Icon name="send" size={14} color={palette.white} style={{ marginLeft: 6 }} />
             </Pressable>
           </View>
         </View>
@@ -395,22 +396,22 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingBottom: 10,
-    backgroundColor: 'rgba(15,23,42,0.97)',
+    backgroundColor: palette.ink + 'F7',
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: 'rgba(255,255,255,0.08)',
+    borderBottomColor: palette.white + '14',
   },
   headerBtn: { padding: 8 },
   headerCenter: { flex: 1, alignItems: 'center' },
   headerConvName: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 14,
   },
   headerTitle: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 15,
   },
   headerSubtitle: {
-    color: 'rgba(255,255,255,0.45)',
+    color: palette.white + '73',
     fontSize: 10,
     marginTop: 1,
   },
@@ -418,7 +419,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#000000',
+    backgroundColor: palette.ink,
   },
   imageWrapper: {
     position: 'relative',
@@ -433,7 +434,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     width: SCREEN_WIDTH - 60,
     height: SCREEN_WIDTH - 60,
-    borderColor: '#6366F1',
+    borderColor: palette.blue,
     borderWidth: 2,
     borderStyle: 'dashed',
   },
@@ -441,7 +442,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     width: 20,
     height: 20,
-    borderColor: '#6366F1',
+    borderColor: palette.blue,
   },
   cropTopLeft: { top: -2, left: -2, borderTopWidth: 3, borderLeftWidth: 3 },
   cropTopRight: { top: -2, right: -2, borderTopWidth: 3, borderRightWidth: 3 },
@@ -465,13 +466,13 @@ const styles = StyleSheet.create({
   },
   docNameText: {
     fontSize: 16,
-    color: '#FFFFFF',
+    color: palette.white,
     textAlign: 'center',
     marginBottom: 4,
     lineHeight: 22,
   },
   docSizeText: {
-    color: 'rgba(255,255,255,0.45)',
+    color: palette.white + '73',
     fontSize: 12,
     marginBottom: 12,
   },
@@ -481,16 +482,16 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   docExtText: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 11,
     fontWeight: 'bold',
     letterSpacing: 0.5,
   },
   toolbarContainer: {
     paddingVertical: 10,
-    backgroundColor: 'rgba(15,23,42,0.97)',
+    backgroundColor: palette.ink + 'F7',
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: 'rgba(255,255,255,0.08)',
+    borderTopColor: palette.white + '14',
   },
   editorToolsRow: {
     flexDirection: 'row',
@@ -505,10 +506,10 @@ const styles = StyleSheet.create({
     minWidth: 56,
   },
   activeTool: {
-    backgroundColor: 'rgba(99,102,241,0.15)',
+    backgroundColor: palette.blue + '26',
   },
   toolText: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 9,
     marginTop: 3,
   },
@@ -516,7 +517,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   qualityLabelText: {
-    color: '#94A3B8',
+    color: lightColors.textLight,
     fontSize: 9,
     marginBottom: 4,
   },
@@ -524,17 +525,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderRadius: 5,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.2)',
+    borderColor: palette.white + '33',
     overflow: 'hidden',
   },
   qualityBtn: {
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRightWidth: StyleSheet.hairlineWidth,
-    borderRightColor: 'rgba(255,255,255,0.2)',
+    borderRightColor: palette.white + '33',
   },
   qualityBtnText: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 10,
     fontWeight: 'bold',
   },
@@ -542,7 +543,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   trimmerHeadingText: {
-    color: '#94A3B8',
+    color: lightColors.textLight,
     fontSize: 10,
     textAlign: 'center',
     marginBottom: 6,
@@ -554,21 +555,21 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   trimAdjustBtn: {
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: palette.white + '1F',
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 6,
   },
   trimAdjustBtnText: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 10,
   },
   carouselStrip: {
     height: 64,
     paddingVertical: 8,
-    backgroundColor: '#000000',
+    backgroundColor: palette.ink,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: 'rgba(255,255,255,0.06)',
+    borderTopColor: palette.white + '0F',
   },
   thumbnailSelect: {
     width: 48,
@@ -577,18 +578,18 @@ const styles = StyleSheet.create({
     marginHorizontal: 3,
     overflow: 'hidden',
     borderWidth: 1.5,
-    borderColor: 'rgba(255,255,255,0.2)',
+    borderColor: palette.white + '33',
     position: 'relative',
   },
   thumbnailSelectActive: {
-    borderColor: '#6366F1',
+    borderColor: palette.blue,
     borderWidth: 2,
   },
   thumbnailRing: {
     ...StyleSheet.absoluteFillObject,
     borderRadius: 4,
     borderWidth: 2,
-    borderColor: '#6366F1',
+    borderColor: palette.blue,
   },
   thumbnailImg: {
     width: '100%',
@@ -596,24 +597,24 @@ const styles = StyleSheet.create({
   },
   thumbnailPlaceholder: {
     flex: 1,
-    backgroundColor: '#334155',
+    backgroundColor: darkColors.border,
     justifyContent: 'center',
     alignItems: 'center',
   },
   bottomBar: {
-    backgroundColor: 'rgba(9,13,22,0.98)',
+    backgroundColor: palette.ink + 'FA',
     paddingTop: 10,
     paddingHorizontal: 14,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: 'rgba(255,255,255,0.06)',
+    borderTopColor: palette.white + '0F',
   },
   captionInput: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 13,
     minHeight: 36,
     maxHeight: 80,
     borderRadius: 8,
-    backgroundColor: 'rgba(255,255,255,0.07)',
+    backgroundColor: palette.white + '12',
     paddingHorizontal: 12,
     paddingVertical: 8,
     marginBottom: 10,
@@ -627,19 +628,19 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   actionBtnTextSecondary: {
-    color: '#94A3B8',
+    color: lightColors.textLight,
     fontSize: 14,
   },
   actionBtnPrimary: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#6366F1',
+    backgroundColor: palette.blue,
     paddingHorizontal: 20,
     paddingVertical: 10,
     borderRadius: 22,
   },
   actionBtnTextPrimary: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 14,
     fontWeight: 'bold',
   },

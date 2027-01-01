@@ -20,7 +20,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../src/shared/components/Icon';
 
 let RTCView: any = null;
 try {
@@ -41,6 +41,7 @@ import useTheme from '../../../src/shared/hooks/useTheme';
 import { useCall } from '../../../src/shared/providers/CallProvider';
 import { Avatar } from '../../../src/shared/components/Avatar';
 import { toast } from '../../../src/shared/components/Toast';
+import { palette, lightColors, darkColors } from '../../../src/shared/theme/tokens';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
@@ -156,7 +157,7 @@ export default function CallScreen() {
   // Render Incoming Call Screen
   if (isIncomingRinging) {
     return (
-      <View style={[styles.container, { backgroundColor: '#090D16' }]}>
+      <View style={[styles.container, { backgroundColor: palette.ink }]}>
         <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
         <View style={[styles.ringingHeader, { paddingTop: insets.top + spacing.lg }]}>
           <Text style={styles.ringingHeaderSub}>INCOMING {activeCall.callType.toUpperCase()} CALL</Text>
@@ -175,10 +176,10 @@ export default function CallScreen() {
         {/* Incoming Accept/Decline action buttons */}
         <View style={[styles.incomingButtonsRow, { paddingBottom: insets.bottom + spacing.xxl }]}>
           <Pressable onPress={rejectCall} style={[styles.circularActionBtn, { backgroundColor: colors.danger }]}>
-            <Ionicons name="call-outline" size={28} color="#FFFFFF" style={{ transform: [{ rotate: '135deg' }] }} />
+            <Icon name="call-outline" size={28} color={palette.white} style={{ transform: [{ rotate: '135deg' }] }} />
           </Pressable>
           <Pressable onPress={acceptCall} style={[styles.circularActionBtn, { backgroundColor: colors.success }]}>
-            <Ionicons name="call-outline" size={28} color="#FFFFFF" />
+            <Icon name="call-outline" size={28} color={palette.white} />
           </Pressable>
         </View>
       </View>
@@ -188,7 +189,7 @@ export default function CallScreen() {
   // Render Outgoing Dialing/Ringing Screen
   if (isOutgoingRinging) {
     return (
-      <View style={[styles.container, { backgroundColor: '#090D16' }]}>
+      <View style={[styles.container, { backgroundColor: palette.ink }]}>
         <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
         <View style={[styles.ringingHeader, { paddingTop: insets.top + spacing.lg }]}>
           <Text style={styles.ringingHeaderSub}>DIALING...</Text>
@@ -206,7 +207,7 @@ export default function CallScreen() {
 
         <View style={[styles.incomingButtonsRow, { paddingBottom: insets.bottom + spacing.xxl, justifyContent: 'center' }]}>
           <Pressable onPress={endCall} style={[styles.circularActionBtn, { backgroundColor: colors.danger }]}>
-            <Ionicons name="call-outline" size={28} color="#FFFFFF" style={{ transform: [{ rotate: '135deg' }] }} />
+            <Icon name="call-outline" size={28} color={palette.white} style={{ transform: [{ rotate: '135deg' }] }} />
           </Pressable>
         </View>
       </View>
@@ -228,9 +229,9 @@ export default function CallScreen() {
             mirror={!isFrontCamera}
           />
         ) : (
-          <View style={[StyleSheet.absoluteFillObject, { backgroundColor: '#111827', justifyContent: 'center', alignItems: 'center' }]}>
+          <View style={[StyleSheet.absoluteFillObject, { backgroundColor: palette.ink, justifyContent: 'center', alignItems: 'center' }]}>
             <Avatar name={activeCall.targetUser.name} size={120} source={activeCall.targetUser.avatar || undefined} />
-            <Text style={{ color: '#FFFFFF', marginTop: spacing.md, fontFamily: typography.fonts.medium }}>
+            <Text style={{ color: palette.white, marginTop: spacing.md, fontFamily: typography.fonts.medium }}>
               {RTCView ? 'Waiting for remote video...' : 'Video Call active (Simulation)'}
             </Text>
           </View>
@@ -253,8 +254,8 @@ export default function CallScreen() {
                 mirror={isFrontCamera}
               />
             ) : (
-              <View style={[StyleSheet.absoluteFillObject, { backgroundColor: '#1E293B', justifyContent: 'center', alignItems: 'center' }]}>
-                <Ionicons name="person-outline" size={24} color="#94A3B8" />
+              <View style={[StyleSheet.absoluteFillObject, { backgroundColor: darkColors.surface, justifyContent: 'center', alignItems: 'center' }]}>
+                <Icon name="person-outline" size={24} color={lightColors.textLight} />
               </View>
             )}
           </RNAnimated.View>
@@ -263,12 +264,12 @@ export default function CallScreen() {
         {/* Header Overlay (LIVE badge and Caller Details) */}
         <View style={[styles.videoOverlayHeader, { top: insets.top + spacing.md }]}>
           <Pressable onPress={endCall} style={styles.backButton}>
-            <Ionicons name="chevron-back" size={24} color="#FFFFFF" />
+            <Icon name="chevron-back" size={24} color={palette.white} />
           </Pressable>
           <View style={styles.liveTimerBadge}>
             <View style={styles.liveIndicatorDot} />
             <Text style={styles.liveTimerText}>LIVE {formatDuration(callDuration)}</Text>
-            <Ionicons name="wifi" size={12} color="#10B981" style={{ marginLeft: 6 }} />
+            <Icon name="wifi" size={12} color={palette.green} style={{ marginLeft: 6 }} />
           </View>
         </View>
 
@@ -285,7 +286,7 @@ export default function CallScreen() {
               onPress={toggleMute}
               style={[styles.videoControlBtn, isMuted && styles.controlBtnSelected]}
             >
-              <Ionicons name={isMuted ? 'mic-off' : 'mic'} size={22} color={isMuted ? '#FFFFFF' : '#D1D5DB'} />
+              <Icon name={isMuted ? 'mic-off' : 'mic'} size={22} color={isMuted ? palette.white : lightColors.border} />
             </Pressable>
 
             {/* Video Toggle */}
@@ -293,28 +294,28 @@ export default function CallScreen() {
               onPress={toggleVideo}
               style={[styles.videoControlBtn, isVideoOff && styles.controlBtnSelected]}
             >
-              <Ionicons name={isVideoOff ? 'videocam-off' : 'videocam'} size={22} color={isVideoOff ? '#FFFFFF' : '#D1D5DB'} />
+              <Icon name={isVideoOff ? 'videocam-off' : 'videocam'} size={22} color={isVideoOff ? palette.white : lightColors.border} />
             </Pressable>
 
             {/* Red End Call Circular Button */}
             <Pressable onPress={endCall} style={styles.endCallCircularBtn}>
-              <Ionicons name="call" size={26} color="#FFFFFF" style={{ transform: [{ rotate: '135deg' }] }} />
+              <Icon name="call" size={26} color={palette.white} style={{ transform: [{ rotate: '135deg' }] }} />
             </Pressable>
 
             {/* Camera Switch (Flip) */}
             <Pressable onPress={flipCamera} style={styles.videoControlBtn}>
-              <Ionicons name="camera-reverse" size={22} color="#D1D5DB" />
+              <Icon name="camera-reverse" size={22} color={lightColors.border} />
             </Pressable>
 
             {/* More Options */}
             <Pressable onPress={() => toast.info('Video calling features fully connected')} style={styles.videoControlBtn}>
-              <Ionicons name="ellipsis-horizontal" size={22} color="#D1D5DB" />
+              <Icon name="ellipsis-horizontal" size={22} color={lightColors.border} />
             </Pressable>
           </View>
 
           {/* End-to-end encrypted label */}
           <View style={styles.encryptedBadgeRow}>
-            <Ionicons name="lock-closed" size={12} color="#9CA3AF" style={{ marginRight: 4 }} />
+            <Icon name="lock-closed" size={12} color={lightColors.textLight} style={{ marginRight: 4 }} />
             <Text style={styles.encryptedText}>End-to-end encrypted</Text>
           </View>
         </View>
@@ -325,25 +326,25 @@ export default function CallScreen() {
   // Render Active Audio Call Screen
   const isLight = !isDark;
   return (
-    <View style={[styles.container, { backgroundColor: isLight ? '#F8FAFC' : '#090D16' }]}>
+    <View style={[styles.container, { backgroundColor: isLight ? lightColors.neutralLight : palette.ink }]}>
       <StatusBar barStyle={isLight ? 'dark-content' : 'light-content'} translucent backgroundColor="transparent" />
 
       {/* Header */}
       <View style={[styles.audioHeader, { paddingTop: insets.top + spacing.sm }]}>
         <Pressable onPress={endCall} style={styles.audioBackBtn}>
-          <Ionicons name="chevron-back" size={24} color={colors.text} />
+          <Icon name="chevron-back" size={24} color={colors.text} />
         </Pressable>
         <View style={{ alignItems: 'center' }}>
           <Text style={[styles.audioHeaderTitle, { color: colors.text, fontFamily: typography.fonts.bold }]}>
             Active Audio Call
           </Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 2 }}>
-            <Ionicons name="lock-closed" size={11} color="#10B981" style={{ marginRight: 3 }} />
-            <Text style={{ fontSize: 10.5, color: '#10B981', fontWeight: '600' }}>End-to-end Encrypted</Text>
+            <Icon name="lock-closed" size={11} color={palette.green} style={{ marginRight: 3 }} />
+            <Text style={{ fontSize: 10.5, color: palette.green, fontWeight: '600' }}>End-to-end Encrypted</Text>
           </View>
         </View>
         <Pressable onPress={() => {}} style={styles.audioBackBtn}>
-          <Ionicons name="ellipsis-vertical" size={20} color={colors.text} />
+          <Icon name="ellipsis-vertical" size={20} color={colors.text} />
         </Pressable>
       </View>
 
@@ -351,7 +352,7 @@ export default function CallScreen() {
       <View style={styles.audioProfileWrapper}>
         <View style={styles.audioAvatarContainer}>
           <Avatar name={activeCall.targetUser.name} size={150} source={activeCall.targetUser.avatar || undefined} />
-          <View style={[styles.audioPresenceDot, { backgroundColor: '#10B981', borderColor: isLight ? '#F8FAFC' : '#090D16' }]} />
+          <View style={[styles.audioPresenceDot, { backgroundColor: palette.green, borderColor: isLight ? lightColors.neutralLight : palette.ink }]} />
         </View>
         
         <Text style={[styles.audioCallerName, { color: colors.text, fontFamily: typography.fonts.bold }]}>
@@ -393,7 +394,7 @@ export default function CallScreen() {
         style={[
           styles.audioControlsDrawer,
           {
-            backgroundColor: isLight ? '#FFFFFF' : colors.surface,
+            backgroundColor: isLight ? palette.white : colors.surface,
             borderColor: colors.border,
             paddingBottom: insets.bottom + spacing.xl,
           },
@@ -407,7 +408,7 @@ export default function CallScreen() {
               onPress={toggleMute}
               style={[styles.audioActionCircle, isMuted && [styles.audioCircleActive, { backgroundColor: colors.neutralLight }]]}
             >
-              <Ionicons name={isMuted ? 'mic-off' : 'mic'} size={22} color={isMuted ? colors.primary : colors.text} />
+              <Icon name={isMuted ? 'mic-off' : 'mic'} size={22} color={isMuted ? colors.primary : colors.text} />
             </Pressable>
             <Text style={[styles.audioActionLabel, { color: colors.textMuted, fontFamily: typography.fonts.medium }]}>
               Mute
@@ -423,7 +424,7 @@ export default function CallScreen() {
                 isSpeakerActive ? [styles.audioCircleActive, { backgroundColor: colors.primary }] : null,
               ]}
             >
-              <Ionicons name="volume-high" size={22} color={isSpeakerActive ? '#FFFFFF' : colors.text} />
+              <Icon name="volume-high" size={22} color={isSpeakerActive ? palette.white : colors.text} />
             </Pressable>
             <Text style={[styles.audioActionLabel, { color: isSpeakerActive ? colors.primary : colors.textMuted, fontFamily: typography.fonts.medium }]}>
               Speaker
@@ -433,7 +434,7 @@ export default function CallScreen() {
           {/* Keypad Button */}
           <View style={styles.audioControlItem}>
             <Pressable onPress={() => setKeypadVisible(true)} style={styles.audioActionCircle}>
-              <Ionicons name="keypad" size={22} color={colors.text} />
+              <Icon name="keypad" size={22} color={colors.text} />
             </Pressable>
             <Text style={[styles.audioActionLabel, { color: colors.textMuted, fontFamily: typography.fonts.medium }]}>
               Keypad
@@ -443,7 +444,7 @@ export default function CallScreen() {
 
         {/* Pill Shaped red End Call button */}
         <Pressable onPress={endCall} style={[styles.endCallPillBtn, { backgroundColor: colors.danger }]}>
-          <Ionicons name="call" size={20} color="#FFFFFF" style={{ marginRight: 8, transform: [{ rotate: '135deg' }] }} />
+          <Icon name="call" size={20} color={palette.white} style={{ marginRight: 8, transform: [{ rotate: '135deg' }] }} />
           <Text style={styles.endCallPillText}>End Call</Text>
         </Pressable>
       </View>
@@ -456,7 +457,7 @@ export default function CallScreen() {
         onRequestClose={() => setKeypadVisible(false)}
       >
         <Pressable
-          style={{ flex: 1, backgroundColor: 'rgba(9,13,22,0.6)', justifyContent: 'center', alignItems: 'center' }}
+          style={{ flex: 1, backgroundColor: palette.ink + '99', justifyContent: 'center', alignItems: 'center' }}
           onPress={() => setKeypadVisible(false)}
         >
           <Pressable
@@ -476,7 +477,7 @@ export default function CallScreen() {
                 <Pressable
                   key={char}
                   onPress={() => setTypedDigits((prev) => prev + char)}
-                  style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: isDark ? '#1E293B' : '#F1F5F9', justifyContent: 'center', alignItems: 'center' }}
+                  style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: isDark ? darkColors.surface : lightColors.neutralLight, justifyContent: 'center', alignItems: 'center' }}
                 >
                   <Text style={{ fontSize: 20, color: colors.text, fontFamily: typography.fonts.semibold }}>{char}</Text>
                 </Pressable>
@@ -494,7 +495,7 @@ export default function CallScreen() {
                 onPress={() => setKeypadVisible(false)}
                 style={{ backgroundColor: colors.primary, borderRadius: radius.md, paddingVertical: 8, paddingHorizontal: 20 }}
               >
-                <Text style={{ color: '#FFFFFF', fontFamily: typography.fonts.bold }}>Done</Text>
+                <Text style={{ color: palette.white, fontFamily: typography.fonts.bold }}>Done</Text>
               </Pressable>
             </View>
           </Pressable>
@@ -520,7 +521,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   ringingHeaderSub: {
-    color: '#94A3B8',
+    color: lightColors.textLight,
     fontSize: 12,
     letterSpacing: 2,
     fontWeight: 'bold',
@@ -536,7 +537,7 @@ const styles = StyleSheet.create({
     height: 180,
     width: 180,
     borderRadius: 90,
-    backgroundColor: '#3B82F6',
+    backgroundColor: palette.blue,
     zIndex: -1,
   },
   ringingInfoContainer: {
@@ -546,13 +547,13 @@ const styles = StyleSheet.create({
     marginBottom: 60,
   },
   ringingName: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 24,
     fontWeight: 'bold',
     marginBottom: 8,
   },
   ringingRole: {
-    color: '#94A3B8',
+    color: lightColors.textLight,
     fontSize: 14,
   },
   incomingButtonsRow: {
@@ -568,7 +569,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 4,
-    shadowColor: '#000000',
+    shadowColor: palette.ink,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.3,
     shadowRadius: 4,
@@ -649,7 +650,7 @@ const styles = StyleSheet.create({
     width: 52,
     height: 52,
     borderRadius: 26,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: lightColors.neutralLight,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 8,
@@ -668,28 +669,28 @@ const styles = StyleSheet.create({
     height: 52,
     borderRadius: 26,
     elevation: 3,
-    shadowColor: '#000000',
+    shadowColor: palette.ink,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.15,
     shadowRadius: 4,
   },
   endCallPillText: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 15,
     fontWeight: 'bold',
   },
   videoContainer: {
     flex: 1,
-    backgroundColor: '#000000',
+    backgroundColor: palette.ink,
   },
   pipWindow: {
     position: 'absolute',
     width: 100,
     height: 150,
     borderRadius: 12,
-    backgroundColor: '#1E293B',
+    backgroundColor: darkColors.surface,
     borderWidth: 1.5,
-    borderColor: 'rgba(255, 255, 255, 0.3)',
+    borderColor: palette.white + '4C',
     overflow: 'hidden',
     zIndex: 10,
     elevation: 5,
@@ -709,22 +710,22 @@ const styles = StyleSheet.create({
   liveTimerBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(15, 23, 42, 0.6)',
+    backgroundColor: palette.ink + '99',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.15)',
+    borderColor: palette.white + '26',
   },
   liveIndicatorDot: {
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: '#EF4444',
+    backgroundColor: palette.red,
     marginRight: 6,
   },
   liveTimerText: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 11,
     fontWeight: 'bold',
   },
@@ -734,18 +735,18 @@ const styles = StyleSheet.create({
     zIndex: 5,
   },
   videoCallerName: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 20,
     fontWeight: 'bold',
-    textShadowColor: 'rgba(0,0,0,0.5)',
+    textShadowColor: palette.ink + '80',
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 3,
     marginBottom: 2,
   },
   videoCallerRole: {
-    color: '#E2E8F0',
+    color: lightColors.border,
     fontSize: 13,
-    textShadowColor: 'rgba(0,0,0,0.5)',
+    textShadowColor: palette.ink + '80',
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 3,
   },
@@ -753,10 +754,10 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 16,
     right: 16,
-    backgroundColor: 'rgba(15, 23, 42, 0.45)',
+    backgroundColor: palette.ink + '73',
     borderRadius: 32,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.12)',
+    borderColor: palette.white + '1F',
     paddingTop: 16,
     paddingBottom: 12,
     alignItems: 'center',
@@ -773,22 +774,22 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: 'rgba(255, 255, 255, 0.15)',
+    backgroundColor: palette.white + '26',
     justifyContent: 'center',
     alignItems: 'center',
   },
   controlBtnSelected: {
-    backgroundColor: 'rgba(255, 255, 255, 0.4)',
+    backgroundColor: palette.white + '66',
   },
   endCallCircularBtn: {
     width: 58,
     height: 58,
     borderRadius: 29,
-    backgroundColor: '#EF4444',
+    backgroundColor: palette.red,
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 4,
-    shadowColor: '#000000',
+    shadowColor: palette.ink,
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.3,
     shadowRadius: 5,
@@ -799,7 +800,7 @@ const styles = StyleSheet.create({
     marginTop: 14,
   },
   encryptedText: {
-    color: '#9CA3AF',
+    color: lightColors.textLight,
     fontSize: 10,
     fontWeight: '500',
   },

@@ -10,7 +10,6 @@ import {
   View,
   Text,
   StyleSheet,
-  StatusBar,
   Pressable,
   TextInput,
   ScrollView,
@@ -21,7 +20,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, IconName } from '../../../src/shared/components/Icon';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import * as SecureStore from 'expo-secure-store';
@@ -58,6 +57,9 @@ import { ChatConversation } from '../../../src/features/chat/types';
 import { useCall } from '../../../src/shared/providers/CallProvider';
 import ConversationCard from '../../../src/features/chat/components/ConversationCard';
 import ENV from '../../../src/config/env';
+import { palette, lightColors, layout } from '../../../src/shared/theme/tokens';
+import { RoundButton, ScreenScaffold } from '../../../src/shared/components/ui/Screen';
+import { SegmentedTabs } from '../../../src/shared/components/ui/Controls';
 
 type FilterType = 'All' | 'Unread' | 'Groups' | 'Pinned' | 'Archived' | 'Hidden' | 'Muted' | 'Mentions' | 'Calls' | 'Files';
 
@@ -374,10 +376,10 @@ export default function InboxScreen() {
 
     if (status === 'read' || isRead) {
       return (
-        <Ionicons
+        <Icon
           name="checkmark-done"
           size={16}
-          color="#38BDF8"
+          color={palette.blue}
           style={{ marginRight: 4 }}
         />
       );
@@ -385,7 +387,7 @@ export default function InboxScreen() {
 
     if (status === 'delivered') {
       return (
-        <Ionicons
+        <Icon
           name="checkmark-done"
           size={16}
           color={colors.textLight}
@@ -395,7 +397,7 @@ export default function InboxScreen() {
     }
 
     return (
-      <Ionicons
+      <Icon
         name="checkmark"
         size={16}
         color={colors.textLight}
@@ -429,7 +431,7 @@ export default function InboxScreen() {
     if (!lastMsg) return { text: 'No messages yet', icon: null };
     if (lastMsg.isDeleted) return { text: 'This message was deleted', icon: 'trash-outline' as const };
 
-    let icon: keyof typeof Ionicons.glyphMap | null = null;
+    let icon: IconName | null = null;
     let text = lastMsg.content || '';
 
     switch (lastMsg.type) {
@@ -617,30 +619,17 @@ export default function InboxScreen() {
   const AnyFlashList = FlashList as any;
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} backgroundColor="transparent" translucent />
-
-      {/* ─── HEADER ─── */}
-      <View style={[styles.header, { backgroundColor: colors.surface, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border, paddingTop: Math.max(insets.top, spacing.md) }]}>
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-          <Pressable onPress={() => router.back()} style={{ marginRight: 8, padding: 4 }}>
-            <Ionicons name="arrow-back-outline" size={24} color={colors.text} />
-          </Pressable>
-          <Text style={[styles.headerTitle, { color: colors.text, fontFamily: typography.fonts.bold }]}>
-            Chats
-          </Text>
-        </View>
-        <View style={[styles.headerRightRow, { alignItems: 'center' }]}>
-          <Pressable style={styles.headerBtn} onPress={() => router.push('/chat/create-group' as any)} accessibilityLabel="Create Group">
-            <Ionicons name="people-outline" size={22} color={colors.text} />
-          </Pressable>
-          <Pressable style={{ marginLeft: 12, marginRight: 4 }} onPress={() => router.push('/(app)/attendance-qr' as any)} accessibilityLabel="View Attendance ID Pass">
-            <Avatar name={authUser?.name || 'Me'} size={32} source={authUser?.avatarUrl || undefined} />
-          </Pressable>
-          <Pressable style={[styles.headerBtn, { marginLeft: 4 }]} onPress={() => setMenuDropdownVisible(!menuDropdownVisible)} accessibilityLabel="More Options">
-            <Ionicons name="ellipsis-vertical" size={20} color={colors.text} />
-          </Pressable>
-        </View>
+    <ScreenScaffold title="Chats" back scroll={false}>
+      <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 10, paddingHorizontal: layout.screenH }}>
+        <RoundButton label="Create Group" onPress={() => router.push('/chat/create-group' as any)}>
+          <Icon name="people-outline" size={22} color={colors.text} />
+        </RoundButton>
+        <RoundButton label="View Attendance ID Pass" onPress={() => router.push('/(app)/attendance-qr' as any)}>
+          <Icon name="qr-code-outline" size={22} color={colors.text} />
+        </RoundButton>
+        <RoundButton label="More Options" onPress={() => setMenuDropdownVisible(!menuDropdownVisible)}>
+          <Icon name="ellipsis-vertical" size={22} color={colors.text} />
+        </RoundButton>
       </View>
 
       {/* More Options Dropdown menu — wrapped in Modal so it auto-dismisses on outside tap */}
@@ -668,7 +657,7 @@ export default function InboxScreen() {
                 handleSelectFilter('Pinned');
               }}
             >
-              <Ionicons name="pin-outline" size={16} color={colors.text} style={{ marginRight: 8 }} />
+              <Icon name="pin-outline" size={16} color={colors.text} style={{ marginRight: 8 }} />
               <Text style={[styles.dropdownOptionText, { color: colors.text, fontFamily: typography.fonts.medium }]}>Pinned Chats</Text>
             </Pressable>
             <Pressable
@@ -678,31 +667,19 @@ export default function InboxScreen() {
                 toast.info('Settings and Block lists are managed inside profile tabs.');
               }}
             >
-              <Ionicons name="settings-outline" size={16} color={colors.text} style={{ marginRight: 8 }} />
+              <Icon name="settings-outline" size={16} color={colors.text} style={{ marginRight: 8 }} />
               <Text style={[styles.dropdownOptionText, { color: colors.text, fontFamily: typography.fonts.medium }]}>Chat Settings</Text>
             </Pressable>
           </View>
         </Pressable>
       </Modal>
 
-      {/* ─── SEGMENTED TABS (Chats vs Calls) ─── */}
-      <View style={[styles.tabsWrapper, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
-        <Pressable
-          onPress={() => setActiveTab('chats')}
-          style={[styles.tabSelectBtn, activeTab === 'chats' && { borderBottomColor: colors.primary }]}
-        >
-          <Text style={[styles.tabSelectText, { color: activeTab === 'chats' ? colors.primary : colors.textMuted, fontFamily: typography.fonts.bold }]}>
-            Chats
-          </Text>
-        </Pressable>
-        <Pressable
-          onPress={() => setActiveTab('calls')}
-          style={[styles.tabSelectBtn, activeTab === 'calls' && { borderBottomColor: colors.primary }]}
-        >
-          <Text style={[styles.tabSelectText, { color: activeTab === 'calls' ? colors.primary : colors.textMuted, fontFamily: typography.fonts.bold }]}>
-            Calls
-          </Text>
-        </Pressable>
+      <View style={{ paddingHorizontal: layout.screenH }}>
+        <SegmentedTabs
+          options={[{ label: 'Chats', value: 'chats' }, { label: 'Calls', value: 'calls' }]}
+          value={activeTab}
+          onChange={setActiveTab}
+        />
       </View>
 
       {activeTab === 'chats' ? (
@@ -710,8 +687,8 @@ export default function InboxScreen() {
         <View style={{ flex: 1 }}>
           {/* ─── SEARCH INPUT (ALWAYS VISIBLE) ─── */}
           <View style={[styles.searchContainer, { backgroundColor: colors.surface }]}>
-            <View style={[styles.searchBox, { backgroundColor: isDark ? colors.background : '#F1F5F9', borderColor: colors.border, borderRadius: radius.circular }]}>
-              <Ionicons name="search" size={18} color={colors.textLight} style={{ marginRight: spacing.sm }} />
+            <View style={[styles.searchBox, { backgroundColor: isDark ? colors.background : lightColors.neutralLight, borderColor: colors.border, borderRadius: radius.circular }]}>
+              <Icon name="search" size={18} color={colors.textLight} style={{ marginRight: spacing.sm }} />
               <TextInput
                 ref={searchInputRef}
                 placeholder="Search messages or contacts..."
@@ -722,7 +699,7 @@ export default function InboxScreen() {
               />
               {searchQuery.length > 0 && (
                 <Pressable onPress={() => setSearchQuery('')} style={{ padding: 4 }}>
-                  <Ionicons name="close-circle" size={18} color={colors.textLight} />
+                  <Icon name="close-circle" size={18} color={colors.textLight} />
                 </Pressable>
               )}
             </View>
@@ -741,7 +718,7 @@ export default function InboxScreen() {
                       style={[
                         styles.chipBtn,
                         {
-                          backgroundColor: isSel ? `${colors.primary}15` : isDark ? colors.surface : '#F1F5F9',
+                          backgroundColor: isSel ? `${colors.primary}15` : isDark ? colors.surface : lightColors.neutralLight,
                           borderColor: isSel ? `${colors.primary}25` : colors.border,
                           borderRadius: radius.circular,
                         },
@@ -897,7 +874,7 @@ export default function InboxScreen() {
                     style={[styles.chatCard, { backgroundColor: colors.card, borderBottomColor: colors.border }]}
                   >
                     <View style={{ marginRight: 12, justifyContent: 'center' }}>
-                      <Ionicons name="document-attach" size={24} color={colors.primary} />
+                      <Icon name="document-attach" size={24} color={colors.primary} />
                     </View>
                     <View style={styles.cardBody}>
                       <View style={styles.cardHeader}>
@@ -935,9 +912,9 @@ export default function InboxScreen() {
 
                       let statusColor = (() => {
                         switch (currentStatus) {
-                          case 'available': return '#10B981';
-                          case 'away': return '#F59E0B';
-                          case 'dnd': return '#EF4444';
+                          case 'available': return palette.green;
+                          case 'away': return palette.yellow;
+                          case 'dnd': return palette.red;
                           case 'offline':
                           default: return colors.textLight;
                         }
@@ -950,7 +927,7 @@ export default function InboxScreen() {
                           : currentStatus.charAt(0).toUpperCase() + currentStatus.slice(1);
                       
                       if (typingInfo) {
-                        statusColor = '#10B981';
+                        statusColor = palette.green;
                         statusText = typingInfo.isRecording ? 'Recording...' : 'Typing...';
                       }
 
@@ -967,7 +944,7 @@ export default function InboxScreen() {
                           <Text style={[styles.activeUserName, { color: colors.text, fontFamily: typography.fonts.medium }]} numberOfLines={1}>
                             {formatActiveName(emp.name)}{statusEmoji ? ` ${statusEmoji}` : ''}
                           </Text>
-                          <Text style={[styles.activeUserStatus, { color: typingInfo ? '#10B981' : colors.textMuted }]} numberOfLines={1}>
+                          <Text style={[styles.activeUserStatus, { color: typingInfo ? palette.green : colors.textMuted }]} numberOfLines={1}>
                             {statusText}
                           </Text>
                         </Pressable>
@@ -1102,7 +1079,7 @@ export default function InboxScreen() {
 
                   <View style={styles.cardFooter}>
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                      <Ionicons name={statusIcon as any} size={15} color={statusColor} style={{ marginRight: 6 }} />
+                      <Icon name={statusIcon as any} size={15} color={statusColor} style={{ marginRight: 6 }} />
                       <Text style={[styles.cardSnippetText, { color: colors.textMuted, fontFamily: typography.fonts.regular }]}>
                         {item.status === 'missed' ? 'Missed' : isCallerMe ? 'Outgoing' : 'Incoming'} Call
                         {item.duration ? ' • ' + formatDuration(item.duration) : ''}
@@ -1113,7 +1090,7 @@ export default function InboxScreen() {
                       style={{ padding: 6 }}
                       onPress={() => initiateCall(otherPersonId, callTypeParam, item.conversationId || '')}
                     >
-                      <Ionicons name={isVideo ? 'videocam-outline' : 'call-outline'} size={20} color={colors.primary} />
+                      <Icon name={isVideo ? 'videocam-outline' : 'call-outline'} size={20} color={colors.primary} />
                     </Pressable>
                   </View>
                 </View>
@@ -1134,7 +1111,7 @@ export default function InboxScreen() {
             shadows.heavy,
           ]}
         >
-          <Ionicons name="create-outline" size={24} color="#FFFFFF" />
+          <Icon name="create-outline" size={24} color={palette.white} />
         </Pressable>
       )}
 
@@ -1146,14 +1123,14 @@ export default function InboxScreen() {
         onRequestClose={() => setPinUnlockVisible(false)}
       >
         <Pressable
-          style={{ flex: 1, backgroundColor: 'rgba(9,13,22,0.5)', justifyContent: 'center', alignItems: 'center' }}
+          style={{ flex: 1, backgroundColor: palette.ink + '80', justifyContent: 'center', alignItems: 'center' }}
           onPress={() => setPinUnlockVisible(false)}
         >
           <Pressable
             style={{ width: '80%', backgroundColor: colors.card, borderRadius: radius.xl, padding: spacing.xl, borderColor: colors.border, borderWidth: 1, alignItems: 'center' }}
             onPress={(e) => e.stopPropagation()}
           >
-            <Ionicons name="lock-closed-outline" size={42} color={colors.primary} />
+            <Icon name="lock-closed-outline" size={42} color={colors.primary} />
             <Text style={{ fontSize: 16, color: colors.text, fontFamily: typography.fonts.bold, marginTop: spacing.md }}>
               Enter Hidden Chats PIN
             </Text>
@@ -1176,7 +1153,7 @@ export default function InboxScreen() {
                 onPress={handleVerifyPin}
                 style={{ flex: 1, height: 40, backgroundColor: colors.primary, borderRadius: radius.md, justifyContent: 'center', alignItems: 'center' }}
               >
-                <Text style={{ color: '#FFFFFF', fontFamily: typography.fonts.bold }}>Unlock</Text>
+                <Text style={{ color: palette.white, fontFamily: typography.fonts.bold }}>Unlock</Text>
               </Pressable>
             </View>
           </Pressable>
@@ -1191,7 +1168,7 @@ export default function InboxScreen() {
         onRequestClose={() => setSelectedEmployeeProfile(null)}
       >
         <Pressable
-          style={{ flex: 1, backgroundColor: 'rgba(9,13,22,0.5)', justifyContent: 'center', alignItems: 'center' }}
+          style={{ flex: 1, backgroundColor: palette.ink + '80', justifyContent: 'center', alignItems: 'center' }}
           onPress={() => setSelectedEmployeeProfile(null)}
         >
           <Pressable
@@ -1212,13 +1189,13 @@ export default function InboxScreen() {
 
             <View style={{ width: '100%', borderTopWidth: 1, borderTopColor: colors.border, marginTop: spacing.lg, paddingTop: spacing.md }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: 4 }}>
-                <Ionicons name="mail-outline" size={16} color={colors.textLight} style={{ marginRight: 8 }} />
+                <Icon name="mail-outline" size={16} color={colors.textLight} style={{ marginRight: 8 }} />
                 <Text style={{ fontSize: 12, color: colors.text, fontFamily: typography.fonts.regular }} numberOfLines={1}>
                   {selectedEmployeeProfile?.email || 'No email registered'}
                 </Text>
               </View>
               <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: 4 }}>
-                <Ionicons name="call-outline" size={16} color={colors.textLight} style={{ marginRight: 8 }} />
+                <Icon name="call-outline" size={16} color={colors.textLight} style={{ marginRight: 8 }} />
                 <Text style={{ fontSize: 12, color: colors.text, fontFamily: typography.fonts.regular }}>
                   {selectedEmployeeProfile?.phone || 'No phone registered'}
                 </Text>
@@ -1240,7 +1217,7 @@ export default function InboxScreen() {
                 }}
                 style={{ flex: 1, height: 40, backgroundColor: colors.primary, borderRadius: radius.md, justifyContent: 'center', alignItems: 'center' }}
               >
-                <Text style={{ color: '#FFFFFF', fontFamily: typography.fonts.semibold }}>Start Chat</Text>
+                <Text style={{ color: palette.white, fontFamily: typography.fonts.semibold }}>Start Chat</Text>
               </Pressable>
             </View>
           </Pressable>
@@ -1255,7 +1232,7 @@ export default function InboxScreen() {
         onRequestClose={() => setLongPressedChat(null)}
       >
         <Pressable
-          style={{ flex: 1, backgroundColor: 'rgba(9,13,22,0.5)', justifyContent: 'flex-end' }}
+          style={{ flex: 1, backgroundColor: palette.ink + '80', justifyContent: 'flex-end' }}
           onPress={() => setLongPressedChat(null)}
         >
           <View style={{ backgroundColor: colors.card, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, padding: spacing.lg, borderTopWidth: 1, borderTopColor: colors.border }}>
@@ -1324,7 +1301,7 @@ export default function InboxScreen() {
                       onPress={option.onPress}
                       style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderBottomWidth: idx < 4 ? StyleSheet.hairlineWidth : 0, borderBottomColor: colors.border }}
                     >
-                      <Ionicons name={option.icon as any} size={20} color={option.color} style={{ marginRight: 12 }} />
+                      <Icon name={option.icon as any} size={20} color={option.color} style={{ marginRight: 12 }} />
                       <Text style={{ fontSize: 13, color: option.color, fontFamily: typography.fonts.semibold }}>{option.label}</Text>
                     </Pressable>
                   ))}
@@ -1343,7 +1320,7 @@ export default function InboxScreen() {
         onRequestClose={() => setQuickReplyChat(null)}
       >
         <Pressable
-          style={{ flex: 1, backgroundColor: 'rgba(9,13,22,0.5)', justifyContent: 'center', alignItems: 'center' }}
+          style={{ flex: 1, backgroundColor: palette.ink + '80', justifyContent: 'center', alignItems: 'center' }}
           onPress={() => setQuickReplyChat(null)}
         >
           <Pressable
@@ -1377,39 +1354,20 @@ export default function InboxScreen() {
                 onPress={handleSendQuickReply}
                 style={{ backgroundColor: colors.primary, borderRadius: radius.md, paddingVertical: 8, paddingHorizontal: 16 }}
               >
-                <Text style={{ color: '#FFFFFF', fontFamily: typography.fonts.bold }}>Send</Text>
+                <Text style={{ color: palette.white, fontFamily: typography.fonts.bold }}>Send</Text>
               </Pressable>
             </View>
           </Pressable>
         </Pressable>
       </Modal>
-    </View>
+    </ScreenScaffold>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingBottom: 12,
-  },
-  headerTitle: {
-    fontSize: 22,
-  },
-  headerRightRow: {
-    flexDirection: 'row',
-  },
-  headerBtn: {
-    padding: 6,
-  },
   dropdownMenu: {
     position: 'absolute',
-    top: 90,
+    top: 160,
     right: 16,
     width: 160,
     borderRadius: 8,
@@ -1426,20 +1384,6 @@ const styles = StyleSheet.create({
   },
   dropdownOptionText: {
     fontSize: 12,
-  },
-  tabsWrapper: {
-    flexDirection: 'row',
-    borderBottomWidth: 1,
-  },
-  tabSelectBtn: {
-    flex: 1,
-    paddingVertical: 12,
-    alignItems: 'center',
-    borderBottomWidth: 2,
-    borderBottomColor: 'transparent',
-  },
-  tabSelectText: {
-    fontSize: 14,
   },
   searchContainer: {
     paddingHorizontal: 16,

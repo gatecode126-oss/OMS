@@ -126,27 +126,8 @@ export const dashboardApi = {
         attendees: ev.attendees || [],
       }));
     } catch (error) {
-      console.warn('DashboardApi: Error fetching events, returning mock fallback', error);
-      return [
-        {
-          id: 'event-1',
-          title: 'Team Meeting',
-          type: 'meeting',
-          startTime: new Date().toISOString(),
-          description: 'Weekly alignment meeting with tech stack team.',
-          attendees: [
-            { id: 'usr-1', name: 'John Doe', avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100' },
-            { id: 'usr-2', name: 'Sarah Connor', avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100' },
-          ]
-        },
-        {
-          id: 'event-2',
-          title: 'Project Kickoff',
-          type: 'meeting',
-          startTime: new Date(Date.now() + 86400000 * 2).toISOString(),
-          description: 'Kickoff for the new enterprise client panel.'
-        }
-      ];
+      // Show the error state; never stand-in events.
+      throw error;
     }
   },
 

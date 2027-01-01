@@ -17,7 +17,7 @@ import {
   Animated,
 } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/Swipeable';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../shared/components/Icon';
 import dayjs from 'dayjs';
 import useTheme from '../../../shared/hooks/useTheme';
 import { ChatMessage, ChatMessageReaction } from '../types';
@@ -25,6 +25,7 @@ import MessageStatus from './MessageStatus';
 import { useChatTheme } from './ChatThemeProvider';
 import { MessageContentRenderer } from './messageTypes/MessageRendererRegistry';
 import type { UploadState } from '../hooks/useUploadQueue';
+import { palette, lightColors } from '../../../shared/theme/tokens';
 
 // ─── CIRCULAR PROGRESS ARC ────────────────────────────────────────────────────
 // Implemented with two View halves (left clip + right clip) rotating via Animated,
@@ -84,7 +85,7 @@ const CircularProgress: React.FC<CircularProgressProps> = ({ progress, onCancel,
               height: CIRCLE_SIZE,
               borderRadius: CIRCLE_SIZE / 2,
               borderWidth: STROKE,
-              borderColor: 'rgba(255,255,255,0.2)',
+              borderColor: palette.white + '33',
             },
           ]}
         />
@@ -100,7 +101,7 @@ const CircularProgress: React.FC<CircularProgressProps> = ({ progress, onCancel,
               borderRightWidth: STROKE,
               borderTopWidth: STROKE,
               borderBottomWidth: STROKE,
-              borderColor: '#6366F1',
+              borderColor: palette.blue,
               transform: [
                 { translateX: -(CIRCLE_SIZE / 4) },
                 { rotate: halfCircleRotation },
@@ -117,7 +118,7 @@ const CircularProgress: React.FC<CircularProgressProps> = ({ progress, onCancel,
 
       {/* Cancel button */}
       <Pressable onPress={onCancel} style={styles.progressCancelBtn} hitSlop={8}>
-        <Ionicons name="close-circle" size={20} color="rgba(255,255,255,0.85)" />
+        <Icon name="close-circle" size={20} color={palette.white + 'D9'} />
       </Pressable>
     </View>
   );
@@ -148,7 +149,7 @@ const UploadErrorOverlay: React.FC<UploadErrorProps> = ({ onRetry }) => {
       <View style={styles.progressBackdrop} />
       <Pressable onPress={onRetry} hitSlop={8}>
         <Animated.View style={{ transform: [{ scale: pulse }] }}>
-          <Ionicons name="refresh-circle" size={36} color="#EF4444" />
+          <Icon name="refresh-circle" size={36} color={palette.red} />
         </Animated.View>
       </Pressable>
       <Text style={styles.errorLabel}>Failed · Tap to retry</Text>
@@ -159,7 +160,7 @@ const UploadErrorOverlay: React.FC<UploadErrorProps> = ({ onRetry }) => {
 // ─── MAIN MESSAGE BUBBLE ──────────────────────────────────────────────────────
 
 const getSenderColor = (name: string) => {
-  const colorsList = ['#E11D48', '#2563EB', '#059669', '#D97706', '#7C3AED', '#0891B2', '#EA580C'];
+  const colorsList = [palette.red, palette.blue, palette.green, palette.yellow, palette.blue, palette.blue, palette.yellow];
   let hash = 0;
   for (let i = 0; i < name.length; i++) {
     hash = name.charCodeAt(i) + ((hash << 5) - hash);
@@ -258,7 +259,7 @@ export const MessageBubble: React.FC<MessageBubbleProps> = React.memo(({
 
   const renderLeftActions = () => (
     <View style={styles.swipeLeftAction}>
-      <Ionicons name="arrow-undo-outline" size={20} color={chatTheme.bubbleMeBg} />
+      <Icon name="arrow-undo-outline" size={20} color={chatTheme.bubbleMeBg} />
     </View>
   );
 
@@ -338,16 +339,16 @@ export const MessageBubble: React.FC<MessageBubbleProps> = React.memo(({
                 styles.replyReference,
                 {
                   backgroundColor: isMe 
-                    ? (isDark ? 'rgba(255, 255, 255, 0.15)' : 'rgba(255, 255, 255, 0.22)') 
-                    : (isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)'),
-                  borderLeftColor: isMe ? '#FFFFFF' : chatTheme.bubbleMeBg,
+                    ? (isDark ? palette.white + '26' : palette.white + '38') 
+                    : (isDark ? palette.white + '14' : palette.ink + '0D'),
+                  borderLeftColor: isMe ? palette.white : chatTheme.bubbleMeBg,
                 },
               ]}
             >
-              <Text style={{ fontSize: 11, fontFamily: typography.fonts.bold, color: isMe ? '#FFFFFF' : chatTheme.bubbleMeBg }}>
+              <Text style={{ fontSize: 11, fontFamily: typography.fonts.bold, color: isMe ? palette.white : chatTheme.bubbleMeBg }}>
                 {item.replyTo.senderName}
               </Text>
-              <Text style={{ fontSize: 12, color: isMe ? 'rgba(255, 255, 255, 0.85)' : chatTheme.textOther }} numberOfLines={1}>
+              <Text style={{ fontSize: 12, color: isMe ? palette.white + 'D9' : chatTheme.textOther }} numberOfLines={1}>
                 {item.replyTo.content}
               </Text>
             </View>
@@ -356,17 +357,17 @@ export const MessageBubble: React.FC<MessageBubbleProps> = React.memo(({
           {/* Message content (text / image / video / file / smart card / deleted placeholder) */}
           {item.isDeleted ? (
             <View style={styles.deletedMessageContainer}>
-              <Ionicons
+              <Icon
                 name="ban-outline"
                 size={14}
-                color={isMe ? (isDark ? 'rgba(255,255,255,0.5)' : '#64748B') : colors.textMuted}
+                color={isMe ? (isDark ? palette.white + '80' : lightColors.textMuted) : colors.textMuted}
                 style={{ marginRight: 6 }}
               />
               <Text
                 style={[
                   styles.deletedMessageText,
                   {
-                    color: isMe ? (isDark ? 'rgba(255,255,255,0.5)' : '#64748B') : colors.textMuted,
+                    color: isMe ? (isDark ? palette.white + '80' : lightColors.textMuted) : colors.textMuted,
                     fontFamily: typography.fonts.regular,
                     fontStyle: 'italic',
                   },
@@ -419,17 +420,17 @@ export const MessageBubble: React.FC<MessageBubbleProps> = React.memo(({
           {/* Footer: time, pin, star, delivery tick */}
           <View style={styles.messageFooter}>
             {!item.isDeleted && item.isPinned && (
-              <Ionicons name="pin" size={10} color={isMe ? 'rgba(255,255,255,0.8)' : chatTheme.bubbleMeBg} style={{ marginRight: 4 }} />
+              <Icon name="pin" size={10} color={isMe ? palette.white + 'CC' : chatTheme.bubbleMeBg} style={{ marginRight: 4 }} />
             )}
             {!item.isDeleted && item.starredBy?.includes(currentUserId) && (
-              <Ionicons name="star" size={10} color={isMe ? '#FFF700' : '#E2E8F0'} style={{ marginRight: 4 }} />
+              <Icon name="star" size={10} color={isMe ? palette.yellow : lightColors.border} style={{ marginRight: 4 }} />
             )}
             {!item.isDeleted && item.isEdited && (
-              <Text style={[styles.editedLabel, { color: isMe ? 'rgba(255,255,255,0.5)' : chatTheme.textOther }]}>
+              <Text style={[styles.editedLabel, { color: isMe ? palette.white + '80' : chatTheme.textOther }]}>
                 edited
               </Text>
             )}
-            <Text style={[styles.messageTime, { color: isMe ? 'rgba(255,255,255,0.7)' : chatTheme.textOther }]}>
+            <Text style={[styles.messageTime, { color: isMe ? palette.white + 'B2' : chatTheme.textOther }]}>
               {dayjs(item.createdAt).format('hh:mm A')}
             </Text>
             {isMe && !item.isDeleted && <MessageStatus msg={item} currentUserId={currentUserId} onRetry={onRetrySend} />}
@@ -498,7 +499,7 @@ const styles = StyleSheet.create({
   // ── Progress Arc Overlay ──
   progressOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(9,13,22,0.72)',
+    backgroundColor: palette.ink + 'B8',
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 8,
@@ -527,7 +528,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   arcLabelText: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 11,
     fontWeight: 'bold',
   },
@@ -537,7 +538,7 @@ const styles = StyleSheet.create({
 
   // ── Error Overlay ──
   errorLabel: {
-    color: '#EF4444',
+    color: palette.red,
     fontSize: 10,
     marginTop: 4,
     fontWeight: 'bold',

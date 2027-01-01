@@ -21,8 +21,9 @@ import Animated, {
   runOnJS,
 } from 'react-native-reanimated';
 import useTheme from '../hooks/useTheme';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from './Icon';
 import { Button } from './Button';
+import { corner, palette } from '../theme/tokens';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 
@@ -56,9 +57,7 @@ export const Modal: React.FC<ModalProps> = ({
             styles.modalContent,
             {
               backgroundColor: colors.surface,
-              borderRadius: radius.lg,
-              borderColor: colors.border,
-              borderWidth: 1,
+              borderRadius: corner.card,
             },
             shadows.heavy,
             style,
@@ -77,7 +76,7 @@ export const Modal: React.FC<ModalProps> = ({
               {title}
             </Text>
             <Pressable onPress={onClose} accessible accessibilityLabel="Close modal">
-              <Ionicons name="close" size={22} color={colors.textMuted} />
+              <Icon name="close" size={22} color={colors.textMuted} />
             </Pressable>
           </View>
           <View style={styles.modalBody}>{children}</View>
@@ -139,8 +138,8 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
             styles.bottomSheetPanel,
             {
               backgroundColor: colors.surface,
-              borderTopLeftRadius: radius.xl,
-              borderTopRightRadius: radius.xl,
+              borderTopLeftRadius: corner.hero,
+              borderTopRightRadius: corner.hero,
             },
             shadows.heavy,
             animatedStyle,
@@ -166,7 +165,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
               {title}
             </Text>
             <Pressable onPress={handleClose} accessible accessibilityLabel="Close bottom sheet">
-              <Ionicons name="close" size={22} color={colors.textMuted} />
+              <Icon name="close" size={22} color={colors.textMuted} />
             </Pressable>
           </View>
           <View style={[styles.bottomSheetBody, { paddingBottom: spacing.xxl }]}>
@@ -272,7 +271,7 @@ export const Toast: React.FC<ToastProps> = ({
         animatedStyle,
       ]}
     >
-      <Ionicons
+      <Icon
         name={getIconName() as any}
         size={20}
         color={getThemeColor()}
@@ -351,7 +350,7 @@ export const Dialog: React.FC<DialogProps> = ({
 const styles = StyleSheet.create({
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.4)',
+    backgroundColor: palette.ink + '66',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
@@ -381,7 +380,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.4)',
+    backgroundColor: palette.ink + '66',
   },
   bottomSheetPanel: {
     width: '100%',

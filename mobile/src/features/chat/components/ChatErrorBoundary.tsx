@@ -1,5 +1,6 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { palette } from '../../../shared/theme/tokens';
 
 interface Props {
   children: ReactNode;
@@ -43,12 +44,12 @@ const styles = StyleSheet.create({
     padding: 16,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#FFEBEB',
+    backgroundColor: palette.pink,
     borderRadius: 8,
     margin: 8,
   },
   errorText: {
-    color: '#EF4444',
+    color: palette.red,
     fontSize: 12,
     fontWeight: 'bold',
   },

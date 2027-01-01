@@ -17,6 +17,7 @@ export interface AttendanceRecord {
   source?: string;
   workMode?: string;
   overtime?: string;
+  shift?: string;
   status: 'Present' | 'Absent' | 'Late' | 'Half Day' | 'On Leave';
   notes?: string;
   location?: {
@@ -42,4 +43,22 @@ export interface ClockInPayload {
 
 export interface ClockOutPayload {
   notes?: string;
+}
+
+export interface CorrectionPayload {
+  date: string;
+  correctionType: string;
+  /** "HH:mm" or "--:--". */
+  requestedPunchIn: string;
+  requestedPunchOut: string;
+  requestedStatus: string;
+  requestedShift: string;
+  reason: string;
+  remarks: string;
+}
+
+export interface CorrectionRequest extends CorrectionPayload {
+  id: string;
+  status: 'Pending' | 'Under Review' | 'Approved' | 'Rejected' | 'More Information Required' | 'Cancelled';
+  timeline?: { action: string; comments?: string }[];
 }

@@ -16,6 +16,7 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated';
 import useTheme from '../hooks/useTheme';
+import { palette } from '../theme/tokens';
 
 const GATECODE_LOGO_LIGHT = require('../../../assets/gatecode-logo-light.png');
 const GATECODE_LOGO_DARK = require('../../../assets/gatecode-logo-dark.png');
@@ -92,8 +93,8 @@ export const Logo: React.FC<LogoProps> = ({
   else if (variant === 'light') opacity = 0.9;
 
   const textColor =
-    variant === 'light' ? '#FFFFFF'
-    : variant === 'dark' ? '#0F172A'
+    variant === 'light' ? palette.white
+    : variant === 'dark' ? palette.ink
     : colors.text;
 
   const showLabel = showText && variant !== 'small';

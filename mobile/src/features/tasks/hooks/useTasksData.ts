@@ -3,7 +3,7 @@
  * @description React Query hooks for Tasks module.
  */
 
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import tasksApi from '../api/tasksApi';
 import { TaskItem, TasksSummary, TaskComment } from '../types';
 import useAuthStore from '../../../shared/store/authStore';
@@ -13,15 +13,14 @@ export const useMyTasks = (month?: number, year?: number) => {
 
   return useQuery({
     queryKey: ['tasks', 'list', user?.id, month, year],
+    placeholderData: keepPreviousData,
     queryFn: async () => {
       if (!user) return { tasks: [], summary: getEmptySummary() };
 
-      console.log('[DEBUG useMyTasks] Fetching for user:', user.id, 'role:', user.roleId || user.role, 'month:', month, 'year:', year);
       const [rawTasks, projects] = await Promise.all([
         tasksApi.fetchTasks(month, year),
         tasksApi.fetchProjects(),
       ]);
-      console.log('[DEBUG useMyTasks] rawTasks received length:', rawTasks?.length, 'projects received length:', projects?.length);
 
       // Map project details (name, code, id) to each task by searching project tasks list
       const mappedTasks: TaskItem[] = rawTasks.map((task) => {
@@ -54,8 +53,8 @@ export const useMyTasks = (month?: number, year?: number) => {
         return {
           ...task,
           projectId: parsedProjectId,
-          projectName: 'OMS',
-          projectCode: 'OMS',
+          projectName: '',
+          projectCode: '',
         };
       });
 
@@ -66,10 +65,6 @@ export const useMyTasks = (month?: number, year?: number) => {
         ? mappedTasks.filter((t) => t.assigneeId === user.id)
         : mappedTasks;
 
-      console.log('[DEBUG useMyTasks] mappedTasks length:', mappedTasks.length, 'employeeTasks length:', employeeTasks.length, 'isEmployee:', isEmployee);
-      if (employeeTasks.length > 0) {
-        console.log('[DEBUG useMyTasks] Sample employeeTask:', JSON.stringify(employeeTasks[0]));
-      }
 
       // Compute summary metrics
       const summary = computeSummary(employeeTasks);

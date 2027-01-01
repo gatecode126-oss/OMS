@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../../shared/components/Icon';
 import useTheme from '../../../../shared/hooks/useTheme';
+import { palette } from '../../../../shared/theme/tokens';
 
 interface SystemMessageProps {
   content: string;
@@ -20,15 +21,15 @@ export const SystemMessage: React.FC<SystemMessageProps> = ({ content, type, isM
         style={[
           styles.callCardContainer, 
           { 
-            backgroundColor: isDark ? 'rgba(255, 255, 255, 0.07)' : 'rgba(0, 0, 0, 0.04)',
-            borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.06)'
+            backgroundColor: isDark ? palette.white + '12' : palette.ink + '0A',
+            borderColor: isDark ? palette.white + '1A' : palette.ink + '0F'
           }
         ]}
       >
-        <Ionicons 
+        <Icon 
           name={isVideo ? "videocam" : "call"} 
           size={15} 
-          color={isMissed ? '#EF4444' : '#10B981'} 
+          color={isMissed ? palette.red : palette.green} 
           style={{ marginRight: 6 }} 
         />
         <Text style={[styles.callCardTitle, { color: colors.text, fontFamily: typography.fonts.medium }]}>
@@ -67,7 +68,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 4,
     borderRadius: 8,
-    backgroundColor: 'rgba(0,0,0,0.05)',
+    backgroundColor: palette.ink + '0D',
   },
   systemText: {
     fontSize: 12,

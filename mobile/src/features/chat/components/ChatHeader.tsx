@@ -1,12 +1,13 @@
 import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../shared/components/Icon';
 import { useRouter } from 'expo-router';
 import dayjs from 'dayjs';
 import { Avatar } from '../../../shared/components/Avatar';
 import useTheme from '../../../shared/hooks/useTheme';
 import { ChatConversation } from '../types';
 import { EdgeInsets } from 'react-native-safe-area-context';
+import { palette, lightColors } from '../../../shared/theme/tokens';
 
 interface ChatHeaderProps {
   conversationId: string;
@@ -68,11 +69,11 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'available': return '#10B981';
-      case 'away': return '#F59E0B';
-      case 'dnd': return '#EF4444';
+      case 'available': return palette.green;
+      case 'away': return palette.yellow;
+      case 'dnd': return palette.red;
       case 'offline':
-      default: return '#94A3B8';
+      default: return lightColors.textLight;
     }
   };
 
@@ -105,7 +106,7 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
       {/* ─── HEADER ─── */}
       <View style={[styles.header, { borderBottomColor: colors.border, paddingTop: insets.top + spacing.sm }]}>
         <Pressable onPress={() => router.back()} style={styles.headerBtn} accessibilityLabel="Back" accessibilityRole="button" accessible>
-          <Ionicons name="arrow-back" size={24} color={colors.text} />
+          <Icon name="arrow-back" size={24} color={colors.text} />
         </Pressable>
 
         <Pressable
@@ -130,7 +131,7 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
               style={[
                 styles.headerSubtitle,
                 {
-                  color: (isTyping || chatMeta.inCall) ? '#10B981' : colors.textMuted,
+                  color: (isTyping || chatMeta.inCall) ? palette.green : colors.textMuted,
                   fontFamily: typography.fonts.medium,
                 },
               ]}
@@ -145,10 +146,10 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
           {conversation?.type === 'direct' && !(chatMeta as any).isBlocked && (
             <>
               <Pressable style={styles.headerBtn} onPress={onVoiceCallInit} accessibilityLabel="Start Voice Call" accessibilityRole="button" accessible>
-                <Ionicons name="call-outline" size={22} color={colors.text} />
+                <Icon name="call-outline" size={22} color={colors.text} />
               </Pressable>
               <Pressable style={styles.headerBtn} onPress={onVideoCallInit} accessibilityLabel="Start Video Call" accessibilityRole="button" accessible>
-                <Ionicons name="videocam-outline" size={22} color={colors.text} />
+                <Icon name="videocam-outline" size={22} color={colors.text} />
               </Pressable>
             </>
           )}
@@ -157,7 +158,7 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
               ? `/chat/chat-profile?id=${conversationId}` as any
               : `/chat/contact-info?id=${conversationId}` as any
           )} accessibilityLabel="Chat Information Options" accessibilityRole="button" accessible>
-            <Ionicons name="ellipsis-vertical" size={20} color={colors.text} />
+            <Icon name="ellipsis-vertical" size={20} color={colors.text} />
           </Pressable>
         </View>
       </View>
@@ -165,7 +166,7 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
       {/* Pinned Messages Header indicator */}
       {pinnedMessages.length > 0 && (
         <View style={[styles.pinnedHeaderBar, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
-          <Ionicons name="pin" size={16} color={colors.primary} style={{ marginRight: 8 }} />
+          <Icon name="pin" size={16} color={colors.primary} style={{ marginRight: 8 }} />
           <Text style={[styles.pinnedHeaderText, { color: colors.text, fontFamily: typography.fonts.medium }]} numberOfLines={1}>
             Pinned: {pinnedMessages[pinnedMessages.length - 1].text || 'Attachment'}
           </Text>

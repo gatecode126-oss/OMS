@@ -1,37 +1,16 @@
-/**
- * @file documents.tsx
- * @description Identity Information & Documents Screen. Supports Aadhaar/PAN field edits, validations, ImageKit document uploads, and previews.
- */
-
+/** Vault files plus identity numbers and verification uploads. Layout: design/Documents.dc.html */
 import React, { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  StyleSheet,
-  StatusBar,
-  Pressable,
-  TextInput,
-  ActivityIndicator,
-  Linking,
-  Modal,
-  Image,
-} from 'react-native';
-import { useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Linking, View } from 'react-native';
+import { useQueryClient } from '@tanstack/react-query';
 import * as ImagePicker from 'expo-image-picker';
-import useTheme from '../../../src/shared/hooks/useTheme';
+import { Eye, IdCard, Pencil, Trash2, Upload } from 'lucide-react-native';
+import { Card, FormField, ListRow, PrimaryButton, Query, ScreenScaffold } from '../../../src/shared/components/ui';
 import useAuthStore from '../../../src/shared/store/authStore';
-import { toast } from '../../../src/shared/components';
+import useUserPermissions from '../../../src/shared/hooks/useUserPermissions';
+import { toast } from '../../../src/shared/components/Toast';
 import ImageKitUploadService from '../../../src/shared/services/imagekitUploadService';
-import {
-  useProfile,
-  useUpdateProfile,
-  InfoCard,
-  InfoRow,
-  InnerPageSkeleton,
-} from '../../../src/features/profile';
+import { useProfile, useUpdateProfile, InfoCard, InfoRow } from '../../../src/features/profile';
+import { Vault } from '../../../src/features/documents/Vault';
 
 const AADHAAR_REGEX = /^\d{12}$/;
 const PAN_REGEX = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
@@ -47,13 +26,12 @@ const DOCUMENT_CATEGORIES = [
 type DocCategory = typeof DOCUMENT_CATEGORIES[number];
 
 export default function DocumentsScreen() {
-  const { colors, spacing, typography, radius, shadows, isDark } = useTheme();
-  const router = useRouter();
-  const insets = useSafeAreaInsets();
 
+  const queryClient = useQueryClient();
   const { data: profile, isLoading, refetch } = useProfile();
   const authUser = useAuthStore((s) => s.user);
   const updateProfileMutation = useUpdateProfile();
+  const { hasPermission } = useUserPermissions();
 
   const p = profile || authUser;
 
@@ -179,211 +157,58 @@ export default function DocumentsScreen() {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: isDark ? colors.background : '#F8FAFC' }]}>
-      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} backgroundColor="transparent" translucent />
-
-      {/* Header */}
-      <View style={[styles.header, { backgroundColor: colors.surface, paddingTop: insets.top + spacing.sm, paddingHorizontal: spacing.lg, paddingBottom: spacing.md, borderBottomColor: colors.border }]}>
-        <Pressable onPress={() => router.back()} style={styles.backBtn} accessibilityLabel="Go back" accessible accessibilityRole="button">
-          <Ionicons name="chevron-back" size={24} color={colors.text} />
-        </Pressable>
-        <Text style={{ fontSize: typography.sizes.h2, fontFamily: typography.fonts.bold, color: colors.text }}>
-          Identity Info
-        </Text>
-        {isEditing ? (
-          <View style={{ flexDirection: 'row', gap: 12 }}>
-            <Pressable onPress={handleCancel} style={styles.textActionBtn}>
-              <Text style={{ color: colors.textMuted, fontFamily: typography.fonts.bold }}>Cancel</Text>
-            </Pressable>
-            <Pressable onPress={handleSave} disabled={updateProfileMutation.isPending} style={[styles.textActionBtn, { backgroundColor: colors.primary, borderRadius: radius.md, paddingHorizontal: 12, paddingVertical: 6 }]}>
-              {updateProfileMutation.isPending ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
-              ) : (
-                <Text style={{ color: '#FFFFFF', fontFamily: typography.fonts.bold }}>Save</Text>
-              )}
-            </Pressable>
+    <ScreenScaffold
+      title="Documents"
+      onRefresh={() => Promise.all([refetch(), queryClient.invalidateQueries({ queryKey: ['documents'] })])}
+      footer={
+        isEditing ? (
+          <View style={{ flexDirection: 'row', gap: 10, paddingVertical: 8 }}>
+            <PrimaryButton kind="soft" title="Cancel" onPress={handleCancel} style={{ flex: 1 }} />
+            <PrimaryButton kind="blue" title="Save" onPress={handleSave} loading={updateProfileMutation.isPending} disabled={!!uploadingCategory} style={{ flex: 1 }} />
           </View>
-        ) : (
-          <Pressable onPress={() => setIsEditing(true)} style={styles.editBtn} accessibilityLabel="Edit identity info">
-            <Ionicons name="create-outline" size={22} color={colors.primary} />
-          </Pressable>
-        )}
-      </View>
+        ) : undefined
+      }
+    >
+      {hasPermission('document_management', 'read') && <Vault />}
 
-      {isLoading ? (
-        <ScrollView contentContainerStyle={{ paddingTop: spacing.lg, paddingBottom: insets.bottom + spacing.xxl }} showsVerticalScrollIndicator={false}>
-          <InnerPageSkeleton />
-        </ScrollView>
-      ) : (
-        <ScrollView
-          contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingTop: spacing.lg, paddingBottom: insets.bottom + spacing.xxl }}
-          showsVerticalScrollIndicator={false}
+      <Query loading={isLoading} hasData={!isLoading} onRetry={refetch}>
+        <InfoCard
+          title="Identity"
+          action={!isEditing && profile ? <PrimaryButton small kind="soft" icon={Pencil} title="Edit" onPress={() => setIsEditing(true)} style={{ minHeight: 48 }} /> : undefined}
         >
-          {/* Identity Fields Card */}
           {isEditing ? (
-            <View style={[styles.formContainer, { backgroundColor: colors.card, borderRadius: radius.lg, borderColor: colors.border, borderWidth: 1, padding: spacing.lg, marginBottom: spacing.lg }, shadows.light]}>
-              <Text style={[styles.formLabel, { color: colors.textMuted, fontFamily: typography.fonts.bold }]}>Aadhaar Number</Text>
-              <TextInput
-                value={aadhaarNumber}
-                onChangeText={setAadhaarNumber}
-                keyboardType="numeric"
-                maxLength={12}
-                placeholder="12-digit Aadhaar Number"
-                placeholderTextColor={colors.textLight}
-                style={[styles.input, { color: colors.text, borderColor: colors.border, borderRadius: radius.md, backgroundColor: isDark ? colors.background : '#F8FAFC' }]}
-              />
-
-              <Text style={[styles.formLabel, { color: colors.textMuted, fontFamily: typography.fonts.bold }]}>PAN Number</Text>
-              <TextInput
-                value={panNumber}
-                onChangeText={setPanNumber}
-                autoCapitalize="characters"
-                maxLength={10}
-                placeholder="10-character PAN Card Number"
-                placeholderTextColor={colors.textLight}
-                style={[styles.input, { color: colors.text, borderColor: colors.border, borderRadius: radius.md, backgroundColor: isDark ? colors.background : '#F8FAFC' }]}
-              />
+            <View style={{ gap: 10 }}>
+              <FormField label="Aadhaar number" value={aadhaarNumber} onChangeText={setAadhaarNumber} keyboardType="numeric" maxLength={12} placeholder="12 digits" />
+              <FormField label="PAN number" value={panNumber} onChangeText={setPanNumber} autoCapitalize="characters" maxLength={10} placeholder="e.g. ABCDE1234F" />
             </View>
           ) : (
-            <InfoCard title="National Identifiers" icon="shield-checkmark-outline" iconColor={colors.success}>
-              <InfoRow label="Aadhaar Number" value={p?.aadhaarNumber} />
-              <InfoRow label="PAN Number" value={p?.panNumber} />
-            </InfoCard>
+            <>
+              <InfoRow label="Aadhaar number" value={p?.aadhaarNumber} />
+              <InfoRow label="PAN number" value={p?.panNumber} />
+            </>
           )}
+        </InfoCard>
 
-          {/* Document Upload / Details Card */}
-          <Text style={{ fontSize: 13, fontFamily: typography.fonts.bold, color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: spacing.sm, marginLeft: spacing.xs }}>
-            Verification Documents
-          </Text>
-
-          {DOCUMENT_CATEGORIES.map((category) => {
+        <Card title="Verification documents">
+          {DOCUMENT_CATEGORIES.map((category, i) => {
             const doc = localDocs.find((d) => d.category === category);
-            const downloadUrl = doc?.downloadUrl;
             const isUnsaved = doc && !profile?.documents?.some((d: any) => d.category === category && d.downloadUrl === doc.downloadUrl);
-
             return (
-              <View
+              <ListRow
                 key={category}
-                style={[
-                  styles.docRowCard,
-                  {
-                    backgroundColor: colors.card,
-                    borderColor: colors.border,
-                    borderRadius: radius.lg,
-                  },
-                  shadows.light,
-                ]}
+                icon={IdCard}
+                title={category}
+                caption={doc ? (isUnsaved ? 'Attached, not saved' : 'Uploaded') : 'No document uploaded'}
+                last={i === DOCUMENT_CATEGORIES.length - 1}
               >
-                <View style={[styles.docIconWrapper, { backgroundColor: `${colors.primary}12`, borderRadius: radius.md }]}>
-                  <Ionicons name="document-text-outline" size={24} color={colors.primary} />
-                </View>
-
-                <View style={styles.docMeta}>
-                  <Text style={{ fontSize: 15, fontFamily: typography.fonts.semibold, color: colors.text }}>
-                    {category}
-                  </Text>
-                  {doc ? (
-                    <Text style={{ fontSize: 11, fontFamily: typography.fonts.medium, color: colors.success, marginTop: 2 }}>
-                      {isUnsaved ? 'Document attached (unsaved)' : 'Verified Document Uploaded'}
-                    </Text>
-                  ) : (
-                    <Text style={{ fontSize: 11, fontFamily: typography.fonts.medium, color: colors.textLight, marginTop: 2 }}>
-                      No document uploaded
-                    </Text>
-                  )}
-                </View>
-
-                <View style={{ flexDirection: 'row', gap: 8 }}>
-                  {doc && (
-                    <Pressable
-                      onPress={() => handlePreview(downloadUrl)}
-                      style={[styles.docActionBtn, { backgroundColor: colors.border, borderRadius: radius.md }]}
-                    >
-                      <Ionicons name="eye-outline" size={18} color={colors.text} />
-                    </Pressable>
-                  )}
-
-                  {isEditing && (
-                    <>
-                      <Pressable
-                        onPress={() => handleUploadDocument(category)}
-                        style={[styles.docActionBtn, { backgroundColor: `${colors.primary}12`, borderRadius: radius.md }]}
-                      >
-                        {uploadingCategory === category ? (
-                          <ActivityIndicator size="small" color={colors.primary} />
-                        ) : (
-                          <Ionicons name="cloud-upload-outline" size={18} color={colors.primary} />
-                        )}
-                      </Pressable>
-
-                      {doc && (
-                        <Pressable
-                          onPress={() => handleDeleteDocument(category)}
-                          style={[styles.docActionBtn, { backgroundColor: `${colors.danger}12`, borderRadius: radius.md }]}
-                        >
-                          <Ionicons name="trash-outline" size={18} color={colors.danger} />
-                        </Pressable>
-                      )}
-                    </>
-                  )}
-                </View>
-              </View>
+                {doc ? <PrimaryButton small kind="soft" icon={Eye} title="View" onPress={() => handlePreview(doc.downloadUrl)} style={{ minHeight: 48 }} /> : null}
+                {isEditing ? <PrimaryButton small kind="soft" icon={Upload} title="Upload" loading={uploadingCategory === category} disabled={!!uploadingCategory} onPress={() => handleUploadDocument(category)} style={{ minHeight: 48 }} /> : null}
+                {isEditing && doc ? <PrimaryButton small kind="soft" icon={Trash2} title="Remove" onPress={() => handleDeleteDocument(category)} style={{ minHeight: 48 }} /> : null}
+              </ListRow>
             );
           })}
-        </ScrollView>
-      )}
-    </View>
+        </Card>
+      </Query>
+    </ScreenScaffold>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1 },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1 },
-  backBtn: { width: 40, height: 40, justifyContent: 'center', alignItems: 'center' },
-  editBtn: { width: 40, height: 40, justifyContent: 'center', alignItems: 'center' },
-  textActionBtn: { justifyContent: 'center', alignItems: 'center' },
-  formContainer: {
-    gap: 12,
-  },
-  formLabel: {
-    fontSize: 11,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-    marginBottom: -4,
-  },
-  input: {
-    height: 48,
-    borderWidth: 1,
-    paddingHorizontal: 12,
-    fontSize: 15,
-  },
-  docRowCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 16,
-    borderWidth: 1,
-    marginBottom: 12,
-  },
-  docIconWrapper: {
-    width: 44,
-    height: 44,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 12,
-  },
-  docMeta: {
-    flex: 1,
-  },
-  docActionBtn: {
-    width: 36,
-    height: 36,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  modalBackdrop: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-});

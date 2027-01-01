@@ -15,7 +15,7 @@ import {
   ActivityIndicator,
   Platform,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../../shared/components/Icon';
 import { useRouter } from 'expo-router';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
@@ -26,6 +26,7 @@ import {
   getFileExtension,
   formatBytes,
 } from '../../utils/fileUtils';
+import { palette } from '../../../../shared/theme/tokens';
 
 interface FileMessageProps {
   mediaUrl: string;
@@ -97,9 +98,9 @@ export const FileMessage: React.FC<FileMessageProps> = ({
     }
   };
 
-  const textColor = isMe ? '#FFFFFF' : colors.text;
-  const mutedTextColor = isMe ? 'rgba(255,255,255,0.65)' : colors.textMuted;
-  const borderColor = isMe ? 'rgba(255,255,255,0.15)' : colors.border;
+  const textColor = isMe ? palette.white : colors.text;
+  const mutedTextColor = isMe ? palette.white + 'A6' : colors.textMuted;
+  const borderColor = isMe ? palette.white + '26' : colors.border;
 
   return (
     <View style={[styles.container, { borderColor }]}>
@@ -110,7 +111,7 @@ export const FileMessage: React.FC<FileMessageProps> = ({
         accessibilityRole="button"
         accessibilityLabel={`Open ${label} file`}
       >
-        <Ionicons name={icon as any} size={26} color={color} />
+        <Icon name={icon as any} size={26} color={color} />
         {ext ? (
           <View style={[styles.extBadge, { backgroundColor: color }]}>
             <Text style={styles.extBadgeText}>{ext}</Text>
@@ -146,12 +147,12 @@ export const FileMessage: React.FC<FileMessageProps> = ({
         accessibilityLabel="Download file"
       >
         {isDownloading ? (
-          <ActivityIndicator size="small" color={isMe ? '#FFFFFF' : color} />
+          <ActivityIndicator size="small" color={isMe ? palette.white : color} />
         ) : (
-          <Ionicons
+          <Icon
             name="cloud-download-outline"
             size={20}
-            color={isMe ? 'rgba(255,255,255,0.8)' : color}
+            color={isMe ? palette.white + 'CC' : color}
           />
         )}
       </Pressable>
@@ -186,7 +187,7 @@ const styles = StyleSheet.create({
     paddingVertical: 1,
   },
   extBadgeText: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 7,
     fontWeight: 'bold',
     letterSpacing: 0.3,
@@ -208,7 +209,7 @@ const styles = StyleSheet.create({
   progressBarTrack: {
     marginTop: 5,
     height: 3,
-    backgroundColor: 'rgba(255,255,255,0.2)',
+    backgroundColor: palette.white + '33',
     borderRadius: 2,
     overflow: 'hidden',
   },

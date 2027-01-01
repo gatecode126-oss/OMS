@@ -10,7 +10,8 @@
 
 import React, { useRef, useImperativeHandle, forwardRef, useState, useCallback } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from './Icon';
+import { palette, typography } from '../theme/tokens';
 
 export type ToastType = 'success' | 'error' | 'info';
 
@@ -54,9 +55,9 @@ export const ToastView = forwardRef<ToastRef>((_, ref) => {
 
   if (!toast) return null;
 
-  const bgColor =
-    toast.type === 'success' ? '#10B981' :
-    toast.type === 'error'   ? '#EF4444' : '#6366F1';
+  const iconColor =
+    toast.type === 'success' ? palette.green :
+    toast.type === 'error'   ? palette.ringOut : palette.ringIn;
 
   const iconName =
     toast.type === 'success' ? 'checkmark-circle' :
@@ -66,11 +67,11 @@ export const ToastView = forwardRef<ToastRef>((_, ref) => {
     <Animated.View
       style={[
         styles.container,
-        { backgroundColor: bgColor, opacity, transform: [{ translateY }] },
+        { opacity, transform: [{ translateY }] },
       ]}
       pointerEvents="none"
     >
-      <Ionicons name={iconName as any} size={16} color="#FFFFFF" style={{ marginRight: 8 }} />
+      <Icon name={iconName as any} size={16} color={iconColor} style={{ marginRight: 8 }} />
       <Text style={styles.text} numberOfLines={2}>{toast.message}</Text>
     </Animated.View>
   );
@@ -88,19 +89,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 12,
-    borderRadius: 12,
+    borderRadius: 999,
+    backgroundColor: palette.ink,
     zIndex: 9999,
     elevation: 10,
-    shadowColor: '#000',
+    shadowColor: palette.ink,
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.15,
     shadowRadius: 6,
   },
   text: {
     flex: 1,
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 13,
-    fontWeight: '600',
+    fontFamily: typography.fonts.semibold,
     lineHeight: 18,
   },
 });

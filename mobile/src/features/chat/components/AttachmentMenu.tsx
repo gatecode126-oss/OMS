@@ -18,10 +18,11 @@ import {
   Dimensions,
   Platform,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../shared/components/Icon';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import useTheme from '../../../shared/hooks/useTheme';
 import { useAttachmentPlugins } from './AttachmentProvider';
+import { palette } from '../../../shared/theme/tokens';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 const SHEET_HEIGHT = Math.min(SCREEN_HEIGHT * 0.55, 400);
@@ -93,7 +94,7 @@ export const AttachmentMenu: React.FC<AttachmentMenuProps> = ({ visible, onClose
         <Animated.View
           style={[
             StyleSheet.absoluteFillObject,
-            { backgroundColor: 'rgba(0,0,0,0.5)', opacity: backdropOpacity },
+            { backgroundColor: palette.ink + '80', opacity: backdropOpacity },
           ]}
         />
       </TouchableWithoutFeedback>
@@ -118,7 +119,7 @@ export const AttachmentMenu: React.FC<AttachmentMenuProps> = ({ visible, onClose
             Attachments
           </Text>
           <Pressable onPress={onClose} hitSlop={12} style={styles.closeBtn}>
-            <Ionicons name="close" size={20} color={colors.textMuted} />
+            <Icon name="close" size={20} color={colors.textMuted} />
           </Pressable>
         </View>
 
@@ -136,10 +137,10 @@ export const AttachmentMenu: React.FC<AttachmentMenuProps> = ({ visible, onClose
                   styles.pluginItem,
                   pressed && { opacity: 0.7, transform: [{ scale: 0.95 }] },
                 ]}
-                android_ripple={{ color: 'rgba(0,0,0,0.06)', borderless: false, radius: 36 }}
+                android_ripple={{ color: palette.ink + '0F', borderless: false, radius: 36 }}
               >
                 <View style={[styles.iconCircle, { backgroundColor: plugin.backgroundColor }]}>
-                  <Ionicons name={plugin.icon as any} size={22} color={plugin.iconColor} />
+                  <Icon name={plugin.icon as any} size={22} color={plugin.iconColor} />
                 </View>
                 <Text
                   style={[styles.pluginLabel, { color: colors.textMuted, fontFamily: typography.fonts.medium }]}
@@ -166,7 +167,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 20,
     paddingTop: 8,
     paddingHorizontal: 8,
-    shadowColor: '#000',
+    shadowColor: palette.ink,
     shadowOffset: { width: 0, height: -4 },
     shadowOpacity: 0.12,
     shadowRadius: 16,
@@ -211,7 +212,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
     ...Platform.select({
       ios: {
-        shadowColor: '#000',
+        shadowColor: palette.ink,
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.08,
         shadowRadius: 4,

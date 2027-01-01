@@ -23,7 +23,7 @@ import {
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../src/shared/components/Icon';
 import { useQuery } from '@tanstack/react-query';
 
 import useTheme from '../../../src/shared/hooks/useTheme';
@@ -45,14 +45,15 @@ import { Avatar } from '../../../src/shared/components/Avatar';
 import { toast } from '../../../src/shared/components/Toast';
 import { useChatSettingsStore } from '../../../src/shared/store/chatSettingsStore';
 import { usePresenceStore } from '../../../src/shared/store/presenceStore';
+import { palette, lightColors } from '../../../src/shared/theme/tokens';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 type InfoTabType = 'details' | 'media' | 'docs' | 'links';
 
 const SOLID_WALLPAPERS = [
-  '#090D16', '#1E1E2C', '#2C3E50', '#16A085', '#2980B9', '#8E44AD', 
-  '#E74C3C', '#27AE60', '#D35400', '#F39C12', '#BDC3C7', '#E0F2FE'
+  palette.ink, palette.ink, palette.ink, palette.green, palette.blue, palette.blue, 
+  palette.red, palette.green, palette.yellow, palette.yellow, lightColors.border, palette.sky
 ];
 
 export default function ContactInfoScreen() {
@@ -325,9 +326,9 @@ export default function ContactInfoScreen() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'available': return '#10B981';
-      case 'away': return '#F59E0B';
-      case 'dnd': return '#EF4444';
+      case 'available': return palette.green;
+      case 'away': return palette.yellow;
+      case 'dnd': return palette.red;
       case 'offline':
       default: return colors.textLight;
     }
@@ -349,13 +350,13 @@ export default function ContactInfoScreen() {
       {/* ─── HEADER ─── */}
       <View style={[styles.header, { borderBottomColor: colors.border, paddingTop: insets.top + spacing.sm }]}>
         <Pressable onPress={() => router.back()} style={styles.headerBtn}>
-          <Ionicons name="arrow-back" size={24} color={colors.text} />
+          <Icon name="arrow-back" size={24} color={colors.text} />
         </Pressable>
         <Text style={[styles.headerTitleText, { color: colors.text, fontFamily: typography.fonts.bold }]}>
           {conversation?.type === 'group' ? 'Group Details' : 'Contact Info'}
         </Text>
         <Pressable onPress={() => router.back()} style={styles.headerBtn}>
-          <Ionicons name="close" size={24} color={colors.text} />
+          <Icon name="close" size={24} color={colors.text} />
         </Pressable>
       </View>
 
@@ -374,7 +375,7 @@ export default function ContactInfoScreen() {
               onPress={() => setActiveTab(tab.key)}
               style={[styles.tabBtn, isActive && { borderBottomColor: colors.primary }]}
             >
-              <Ionicons name={tab.icon as any} size={18} color={isActive ? colors.primary : colors.textMuted} />
+              <Icon name={tab.icon as any} size={18} color={isActive ? colors.primary : colors.textMuted} />
               <Text style={[styles.tabText, { color: isActive ? colors.primary : colors.textMuted, fontFamily: typography.fonts.bold }]}>
                 {tab.label}
               </Text>
@@ -417,13 +418,13 @@ export default function ContactInfoScreen() {
                   <>
                     <Pressable style={styles.actionBtnCol} onPress={() => handleCallPhone(employee?.phone)}>
                       <View style={[styles.iconCircle, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-                        <Ionicons name="call-outline" size={20} color={colors.text} />
+                        <Icon name="call-outline" size={20} color={colors.text} />
                       </View>
                       <Text style={[styles.actionLabel, { color: colors.textMuted, fontFamily: typography.fonts.medium }]}>Call</Text>
                     </Pressable>
                     <Pressable style={styles.actionBtnCol} onPress={handleBlockToggle}>
                       <View style={[styles.iconCircle, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-                        <Ionicons name="ban" size={20} color={isBlocked ? colors.primary : colors.danger} />
+                        <Icon name="ban" size={20} color={isBlocked ? colors.primary : colors.danger} />
                       </View>
                       <Text style={[styles.actionLabel, { color: colors.textMuted, fontFamily: typography.fonts.medium }]}>
                         {isBlocked ? 'Unblock' : 'Block'}
@@ -442,7 +443,7 @@ export default function ContactInfoScreen() {
                       }}
                     >
                       <View style={[styles.iconCircle, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-                        <Ionicons name="create-outline" size={20} color={colors.text} />
+                        <Icon name="create-outline" size={20} color={colors.text} />
                       </View>
                       <Text style={[styles.actionLabel, { color: colors.textMuted, fontFamily: typography.fonts.medium }]}>Edit Info</Text>
                     </Pressable>
@@ -450,7 +451,7 @@ export default function ContactInfoScreen() {
                 )}
                 <Pressable style={styles.actionBtnCol} onPress={() => setIsStarredListVisible(true)}>
                   <View style={[styles.iconCircle, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-                    <Ionicons name="star" size={20} color={colors.warning} />
+                    <Icon name="star" size={20} color={colors.warning} />
                   </View>
                   <Text style={[styles.actionLabel, { color: colors.textMuted, fontFamily: typography.fonts.medium }]}>Starred</Text>
                 </Pressable>
@@ -466,7 +467,7 @@ export default function ContactInfoScreen() {
                   </Text>
                   {isAdmin && (
                     <Pressable onPress={() => setIsAddMemberVisible(true)}>
-                      <Ionicons name="person-add-outline" size={20} color={colors.primary} />
+                      <Icon name="person-add-outline" size={20} color={colors.primary} />
                     </Pressable>
                   )}
                 </View>
@@ -490,11 +491,11 @@ export default function ContactInfoScreen() {
                         <View style={{ flexDirection: 'row', marginLeft: spacing.xs }}>
                           {!p.isAdmin && (
                             <Pressable style={{ padding: 4, marginRight: 6 }} onPress={() => handlePromoteAdmin(p.employeeId)}>
-                              <Ionicons name="shield-checkmark-outline" size={16} color={colors.success} />
+                              <Icon name="shield-checkmark-outline" size={16} color={colors.success} />
                             </Pressable>
                           )}
                           <Pressable style={{ padding: 4 }} onPress={() => handleRemoveMember(p.employeeId)}>
-                            <Ionicons name="close-circle-outline" size={16} color={colors.danger} />
+                            <Icon name="close-circle-outline" size={16} color={colors.danger} />
                           </Pressable>
                         </View>
                       )}
@@ -538,35 +539,35 @@ export default function ContactInfoScreen() {
                   Contact Details
                 </Text>
                 <Pressable style={styles.detailItem} onPress={() => handleSendEmail(employee?.email || targetEmpAny?.email)}>
-                  <Ionicons name="mail-outline" size={18} color={colors.textMuted} style={{ marginRight: 12 }} />
+                  <Icon name="mail-outline" size={18} color={colors.textMuted} style={{ marginRight: 12 }} />
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.detailVal, { color: colors.text, fontFamily: typography.fonts.semibold }]}>{employee?.email || targetEmpAny?.email || '—'}</Text>
                     <Text style={{ fontSize: 9, color: colors.textMuted }}>Work Email</Text>
                   </View>
                 </Pressable>
                 <Pressable style={styles.detailItem} onPress={() => handleCallPhone(employee?.phone || targetEmpAny?.phone)}>
-                  <Ionicons name="call-outline" size={18} color={colors.textMuted} style={{ marginRight: 12 }} />
+                  <Icon name="call-outline" size={18} color={colors.textMuted} style={{ marginRight: 12 }} />
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.detailVal, { color: colors.text, fontFamily: typography.fonts.semibold }]}>{employee?.phone || targetEmpAny?.phone || '—'}</Text>
                     <Text style={{ fontSize: 9, color: colors.textMuted }}>Mobile Number</Text>
                   </View>
                 </Pressable>
                 <View style={styles.detailItem}>
-                  <Ionicons name="business-outline" size={18} color={colors.textMuted} style={{ marginRight: 12 }} />
+                  <Icon name="business-outline" size={18} color={colors.textMuted} style={{ marginRight: 12 }} />
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.detailVal, { color: colors.text, fontFamily: typography.fonts.semibold }]}>{employee?.department || targetEmpAny?.department || '—'}</Text>
                     <Text style={{ fontSize: 9, color: colors.textMuted }}>Department</Text>
                   </View>
                 </View>
                 <View style={styles.detailItem}>
-                  <Ionicons name="person-outline" size={18} color={colors.textMuted} style={{ marginRight: 12 }} />
+                  <Icon name="person-outline" size={18} color={colors.textMuted} style={{ marginRight: 12 }} />
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.detailVal, { color: colors.text, fontFamily: typography.fonts.semibold }]}>{employee?.designation || targetEmpAny?.role || '—'}</Text>
                     <Text style={{ fontSize: 9, color: colors.textMuted }}>Role</Text>
                   </View>
                 </View>
                 <View style={styles.detailItem}>
-                  <Ionicons name="location-outline" size={18} color={colors.textMuted} style={{ marginRight: 12 }} />
+                  <Icon name="location-outline" size={18} color={colors.textMuted} style={{ marginRight: 12 }} />
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.detailVal, { color: colors.text, fontFamily: typography.fonts.semibold }]}>{employee?.branch || targetEmpAny?.branch || 'Jaipur, India'}</Text>
                     <Text style={{ fontSize: 9, color: colors.textMuted }}>Location</Text>
@@ -603,7 +604,7 @@ export default function ContactInfoScreen() {
                 onPress={handleClearHistory}
                 style={({ pressed }) => [styles.dangerBtn, { borderColor: colors.danger, borderRadius: radius.md }, pressed && { backgroundColor: `${colors.danger}10` }]}
               >
-                <Ionicons name="trash-outline" size={18} color={colors.danger} style={{ marginRight: 8 }} />
+                <Icon name="trash-outline" size={18} color={colors.danger} style={{ marginRight: 8 }} />
                 <Text style={[styles.dangerBtnText, { color: colors.danger, fontFamily: typography.fonts.bold }]}>Clear Chat History</Text>
               </Pressable>
               
@@ -612,7 +613,7 @@ export default function ContactInfoScreen() {
                   onPress={handleLeaveGroup}
                   style={({ pressed }) => [styles.dangerBtn, { borderColor: colors.danger, borderRadius: radius.md, marginTop: spacing.md }, pressed && { backgroundColor: `${colors.danger}10` }]}
                 >
-                  <Ionicons name="log-out-outline" size={18} color={colors.danger} style={{ marginRight: 8 }} />
+                  <Icon name="log-out-outline" size={18} color={colors.danger} style={{ marginRight: 8 }} />
                   <Text style={[styles.dangerBtnText, { color: colors.danger, fontFamily: typography.fonts.bold }]}>Leave Group</Text>
                 </Pressable>
               )}
@@ -645,7 +646,7 @@ export default function ContactInfoScreen() {
                       style={[
                         styles.subTabBtnText,
                         {
-                          color: isActive ? '#FFFFFF' : colors.textMuted,
+                          color: isActive ? palette.white : colors.textMuted,
                           fontFamily: typography.fonts.semibold
                         }
                       ]}
@@ -659,7 +660,7 @@ export default function ContactInfoScreen() {
 
             {sharedMedia.length === 0 ? (
               <View style={styles.emptyContainer}>
-                <Ionicons name="image-outline" size={48} color={colors.textLight} />
+                <Icon name="image-outline" size={48} color={colors.textLight} />
                 <Text style={{ color: colors.textMuted, marginTop: 10, fontSize: 13, fontFamily: typography.fonts.semibold }}>No shared media</Text>
               </View>
             ) : (
@@ -682,14 +683,14 @@ export default function ContactInfoScreen() {
                           <Image source={{ uri: item.media?.url || '' }} style={styles.gridImage} resizeMode="cover" />
                         ) : item.type === 'audio' ? (
                           <View style={[styles.gridAudioPlaceholder, { backgroundColor: colors.neutralLight }]}>
-                            <Ionicons name="mic-circle" size={32} color={colors.primary} />
+                            <Icon name="mic-circle" size={32} color={colors.primary} />
                             <Text style={[styles.gridAudioText, { color: colors.textMuted, fontFamily: typography.fonts.medium }]}>
                               {item.media?.duration ? `${Math.floor(item.media.duration)}s` : 'Voice'}
                             </Text>
                           </View>
                         ) : (
-                          <View style={[styles.gridVideoPlaceholder, { backgroundColor: '#000000' }]}>
-                            <Ionicons name="play-circle" size={24} color="#FFFFFF" />
+                          <View style={[styles.gridVideoPlaceholder, { backgroundColor: palette.ink }]}>
+                            <Icon name="play-circle" size={24} color={palette.white} />
                           </View>
                         )}
                       </Pressable>
@@ -706,7 +707,7 @@ export default function ContactInfoScreen() {
           <View style={styles.tabContainer}>
             {sharedDocs.length === 0 ? (
               <View style={styles.emptyContainer}>
-                <Ionicons name="document-text-outline" size={48} color={colors.textLight} />
+                <Icon name="document-text-outline" size={48} color={colors.textLight} />
                 <Text style={{ color: colors.textMuted, marginTop: 10, fontSize: 13, fontFamily: typography.fonts.semibold }}>No shared documents</Text>
               </View>
             ) : (
@@ -720,7 +721,7 @@ export default function ContactInfoScreen() {
                 if (!isFile) {
                   if (item.type === 'task') {
                     iconName = 'checkbox-outline';
-                    iconColor = '#4F46E5';
+                    iconColor = palette.blue;
                     try {
                       const data = JSON.parse(item.content);
                       displayName = `Task: ${data.title}`;
@@ -730,7 +731,7 @@ export default function ContactInfoScreen() {
                     }
                   } else if (item.type === 'leave') {
                     iconName = 'calendar-outline';
-                    iconColor = '#E53E3E';
+                    iconColor = palette.red;
                     try {
                       const data = JSON.parse(item.content);
                       displayName = `Leave Request: ${data.leaveType}`;
@@ -740,7 +741,7 @@ export default function ContactInfoScreen() {
                     }
                   } else if (item.type === 'attendance') {
                     iconName = 'time-outline';
-                    iconColor = '#059669';
+                    iconColor = palette.green;
                     try {
                       const data = JSON.parse(item.content);
                       displayName = `Attendance Shift: ${data.date}`;
@@ -750,7 +751,7 @@ export default function ContactInfoScreen() {
                     }
                   } else if (item.type === 'payslip') {
                     iconName = 'card-outline';
-                    iconColor = '#DB2777';
+                    iconColor = palette.blue;
                     try {
                       const data = JSON.parse(item.content);
                       displayName = `Payslip: ${data.month}`;
@@ -760,7 +761,7 @@ export default function ContactInfoScreen() {
                     }
                   } else if (item.type === 'project') {
                     iconName = 'grid-outline';
-                    iconColor = '#047857';
+                    iconColor = palette.green;
                     try {
                       const data = JSON.parse(item.content);
                       displayName = `Project: ${data.title}`;
@@ -802,13 +803,13 @@ export default function ContactInfoScreen() {
                           const data = JSON.parse(item.content);
                           router.push(`/project-details?id=${data.id}` as any);
                         } catch {
-                          router.push('/projects' as any);
+                          router.push('/work?tab=projects' as any);
                         }
                       }
                     }}
                     style={[styles.docItemCard, { backgroundColor: colors.card, borderColor: colors.border }]}
                   >
-                    <Ionicons name={iconName as any} size={24} color={iconColor} />
+                    <Icon name={iconName as any} size={24} color={iconColor} />
                     <View style={{ flex: 1, marginLeft: spacing.md }}>
                       <Text style={[styles.docName, { color: colors.text, fontFamily: typography.fonts.semibold }]} numberOfLines={1}>
                         {displayName}
@@ -829,7 +830,7 @@ export default function ContactInfoScreen() {
           <View style={styles.tabContainer}>
             {sharedLinks.length === 0 ? (
               <View style={styles.emptyContainer}>
-                <Ionicons name="link-outline" size={48} color={colors.textLight} />
+                <Icon name="link-outline" size={48} color={colors.textLight} />
                 <Text style={{ color: colors.textMuted, marginTop: 10, fontSize: 13, fontFamily: typography.fonts.semibold }}>No shared links</Text>
               </View>
             ) : (
@@ -841,7 +842,7 @@ export default function ContactInfoScreen() {
                     onPress={() => Linking.openURL(url).catch(() => toast.error('Could not open link'))}
                     style={[styles.linkItemCard, { backgroundColor: colors.card, borderColor: colors.border }]}
                   >
-                    <Ionicons name="globe-outline" size={24} color={colors.primary} />
+                    <Icon name="globe-outline" size={24} color={colors.primary} />
                     <View style={{ flex: 1, marginLeft: spacing.md }}>
                       <Text style={[styles.linkUrlText, { color: colors.primary, fontFamily: typography.fonts.semibold }]} numberOfLines={1}>
                         {url}
@@ -865,7 +866,7 @@ export default function ContactInfoScreen() {
         animationType="slide"
         onRequestClose={() => setIsEditGroupModalVisible(false)}
       >
-        <View style={{ flex: 1, backgroundColor: 'rgba(9,13,22,0.5)', justifyContent: 'center', alignItems: 'center' }}>
+        <View style={{ flex: 1, backgroundColor: palette.ink + '80', justifyContent: 'center', alignItems: 'center' }}>
           <View style={{ width: '85%', backgroundColor: colors.card, borderRadius: radius.xl, padding: spacing.xl, borderColor: colors.border, borderWidth: 1 }}>
             <Text style={{ fontSize: 16, color: colors.text, fontFamily: typography.fonts.bold, marginBottom: spacing.md }}>
               Edit Group Details
@@ -891,7 +892,7 @@ export default function ContactInfoScreen() {
                 <Text style={{ color: colors.textMuted, fontFamily: typography.fonts.bold }}>Cancel</Text>
               </Pressable>
               <Pressable onPress={handleUpdateGroup} style={{ backgroundColor: colors.primary, borderRadius: radius.md, paddingHorizontal: 16, paddingVertical: 10 }}>
-                <Text style={{ color: '#FFFFFF', fontFamily: typography.fonts.bold }}>Save</Text>
+                <Text style={{ color: palette.white, fontFamily: typography.fonts.bold }}>Save</Text>
               </Pressable>
             </View>
           </View>
@@ -905,7 +906,7 @@ export default function ContactInfoScreen() {
         animationType="slide"
         onRequestClose={() => setIsAddMemberVisible(false)}
       >
-        <View style={{ flex: 1, backgroundColor: 'rgba(9,13,22,0.5)', justifyContent: 'center', alignItems: 'center' }}>
+        <View style={{ flex: 1, backgroundColor: palette.ink + '80', justifyContent: 'center', alignItems: 'center' }}>
           <View style={{ width: '90%', height: '70%', backgroundColor: colors.card, borderRadius: radius.xl, padding: spacing.xl, borderColor: colors.border, borderWidth: 1 }}>
             <Text style={{ fontSize: 16, color: colors.text, fontFamily: typography.fonts.bold, marginBottom: spacing.md }}>
               Add Members
@@ -929,7 +930,7 @@ export default function ContactInfoScreen() {
                     <Text style={{ color: colors.text, fontFamily: typography.fonts.semibold }}>{emp.name}</Text>
                     <Text style={{ fontSize: 10, color: colors.textMuted }}>{emp.designation}</Text>
                   </View>
-                  <Ionicons name="add-circle-outline" size={20} color={colors.primary} />
+                  <Icon name="add-circle-outline" size={20} color={colors.primary} />
                 </Pressable>
               ))}
             </ScrollView>
@@ -947,14 +948,14 @@ export default function ContactInfoScreen() {
         animationType="slide"
         onRequestClose={() => setIsStarredListVisible(false)}
       >
-        <View style={{ flex: 1, backgroundColor: 'rgba(9,13,22,0.5)', justifyContent: 'center', alignItems: 'center' }}>
+        <View style={{ flex: 1, backgroundColor: palette.ink + '80', justifyContent: 'center', alignItems: 'center' }}>
           <View style={{ width: '90%', height: '80%', backgroundColor: colors.card, borderRadius: radius.xl, padding: spacing.xl, borderColor: colors.border, borderWidth: 1 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.md }}>
               <Text style={{ fontSize: 16, color: colors.text, fontFamily: typography.fonts.bold }}>
                 Starred Messages ({starredMessages.length})
               </Text>
               <Pressable onPress={() => setIsStarredListVisible(false)}>
-                <Ionicons name="close" size={22} color={colors.text} />
+                <Icon name="close" size={22} color={colors.text} />
               </Pressable>
             </View>
             <ScrollView style={{ flex: 1 }}>
@@ -1111,7 +1112,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 10,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: 'rgba(0,0,0,0.05)',
+    borderBottomColor: palette.ink + '0D',
   },
   detailVal: {
     fontSize: 13,

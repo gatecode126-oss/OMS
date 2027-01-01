@@ -19,7 +19,8 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 import useTheme from '../hooks/useTheme';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, IconName } from './Icon';
+import { corner, layout, palette } from '../theme/tokens';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -31,8 +32,8 @@ export interface ButtonProps {
   intent?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
   disabled?: boolean;
   loading?: boolean;
-  leftIcon?: keyof typeof Ionicons.glyphMap;
-  rightIcon?: keyof typeof Ionicons.glyphMap;
+  leftIcon?: IconName;
+  rightIcon?: IconName;
   style?: StyleProp<ViewStyle>;
   textStyle?: StyleProp<TextStyle>;
   fullWidth?: boolean;
@@ -107,7 +108,7 @@ export const Button: React.FC<ButtonProps> = ({
   const getTextColor = () => {
     if (disabled) return colors.textLight;
     if (variant === 'solid') {
-      return '#FFFFFF';
+      return palette.white;
     }
     return intentColor;
   };
@@ -119,20 +120,23 @@ export const Button: React.FC<ButtonProps> = ({
         return {
           paddingVertical: spacing.xs + 2,
           paddingHorizontal: spacing.sm,
-          borderRadius: radius.sm,
+          borderRadius: corner.pill,
+          minHeight: layout.touch,
         };
       case 'lg':
         return {
           paddingVertical: spacing.md,
           paddingHorizontal: spacing.xxl,
-          borderRadius: radius.lg,
+          borderRadius: corner.pill,
+          minHeight: 52,
         };
       case 'md':
       default:
         return {
           paddingVertical: spacing.sm + 2,
           paddingHorizontal: spacing.lg,
-          borderRadius: radius.md,
+          borderRadius: corner.pill,
+          minHeight: 50,
         };
     }
   };
@@ -174,7 +178,7 @@ export const Button: React.FC<ButtonProps> = ({
       ) : (
         <>
           {leftIcon && (
-            <Ionicons
+            <Icon
               name={leftIcon}
               size={size === 'sm' ? 14 : 18}
               color={getTextColor()}
@@ -195,7 +199,7 @@ export const Button: React.FC<ButtonProps> = ({
             {title}
           </Text>
           {rightIcon && (
-            <Ionicons
+            <Icon
               name={rightIcon}
               size={size === 'sm' ? 14 : 18}
               color={getTextColor()}
@@ -210,7 +214,7 @@ export const Button: React.FC<ButtonProps> = ({
 
 export interface IconButtonProps {
   onPress: () => void;
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: IconName;
   size?: number;
   color?: string;
   backgroundColor?: string;
@@ -272,14 +276,14 @@ export const IconButton: React.FC<IconButtonProps> = ({
         style,
       ]}
     >
-      <Ionicons name={icon} size={size} color={activeColor} />
+      <Icon name={icon} size={size} color={activeColor} />
     </AnimatedPressable>
   );
 };
 
 export interface FloatingButtonProps {
   onPress: () => void;
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: IconName;
   intent?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger';
   style?: StyleProp<ViewStyle>;
   accessibilityLabel: string;
@@ -330,7 +334,7 @@ export const FloatingButton: React.FC<FloatingButtonProps> = ({
         style,
       ]}
     >
-      <Ionicons name={icon} size={24} color="#FFFFFF" />
+      <Icon name={icon} size={24} color={palette.white} />
     </AnimatedPressable>
   );
 };

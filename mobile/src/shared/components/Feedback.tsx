@@ -18,8 +18,9 @@ import Animated, {
   withTiming,
   withSequence,
 } from 'react-native-reanimated';
+import { corner } from '../theme/tokens';
 import useTheme from '../hooks/useTheme';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, IconName } from './Icon';
 import { Button } from './Button';
 
 interface LoadingStateProps {
@@ -64,7 +65,7 @@ export const LoadingState: React.FC<LoadingStateProps> = ({
 interface EmptyStateProps {
   title?: string;
   description: string;
-  icon?: keyof typeof Ionicons.glyphMap;
+  icon?: IconName;
   actionLabel?: string;
   onAction?: () => void;
   style?: ViewStyle;
@@ -88,7 +89,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
           { backgroundColor: colors.neutralLight, marginBottom: spacing.md },
         ]}
       >
-        <Ionicons name={icon} size={36} color={colors.textLight} />
+        <Icon name={icon} size={36} color={colors.textLight} />
       </View>
       <Text
         style={[
@@ -153,7 +154,7 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
           { backgroundColor: `${colors.danger}15`, marginBottom: spacing.md },
         ]}
       >
-        <Ionicons name="alert-circle-outline" size={36} color={colors.danger} />
+        <Icon name="alert-circle-outline" size={36} color={colors.danger} />
       </View>
       <Text
         style={[
@@ -185,9 +186,8 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
       {onRetry && (
         <Button
           onPress={onRetry}
-          title="Retry Connection"
+          title="Try again"
           leftIcon="refresh"
-          intent="danger"
           size="sm"
         />
       )}
@@ -234,7 +234,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({
         {
           width: width as any,
           height,
-          borderRadius: borderRadius ?? radius.sm,
+          borderRadius: borderRadius ?? corner.chip,
           backgroundColor: colors.neutralLight,
         },
         animatedStyle,
@@ -317,7 +317,7 @@ const styles = StyleSheet.create({
   iconCircle: {
     width: 72,
     height: 72,
-    borderRadius: 36,
+    borderRadius: corner.tile,
     justifyContent: 'center',
     alignItems: 'center',
   },

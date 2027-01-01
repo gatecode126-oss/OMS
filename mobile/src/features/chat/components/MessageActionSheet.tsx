@@ -7,10 +7,11 @@ import {
   Pressable,
   Clipboard,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../shared/components/Icon';
 import useTheme from '../../../shared/hooks/useTheme';
 import { ChatMessage } from '../types';
 import { toast } from '../../../shared/components/Toast';
+import { palette, lightColors } from '../../../shared/theme/tokens';
 
 const QUICK_REACTIONS = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 
@@ -53,10 +54,10 @@ export const MessageActionSheet: React.FC<MessageActionSheetProps> = ({
     onClose();
   };
 
-  const menuBgColor = isDark ? '#233138' : '#FFFFFF';
-  const textColor = isDark ? '#E9EDEF' : '#111B21';
-  const iconColor = isDark ? '#8696A0' : '#54656F';
-  const separatorColor = isDark ? '#2F3B43' : '#F0F2F5';
+  const menuBgColor = isDark ? palette.ink : palette.white;
+  const textColor = isDark ? lightColors.neutralLight : palette.ink;
+  const iconColor = isDark ? lightColors.textLight : lightColors.textMuted;
+  const separatorColor = isDark ? palette.ink : lightColors.neutralLight;
 
   return (
     <Modal
@@ -92,7 +93,7 @@ export const MessageActionSheet: React.FC<MessageActionSheetProps> = ({
               }}
               style={({ pressed }) => [styles.actionItem, pressed && { backgroundColor: separatorColor }]}
             >
-              <Ionicons name="arrow-undo-outline" size={20} color={iconColor} style={{ marginRight: 14 }} />
+              <Icon name="arrow-undo-outline" size={20} color={iconColor} style={{ marginRight: 14 }} />
               <Text style={[styles.actionLabel, { color: textColor, fontFamily: typography.fonts.medium }]}>Reply</Text>
             </Pressable>
 
@@ -100,7 +101,7 @@ export const MessageActionSheet: React.FC<MessageActionSheetProps> = ({
               onPress={handleCopy}
               style={({ pressed }) => [styles.actionItem, pressed && { backgroundColor: separatorColor }]}
             >
-              <Ionicons name="copy-outline" size={20} color={iconColor} style={{ marginRight: 14 }} />
+              <Icon name="copy-outline" size={20} color={iconColor} style={{ marginRight: 14 }} />
               <Text style={[styles.actionLabel, { color: textColor, fontFamily: typography.fonts.medium }]}>Copy</Text>
             </Pressable>
 
@@ -111,7 +112,7 @@ export const MessageActionSheet: React.FC<MessageActionSheetProps> = ({
               }}
               style={({ pressed }) => [styles.actionItem, pressed && { backgroundColor: separatorColor }]}
             >
-              <Ionicons name="arrow-redo-outline" size={20} color={iconColor} style={{ marginRight: 14 }} />
+              <Icon name="arrow-redo-outline" size={20} color={iconColor} style={{ marginRight: 14 }} />
               <Text style={[styles.actionLabel, { color: textColor, fontFamily: typography.fonts.medium }]}>Forward</Text>
             </Pressable>
 
@@ -122,7 +123,7 @@ export const MessageActionSheet: React.FC<MessageActionSheetProps> = ({
               }}
               style={({ pressed }) => [styles.actionItem, pressed && { backgroundColor: separatorColor }]}
             >
-              <Ionicons name="pin-outline" size={20} color={iconColor} style={{ marginRight: 14 }} />
+              <Icon name="pin-outline" size={20} color={iconColor} style={{ marginRight: 14 }} />
               <Text style={[styles.actionLabel, { color: textColor, fontFamily: typography.fonts.medium }]}>
                 {message.isPinned ? 'Unpin Message' : 'Pin Message'}
               </Text>
@@ -135,7 +136,7 @@ export const MessageActionSheet: React.FC<MessageActionSheetProps> = ({
               }}
               style={({ pressed }) => [styles.actionItem, pressed && { backgroundColor: separatorColor }]}
             >
-              <Ionicons name={isStarred ? "star" : "star-outline"} size={20} color={isStarred ? colors.warning : iconColor} style={{ marginRight: 14 }} />
+              <Icon name={isStarred ? "star" : "star-outline"} size={20} color={isStarred ? colors.warning : iconColor} style={{ marginRight: 14 }} />
               <Text style={[styles.actionLabel, { color: textColor, fontFamily: typography.fonts.medium }]}>
                 {isStarred ? 'Unstar Message' : 'Star Message'}
               </Text>
@@ -149,7 +150,7 @@ export const MessageActionSheet: React.FC<MessageActionSheetProps> = ({
                 }}
                 style={({ pressed }) => [styles.actionItem, pressed && { backgroundColor: separatorColor }]}
               >
-                <Ionicons name="create-outline" size={20} color={iconColor} style={{ marginRight: 14 }} />
+                <Icon name="create-outline" size={20} color={iconColor} style={{ marginRight: 14 }} />
                 <Text style={[styles.actionLabel, { color: textColor, fontFamily: typography.fonts.medium }]}>Edit</Text>
               </Pressable>
             )}
@@ -163,7 +164,7 @@ export const MessageActionSheet: React.FC<MessageActionSheetProps> = ({
               }}
               style={({ pressed }) => [styles.actionItem, pressed && { backgroundColor: separatorColor }]}
             >
-              <Ionicons name="trash-outline" size={20} color={colors.danger} style={{ marginRight: 14 }} />
+              <Icon name="trash-outline" size={20} color={colors.danger} style={{ marginRight: 14 }} />
               <Text style={[styles.actionLabel, { color: colors.danger, fontFamily: typography.fonts.medium }]}>Delete</Text>
             </Pressable>
           </View>
@@ -176,7 +177,7 @@ export const MessageActionSheet: React.FC<MessageActionSheetProps> = ({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(9, 14, 17, 0.72)',
+    backgroundColor: palette.ink + 'B8',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -193,7 +194,7 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     marginBottom: 10,
     elevation: 6,
-    shadowColor: '#000',
+    shadowColor: palette.ink,
     shadowOpacity: 0.15,
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 3 },
@@ -209,7 +210,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     paddingVertical: 6,
     elevation: 6,
-    shadowColor: '#000',
+    shadowColor: palette.ink,
     shadowOpacity: 0.15,
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 3 },

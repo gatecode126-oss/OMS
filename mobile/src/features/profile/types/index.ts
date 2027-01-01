@@ -172,6 +172,17 @@ export interface PayrollRecord {
   advanceDeduct?: number;
   lateDeductions?: number;
   leaveDeductions?: number;
+  statutoryDeductions?: number;
+  hra?: number;
+  travel?: number;
+  medical?: number;
+  special?: number;
+  pf?: number;
+  esi?: number;
+  pt?: number;
+  tds?: number;
+  paidLeaveDays?: number;
+  unpaidLeaveDays?: number;
   pan?: string;
   regime?: string;
   bankName?: string;

@@ -4,28 +4,18 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StatusBar,
-} from 'react-native';
 import { useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import useTheme from '../../src/shared/hooks/useTheme';
-import { Button, TextField } from '../../src/shared/components';
 import { useThemeStore } from '../../src/shared/store/themeStore';
 import authApi from '../../src/features/auth/api/authApi';
 import useAuthStore from '../../src/shared/store/authStore';
+import { AuthShell } from '../../src/features/auth/components/AuthShell';
+import { Card } from '../../src/shared/components/ui/Cards';
+import { FormField, PrimaryButton } from '../../src/shared/components/ui/Controls';
+import { T } from '../../src/shared/components/ui/Text';
 
 export default function TenantScreen() {
-  const { colors, spacing, typography, isDark } = useTheme();
   const setTenantBranding = useThemeStore((state) => state.setTenantBranding);
   const rememberedCompanyCode = useAuthStore((state) => state.rememberedCompanyCode);
-  const insets = useSafeAreaInsets();
   const router = useRouter();
 
   const [companyCode, setCompanyCode] = useState('');
@@ -99,118 +89,25 @@ export default function TenantScreen() {
   };
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={[styles.container, { backgroundColor: colors.background }]}
-    >
-      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
-      <ScrollView
-        contentContainerStyle={[
-          styles.scrollContainer,
-          {
-            paddingTop: insets.top + spacing.xxl,
-            paddingBottom: insets.bottom + spacing.xxl,
-            paddingHorizontal: spacing.xxl,
-          },
-        ]}
-        keyboardShouldPersistTaps="handled"
-      >
-        <View style={styles.headerSection}>
-          <Text
-            style={[
-              styles.logoText,
-              { color: colors.primary, fontFamily: typography.fonts.bold, fontSize: 32 },
-            ]}
-          >
-            OMS Mobile
-          </Text>
-          <Text
-            style={[
-              styles.subtitle,
-              { color: colors.textMuted, fontFamily: typography.fonts.medium, marginTop: spacing.xs },
-            ]}
-          >
-            Enterprise Workforce Workspace
-          </Text>
-        </View>
-
-        <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          <Text
-            style={[
-              styles.cardTitle,
-              { color: colors.text, fontFamily: typography.fonts.semibold, fontSize: typography.sizes.h3 },
-            ]}
-          >
-            Enter Organization Code
-          </Text>
-          <Text
-            style={[
-              styles.cardDescription,
-              { color: colors.textMuted, fontFamily: typography.fonts.regular, marginBottom: spacing.lg },
-            ]}
-          >
-            Please input your unique workspace subdomain name or company registration code to proceed.
-          </Text>
-
-          <TextField
-            placeholder="e.g. COMP-DEFAULT or acme"
-            value={companyCode}
-            onChangeText={(text) => {
-              setCompanyCode(text);
-              setError('');
-            }}
-            error={error}
-            autoCapitalize="none"
-            autoCorrect={false}
-            disabled={loading}
-          />
-
-          <Button
-            title="Continue to Login"
-            onPress={handleResolveTenant}
-            loading={loading}
-            fullWidth
-            style={{ marginTop: spacing.md }}
-          />
-        </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+    <AuthShell>
+      <Card title="Enter organization code" style={{ gap: 12 }}>
+        <T muted>Enter your workspace subdomain or company registration code.</T>
+        <FormField
+          placeholder="e.g. COMP-DEFAULT or acme"
+          value={companyCode}
+          onChangeText={(text) => {
+            setCompanyCode(text);
+            setError('');
+          }}
+          error={error}
+          autoCapitalize="none"
+          autoCorrect={false}
+          editable={!loading}
+          onSubmitEditing={handleResolveTenant}
+          returnKeyType="go"
+        />
+        <PrimaryButton kind="blue" title="Continue to Login" onPress={handleResolveTenant} loading={loading} />
+      </Card>
+    </AuthShell>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  scrollContainer: {
-    flexGrow: 1,
-    justifyContent: 'center',
-  },
-  headerSection: {
-    alignItems: 'center',
-    marginBottom: 40,
-  },
-  logoText: {
-    letterSpacing: -1,
-  },
-  subtitle: {
-    textAlign: 'center',
-  },
-  card: {
-    padding: 24,
-    borderRadius: 16,
-    borderWidth: 1,
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
-    elevation: 2,
-  },
-  cardTitle: {
-    marginBottom: 6,
-  },
-  cardDescription: {
-    fontSize: 14,
-    lineHeight: 20,
-  },
-});

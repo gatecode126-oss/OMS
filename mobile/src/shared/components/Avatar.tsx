@@ -8,6 +8,7 @@ import { View, Text, StyleSheet, StyleProp } from 'react-native';
 import { Image } from 'expo-image';
 import useTheme from '../hooks/useTheme';
 import ENV from '../../config/env';
+import { palette } from '../theme/tokens';
 
 export interface AvatarProps {
   source?: string;
@@ -88,7 +89,7 @@ export const Avatar: React.FC<AvatarProps> = ({
     >
       <Text
         style={{
-          color: '#FFFFFF',
+          color: palette.white,
           fontSize: size * 0.4,
           fontFamily: typography.fonts.semibold,
         }}

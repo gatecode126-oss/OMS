@@ -9,9 +9,10 @@
 
 import React from 'react';
 import { Pressable, View, Text, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../../shared/components/Icon';
 import { useRouter } from 'expo-router';
 import { formatBytes, formatDuration } from '../../utils/fileUtils';
+import { palette } from '../../../../shared/theme/tokens';
 
 const BUBBLE_WIDTH = 220;
 const BUBBLE_HEIGHT = 165;
@@ -60,14 +61,14 @@ export const VideoMessage: React.FC<VideoMessageProps> = ({
       {/* Centered Play Icon */}
       <View style={styles.playOverlay}>
         <View style={styles.playCircle}>
-          <Ionicons name="play" size={24} color="#FFFFFF" style={{ marginLeft: 3 }} />
+          <Icon name="play" size={24} color={palette.white} style={{ marginLeft: 3 }} />
         </View>
       </View>
 
       {/* Duration badge — bottom left */}
       {duration != null && duration > 0 && (
         <View style={styles.durationBadge}>
-          <Ionicons name="time-outline" size={9} color="#FFFFFF" style={{ marginRight: 2 }} />
+          <Icon name="time-outline" size={9} color={palette.white} style={{ marginRight: 2 }} />
           <Text style={styles.durationText}>{formatDuration(duration)}</Text>
         </View>
       )}
@@ -81,7 +82,7 @@ export const VideoMessage: React.FC<VideoMessageProps> = ({
 
       {/* Video icon indicator — top right */}
       <View style={styles.videoTypeBadge}>
-        <Ionicons name="videocam" size={11} color="#FFFFFF" />
+        <Icon name="videocam" size={11} color={palette.white} />
       </View>
     </Pressable>
   );
@@ -94,11 +95,11 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     overflow: 'hidden',
     marginBottom: 4,
-    backgroundColor: '#0F172A',
+    backgroundColor: palette.ink,
   },
   darkBg: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: '#0F172A',
+    backgroundColor: palette.ink,
   },
   playOverlay: {
     ...StyleSheet.absoluteFillObject,
@@ -109,9 +110,9 @@ const styles = StyleSheet.create({
     width: 52,
     height: 52,
     borderRadius: 26,
-    backgroundColor: 'rgba(255,255,255,0.18)',
+    backgroundColor: palette.white + '2E',
     borderWidth: 2,
-    borderColor: 'rgba(255,255,255,0.4)',
+    borderColor: palette.white + '66',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -121,13 +122,13 @@ const styles = StyleSheet.create({
     left: 8,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.55)',
+    backgroundColor: palette.ink + '8C',
     borderRadius: 4,
     paddingHorizontal: 5,
     paddingVertical: 2,
   },
   durationText: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 9,
     fontWeight: 'bold',
   },
@@ -135,13 +136,13 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 8,
     right: 8,
-    backgroundColor: 'rgba(0,0,0,0.55)',
+    backgroundColor: palette.ink + '8C',
     borderRadius: 4,
     paddingHorizontal: 5,
     paddingVertical: 2,
   },
   sizeText: {
-    color: '#FFFFFF',
+    color: palette.white,
     fontSize: 9,
     fontWeight: 'bold',
   },
@@ -149,7 +150,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 8,
     right: 8,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: palette.ink + '80',
     borderRadius: 4,
     paddingHorizontal: 5,
     paddingVertical: 2,

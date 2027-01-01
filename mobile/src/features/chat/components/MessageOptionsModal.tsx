@@ -13,10 +13,11 @@ import {
   Pressable,
   Clipboard,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../../shared/components/Icon';
 import useTheme from '../../../shared/hooks/useTheme';
 import { ChatMessage } from '../types';
 import { toast } from '../../../shared/components/Toast';
+import { palette } from '../../../shared/theme/tokens';
 
 const QUICK_REACTIONS = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 
@@ -93,7 +94,7 @@ export const MessageOptionsModal: React.FC<MessageOptionsModalProps> = ({
               }}
               style={({ pressed }) => [styles.actionItem, pressed && { backgroundColor: colors.neutralLight }]}
             >
-              <Ionicons name="arrow-undo-outline" size={18} color={colors.text} style={{ marginRight: 12 }} />
+              <Icon name="arrow-undo-outline" size={18} color={colors.text} style={{ marginRight: 12 }} />
               <Text style={[styles.actionLabel, { color: colors.text, fontFamily: typography.fonts.medium }]}>Reply</Text>
             </Pressable>
 
@@ -101,7 +102,7 @@ export const MessageOptionsModal: React.FC<MessageOptionsModalProps> = ({
               onPress={handleCopy}
               style={({ pressed }) => [styles.actionItem, pressed && { backgroundColor: colors.neutralLight }]}
             >
-              <Ionicons name="copy-outline" size={18} color={colors.text} style={{ marginRight: 12 }} />
+              <Icon name="copy-outline" size={18} color={colors.text} style={{ marginRight: 12 }} />
               <Text style={[styles.actionLabel, { color: colors.text, fontFamily: typography.fonts.medium }]}>Copy</Text>
             </Pressable>
 
@@ -112,7 +113,7 @@ export const MessageOptionsModal: React.FC<MessageOptionsModalProps> = ({
               }}
               style={({ pressed }) => [styles.actionItem, pressed && { backgroundColor: colors.neutralLight }]}
             >
-              <Ionicons name="arrow-redo-outline" size={18} color={colors.text} style={{ marginRight: 12 }} />
+              <Icon name="arrow-redo-outline" size={18} color={colors.text} style={{ marginRight: 12 }} />
               <Text style={[styles.actionLabel, { color: colors.text, fontFamily: typography.fonts.medium }]}>Forward</Text>
             </Pressable>
 
@@ -123,7 +124,7 @@ export const MessageOptionsModal: React.FC<MessageOptionsModalProps> = ({
               }}
               style={({ pressed }) => [styles.actionItem, pressed && { backgroundColor: colors.neutralLight }]}
             >
-              <Ionicons name="pin-outline" size={18} color={colors.text} style={{ marginRight: 12 }} />
+              <Icon name="pin-outline" size={18} color={colors.text} style={{ marginRight: 12 }} />
               <Text style={[styles.actionLabel, { color: colors.text, fontFamily: typography.fonts.medium }]}>
                 {message.isPinned ? 'Unpin Message' : 'Pin Message'}
               </Text>
@@ -136,7 +137,7 @@ export const MessageOptionsModal: React.FC<MessageOptionsModalProps> = ({
               }}
               style={({ pressed }) => [styles.actionItem, pressed && { backgroundColor: colors.neutralLight }]}
             >
-              <Ionicons name={isStarred ? "star" : "star-outline"} size={18} color={isStarred ? colors.warning : colors.text} style={{ marginRight: 12 }} />
+              <Icon name={isStarred ? "star" : "star-outline"} size={18} color={isStarred ? colors.warning : colors.text} style={{ marginRight: 12 }} />
               <Text style={[styles.actionLabel, { color: colors.text, fontFamily: typography.fonts.medium }]}>
                 {isStarred ? 'Unstar Message' : 'Star Message'}
               </Text>
@@ -150,7 +151,7 @@ export const MessageOptionsModal: React.FC<MessageOptionsModalProps> = ({
                 }}
                 style={({ pressed }) => [styles.actionItem, pressed && { backgroundColor: colors.neutralLight }]}
               >
-                <Ionicons name="create-outline" size={18} color={colors.text} style={{ marginRight: 12 }} />
+                <Icon name="create-outline" size={18} color={colors.text} style={{ marginRight: 12 }} />
                 <Text style={[styles.actionLabel, { color: colors.text, fontFamily: typography.fonts.medium }]}>Edit Message</Text>
               </Pressable>
             )}
@@ -162,7 +163,7 @@ export const MessageOptionsModal: React.FC<MessageOptionsModalProps> = ({
               }}
               style={({ pressed }) => [styles.actionItem, pressed && { backgroundColor: colors.danger }]}
             >
-              <Ionicons name="trash-outline" size={18} color={colors.danger} style={{ marginRight: 12 }} />
+              <Icon name="trash-outline" size={18} color={colors.danger} style={{ marginRight: 12 }} />
               <Text style={[styles.actionLabel, { color: colors.danger, fontFamily: typography.fonts.semibold }]}>Delete Message</Text>
             </Pressable>
           </View>
@@ -175,7 +176,7 @@ export const MessageOptionsModal: React.FC<MessageOptionsModalProps> = ({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(9,13,22,0.45)',
+    backgroundColor: palette.ink + '73',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,

@@ -6,7 +6,8 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable, ViewStyle } from 'react-native';
 import useTheme from '../hooks/useTheme';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, IconName } from './Icon';
+import { palette } from '../theme/tokens';
 
 interface BadgeProps {
   content?: string | number;
@@ -33,7 +34,7 @@ export const Badge: React.FC<BadgeProps> = ({ content, style }) => {
       {content !== undefined && (
         <Text
           style={{
-            color: '#FFFFFF',
+            color: palette.white,
             fontSize: typography.sizes.label,
             fontFamily: typography.fonts.bold,
             lineHeight: 14,
@@ -50,7 +51,7 @@ interface ChipProps {
   label: string;
   selected?: boolean;
   onPress?: () => void;
-  icon?: keyof typeof Ionicons.glyphMap;
+  icon?: IconName;
   style?: ViewStyle;
 }
 
@@ -79,10 +80,10 @@ export const Chip: React.FC<ChipProps> = ({
       ]}
     >
       {icon && (
-        <Ionicons
+        <Icon
           name={icon}
           size={14}
-          color={selected ? '#FFFFFF' : colors.text}
+          color={selected ? palette.white : colors.text}
           style={{ marginRight: spacing.xs }}
         />
       )}
@@ -90,7 +91,7 @@ export const Chip: React.FC<ChipProps> = ({
         style={{
           fontSize: typography.sizes.caption,
           fontFamily: selected ? typography.fonts.semibold : typography.fonts.regular,
-          color: selected ? '#FFFFFF' : colors.text,
+          color: selected ? palette.white : colors.text,
         }}
       >
         {label}
@@ -115,9 +116,10 @@ export const Tag: React.FC<TagProps> = ({
   const { colors, spacing, radius, typography } = useTheme();
 
   const intentColor = colors[intent];
-
-  const bg = variant === 'solid' ? intentColor : `${intentColor}15`;
-  const text = variant === 'solid' ? '#FFFFFF' : intentColor;
+  // Pastel fills carry ink text in both themes.
+  const pastel = { primary: palette.sky, secondary: palette.sky, info: palette.sky, success: palette.green, warning: palette.yellow, danger: palette.pink, neutral: colors.neutralLight }[intent];
+  const bg = variant === 'solid' ? intentColor : pastel;
+  const text = variant === 'solid' ? palette.white : intent === 'neutral' ? colors.text : palette.ink;
 
   return (
     <View
@@ -125,8 +127,8 @@ export const Tag: React.FC<TagProps> = ({
         styles.tag,
         {
           backgroundColor: bg,
-          borderRadius: radius.sm,
-          paddingVertical: 2,
+          borderRadius: radius.circular,
+          paddingVertical: 4,
           paddingHorizontal: spacing.sm,
         },
         style,

@@ -18,24 +18,32 @@ import {
   StyleProp,
 } from 'react-native';
 import useTheme from '../hooks/useTheme';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, IconName } from './Icon';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withTiming,
   interpolateColor,
 } from 'react-native-reanimated';
+import { palette } from '../theme/tokens';
 
 export interface TextFieldProps extends TextInputProps {
   label?: string;
   error?: string;
   helperText?: string;
-  leftIcon?: keyof typeof Ionicons.glyphMap;
-  rightIcon?: keyof typeof Ionicons.glyphMap;
+  leftIcon?: IconName;
+  rightIcon?: IconName;
   onRightIconPress?: () => void;
   containerStyle?: StyleProp<ViewStyle>;
   inputStyle?: StyleProp<TextStyle>;
   disabled?: boolean;
+  /** Trailing control, such as a show-password button. */
+  right?: React.ReactNode;
+  /** Leading control, such as a custom icon. */
+  left?: React.ReactNode;
+  labelStyle?: StyleProp<TextStyle>;
+  boxStyle?: StyleProp<ViewStyle>;
+  ref?: React.Ref<TextInput>;
 }
 
 export const TextField: React.FC<TextFieldProps> = ({
@@ -48,11 +56,15 @@ export const TextField: React.FC<TextFieldProps> = ({
   containerStyle,
   inputStyle,
   disabled = false,
+  right,
+  left,
+  labelStyle,
+  boxStyle,
   onFocus,
   onBlur,
   ...rest
 }) => {
-  const { colors, radius, typography } = useTheme();
+  const { colors, typography } = useTheme();
   const [isFocused, setIsFocused] = useState(false);
 
   // Focus animation shared value (0 = unfocused, 1 = focused)
@@ -63,7 +75,7 @@ export const TextField: React.FC<TextFieldProps> = ({
       focusAnim.value,
       [0, 1],
       [
-        error ? colors.danger : colors.border,
+        error ? colors.danger : 'transparent',
         error ? colors.danger : colors.primary,
       ]
     );
@@ -96,6 +108,7 @@ export const TextField: React.FC<TextFieldProps> = ({
               color: error ? colors.danger : isFocused ? colors.primary : colors.textMuted,
               fontFamily: typography.fonts.medium,
             },
+            labelStyle,
           ]}
         >
           {label}
@@ -106,14 +119,17 @@ export const TextField: React.FC<TextFieldProps> = ({
         style={[
           styles.inputWrapper,
           {
-            borderRadius: radius.md,
-            backgroundColor: disabled ? colors.neutralLight : colors.surface,
+            borderRadius: 14,
+            backgroundColor: colors.neutralLight,
           },
           animatedContainerStyle,
+          boxStyle,
         ]}
       >
+        {left}
+
         {leftIcon && (
-          <Ionicons
+          <Icon
             name={leftIcon}
             size={20}
             color={error ? colors.danger : isFocused ? colors.primary : colors.textLight}
@@ -141,9 +157,11 @@ export const TextField: React.FC<TextFieldProps> = ({
           {...rest}
         />
 
+        {right}
+
         {rightIcon && (
           <Pressable onPress={onRightIconPress} disabled={disabled} style={styles.rightIcon}>
-            <Ionicons
+            <Icon
               name={rightIcon}
               size={20}
               color={error ? colors.danger : colors.textLight}
@@ -305,7 +323,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
         >
           {selectedOption ? selectedOption.label : placeholder}
         </Text>
-        <Ionicons name="chevron-down" size={18} color={colors.textLight} />
+        <Icon name="chevron-down" size={18} color={colors.textLight} />
       </Pressable>
 
       {error && (
@@ -356,7 +374,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
                 {label || 'Select'}
               </Text>
               <Pressable onPress={() => setModalVisible(false)}>
-                <Ionicons name="close" size={24} color={colors.textMuted} />
+                <Icon name="close" size={24} color={colors.textMuted} />
               </Pressable>
             </View>
 
@@ -385,7 +403,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
                       {item.label}
                     </Text>
                     {isSelected && (
-                      <Ionicons name="checkmark" size={18} color={colors.primary} />
+                      <Icon name="checkmark" size={18} color={colors.primary} />
                     )}
                   </Pressable>
                 );
@@ -433,7 +451,7 @@ const styles = StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.4)',
+    backgroundColor: palette.ink + '66',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,

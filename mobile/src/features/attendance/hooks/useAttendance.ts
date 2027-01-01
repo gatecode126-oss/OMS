@@ -3,7 +3,7 @@
  * @description Hook managing attendance query and check-in/out mutations, with seamless offline queue fallbacks.
  */
 
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import attendanceApi from '../api/attendanceApi';
 import useOfflineStore from '../../../shared/store/offlineStore';
 import { ClockInPayload, ClockOutPayload } from '../types';
@@ -90,12 +90,14 @@ export const useAttendanceHistory = (month: string) => {
   const historyQuery = useQuery({
     queryKey: ['attendance', 'history', month],
     queryFn: () => attendanceApi.fetchMonthRecords(from, to),
+    placeholderData: keepPreviousData,
     enabled: isConnected && !!month,
   });
 
   const summaryQuery = useQuery({
     queryKey: ['attendance', 'summary', month],
     queryFn: () => attendanceApi.fetchSummary(month),
+    placeholderData: keepPreviousData,
     enabled: isConnected && !!month,
   });
 
@@ -113,7 +115,10 @@ export const useAttendanceHistory = (month: string) => {
   };
 
   return {
+    /** True while the previous month is still standing in for the requested one. */
+    stale: historyQuery.isPlaceholderData || summaryQuery.isPlaceholderData,
     records: historyQuery.data || [],
+    hasData: !!historyQuery.data && !!summaryQuery.data,
     isLoadingRecords: historyQuery.isLoading,
     refetchRecords: historyQuery.refetch,
     

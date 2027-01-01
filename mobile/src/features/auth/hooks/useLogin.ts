@@ -36,6 +36,7 @@ export interface UseLoginReturn {
   errors: LoginFormErrors;
   loginError: LoginError | null;
   loading: boolean;
+  success: boolean;
   setField: (field: keyof LoginFormValues, value: string | boolean) => void;
   submit: () => Promise<void>;
   clearError: () => void;
@@ -97,6 +98,7 @@ export function useLogin(showCompanyCode: boolean = false): UseLoginReturn {
   const [errors, setErrors] = useState<LoginFormErrors>({});
   const [loginError, setLoginError] = useState<LoginError | null>(null);
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
 
   const setField = useCallback(
     (field: keyof LoginFormValues, value: string | boolean) => {
@@ -146,6 +148,7 @@ export function useLogin(showCompanyCode: boolean = false): UseLoginReturn {
         return;
       }
 
+      setSuccess(true);
       // Store session
       await login(response.token, response.user, form.rememberMe as boolean, payload.companyCode);
 
@@ -159,6 +162,7 @@ export function useLogin(showCompanyCode: boolean = false): UseLoginReturn {
         });
       }
     } catch (err: any) {
+      setSuccess(false);
       const mapped = mapAxiosError(err);
       const statusCode = mapped.statusCode || err.statusCode || err.response?.status;
       const rawMessage = mapped.message || err.message || err.response?.data?.message || err.response?.data?.error;
@@ -174,7 +178,7 @@ export function useLogin(showCompanyCode: boolean = false): UseLoginReturn {
     }
   }, [form, showCompanyCode, login, setTenantBranding]);
 
-  return { form, errors, loginError, loading, setField, submit, clearError };
+  return { form, errors, loginError, loading, success, setField, submit, clearError };
 }
 
 export default useLogin;
