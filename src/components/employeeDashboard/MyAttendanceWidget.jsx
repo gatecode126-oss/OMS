@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from '@/lib/router';
-import { Clock } from 'lucide-react';
+import PunchSlider from './PunchSlider';
+import { usePunch } from './modals/MarkAttendanceModal';
 import { encodeEmployeeId } from '../../utils/hashId';
 
 const MyAttendanceWidget = ({
@@ -11,6 +12,11 @@ const MyAttendanceWidget = ({
 }) => {
   const navigate = useNavigate();
   const [currentTime, setCurrentTime] = useState(new Date());
+  const { punch, saving } = usePunch(attendanceRecord, currentUser);
+  const [workMode, setWorkMode] = useState('WFO');
+  const punchedIn = !!attendanceRecord.punchIn && !attendanceRecord.punchOut;
+  const done = !!attendanceRecord.punchIn && !!attendanceRecord.punchOut;
+  useEffect(() => { if (attendanceRecord.workMode) setWorkMode(attendanceRecord.workMode); }, [attendanceRecord.workMode]);
 
   // Update clock every second
   useEffect(() => {
@@ -206,52 +212,21 @@ const MyAttendanceWidget = ({
           </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex-row gap-3 mt-1 flex-wrap">
-          <button
-            onClick={onOpenPunchModal}
-            className="flex-1 padding-2 text-xs bold-text rounded flex-center gap-2 transition-all"
-            style={{ 
-              border: 'none', 
-              cursor: 'pointer', 
-              background: 'var(--color-primary, #3D5BD9)', 
-              color: '#ffffff',
-              fontWeight: '700',
-              padding: '10px 14px'
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = 'var(--color-primary-hover, #e879f9)';
-              e.currentTarget.style.transform = 'translateY(-1px)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'var(--color-primary, #3D5BD9)';
-              e.currentTarget.style.transform = 'none';
-            }}
-          >
-            <Clock size={14} /> Mark Attendance
-          </button>
-          <button
-            onClick={() => navigate('/attendance')}
-            className="flex-1 padding-2 text-xs bold-text rounded flex-center gap-2 transition-all"
-            style={{ 
-              cursor: 'pointer',
-              background: 'var(--bg-elevated, rgba(127, 127, 140, 0.02))',
-              border: '1px solid var(--border-color, rgba(127, 127, 140, 0.08))',
-              color: 'var(--text-primary)',
-              fontWeight: '600',
-              padding: '10px 14px'
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-              e.currentTarget.style.color = 'var(--color-primary)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'var(--bg-elevated, rgba(255, 255, 255, 0.02))';
-              e.currentTarget.style.color = 'var(--text-primary)';
-            }}
-          >
-            View History
-          </button>
+        {/* Slide to punch */}
+        <div className="punch-row">
+          <select aria-label="Work location" value={workMode} onChange={(e) => setWorkMode(e.target.value)} disabled={done}>
+            <option value="WFO">WFO</option>
+            <option value="WFH">WFH</option>
+            <option value="Hybrid">Hybrid</option>
+          </select>
+          <PunchSlider
+            label={done ? 'Punched out for today' : punchedIn ? 'Slide to punch out' : 'Slide to punch in'}
+            out={punchedIn}
+            done={done}
+            busy={saving}
+            onConfirm={() => punch(punchedIn ? 'out' : 'in', workMode)}
+            onKeyboard={onOpenPunchModal}
+          />
         </div>
       </div>
     </div>

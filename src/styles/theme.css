@@ -252,3 +252,13 @@ input, select, textarea { border-color: transparent; color: var(--text-primary);
 .app-shell-layout .app-shell-content .live-clock-dial { width: 84px; height: 84px; border-radius: 18px; }
 .app-shell-layout .app-shell-content .live-clock-dial svg { width: 74px; height: 74px; }
 @media (max-width: 640px) { .app-shell-layout .app-shell-content .live-clock { gap: 12px; } }
+
+/* Slide to punch */
+.punch-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.punch-row > select { height: 56px; width: 110px; border: 0; border-radius: 999px; padding: 0 16px; background: var(--bg-elevated); color: var(--text-primary); font-weight: 600; }
+@media (max-width: 640px) { .punch-row > select { width: 100%; } }
+.punch-slider { position: relative; flex: 1 1 220px; height: 56px; border-radius: 999px; background: var(--bg-elevated); user-select: none; }
+.punch-slider-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 56px; font-size: 0.9rem; font-weight: 700; color: var(--text-primary); pointer-events: none; }
+.app-shell-layout .app-shell-content .dashboard-widget .widget-content .punch-slider-knob { position: absolute; top: 4px; left: 4px; width: 48px; height: 48px; min-height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #3D5BD9; color: #fff; cursor: grab; touch-action: none; }
+.app-shell-layout .app-shell-content .dashboard-widget .widget-content .punch-slider.is-out .punch-slider-knob { background: #BB4444; }
+.app-shell-layout .app-shell-content .dashboard-widget .widget-content .punch-slider.is-done .punch-slider-knob { background: #7BCBA4; color: #17181D; cursor: default; }

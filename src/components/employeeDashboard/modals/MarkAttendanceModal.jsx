@@ -24,57 +24,27 @@ const formatTime = (dateObj) => {
   return `${String(hours).padStart(2, '0')}:${minutes} ${ampm}`;
 };
 
-const MarkAttendanceModal = ({
-  isOpen,
-  onClose,
-  todayRecord = {},
-  currentUser = {}
-}) => {
+const getLocalDateString = (date = new Date()) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+// Shared by this form and the dashboard slider
+export const usePunch = (todayRecord = {}, currentUser = {}) => {
   const { addAttendanceRecord, updateAttendanceRecord, addToast, attendanceRules } = useApp();
-  const [action, setAction] = useState('in');
-  const [location, setLocation] = useState('WFO');
-  const [notes, setNotes] = useState('');
   const [saving, setSaving] = useState(false);
-  const [currentTime, setCurrentTime] = useState(new Date());
 
-  // Keep clock running
-  useEffect(() => {
-    const timer = setInterval(() => setCurrentTime(new Date()), 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  // Pre-select logically based on today's state
-  useEffect(() => {
-    console.log('DEBUG: MarkAttendanceModal todayRecord =', todayRecord);
-    if (todayRecord.punchIn && !todayRecord.punchOut) {
-      setAction('out');
-    } else {
-      setAction('in');
-    }
-    if (todayRecord.workMode) {
-      setLocation(todayRecord.workMode);
-    } else {
-      setLocation('WFO');
-    }
-  }, [todayRecord]);
-
-  const getLocalDateString = (date = new Date()) => {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    const todayStr = getLocalDateString(currentTime);
-    const formattedTimeStr = formatTime(currentTime);
+  const punch = async (action, location, notes) => {
+    const now = new Date();
+    const todayStr = getLocalDateString(now);
+    const formattedTimeStr = formatTime(now);
 
     if (action === 'in') {
       if (todayRecord.punchIn) {
         addToast('warning', 'Already punched in for today!');
-        return;
+        return false;
       }
 
       const newRecord = {
@@ -96,15 +66,15 @@ const MarkAttendanceModal = ({
       setSaving(true);
       const ok = await addAttendanceRecord(newRecord);
       setSaving(false);
-      if (!ok) return; // the context already showed the server's message
+      if (!ok) return false; // the context already showed the server's message
     } else if (action === 'out') {
       if (!todayRecord.punchIn) {
         addToast('error', 'Must punch in first!');
-        return;
+        return false;
       }
       if (todayRecord.punchOut) {
         addToast('warning', 'Already punched out for today!');
-        return;
+        return false;
       }
 
       // Calculate total hours
@@ -131,16 +101,57 @@ const MarkAttendanceModal = ({
         overtime: overtime,
         status: diffHrs >= halfDayHrs ? 'Present' : 'Half Day',
         workMode: location,
-        notes: notes
+        notes: notes ?? todayRecord.notes
       });
       setSaving(false);
-      if (!ok) return;
+      if (!ok) return false;
       addToast('success', `Punched out successfully at ${formattedTimeStr}. Total working hours: ${formattedDuration}`);
     } else {
       addToast('info', `Logged ${action === 'break_start' ? 'Break Start' : 'Break End'} at ${formattedTimeStr}`);
     }
 
-    onClose();
+    return true;
+  };
+
+  return { punch, saving };
+};
+
+const MarkAttendanceModal = ({
+  isOpen,
+  onClose,
+  todayRecord = {},
+  currentUser = {}
+}) => {
+  const { punch, saving } = usePunch(todayRecord, currentUser);
+  const [action, setAction] = useState('in');
+  const [location, setLocation] = useState('WFO');
+  const [notes, setNotes] = useState('');
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  // Keep clock running
+  useEffect(() => {
+    const timer = setInterval(() => setCurrentTime(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Pre-select logically based on today's state
+  useEffect(() => {
+    console.log('DEBUG: MarkAttendanceModal todayRecord =', todayRecord);
+    if (todayRecord.punchIn && !todayRecord.punchOut) {
+      setAction('out');
+    } else {
+      setAction('in');
+    }
+    if (todayRecord.workMode) {
+      setLocation(todayRecord.workMode);
+    } else {
+      setLocation('WFO');
+    }
+  }, [todayRecord]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (await punch(action, location, notes)) onClose();
   };
 
   return (
